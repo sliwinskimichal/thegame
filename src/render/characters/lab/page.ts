@@ -147,6 +147,7 @@ export function startDwarfLab(): void {
   }
   const mirror = params.get('mirror') ?? 'discard';
   if (mirror !== 'discard' && mirror !== 'split') fail(`nieznany tryb lustra "${mirror}" (discard | split)`);
+  const benchMix = params.get('benchmix') === '1';
   const enginePx = params.has('enginepx') ? Number(params.get('enginepx')) : LAB_FRAME.enginePxScale;
   let tone: ToneParams = DEFAULT_TONE;
   try {
@@ -549,7 +550,9 @@ export function startDwarfLab(): void {
       const role = (k % 4) as RoleId;
       const span = t.x1 - t.x0 - 2;
       const x = t.x0 + 1 + ((k * 7.31) % span);
-      const facing: 1 | -1 = k % 2 ? 1 : -1;
+      // default (round 1): facing alternates with k, so every role walks one way (k % 4 = role); &benchmix=1 mixes
+      // the facings within each role (the MIRROR_SPLIT twin needs both facings per role to show its extra buckets)
+      const facing: 1 | -1 = (benchMix ? (k >> 2) % 2 : k % 2) ? 1 : -1;
       const d: ShotDwarf = { role, social: SOCIAL.FREE_MINER, seed: 9000 + k, x, y: t.floorY, facing, clip: 'walk', phase: (k * 0.137) % 1 };
       const m = makeMember(d);
       members.push(m);

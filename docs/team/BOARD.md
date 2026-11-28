@@ -61,6 +61,8 @@ Statusy: `kolejka` · `w toku` · `do przeglądu` · `zrobione` · `zablokowane 
 ## Triage błędów QA (2026-11-26)
 | Błąd | Priorytet | Właściciel | Kiedy |
 |---|---|---|---|
+| BUG-011 `__lab.measure()` przez `gl.finish()` zaniża czas klatki w Chromium (finish nie czeka na GPU: 0,3–2 ms przy klatkach 250–450 ms) — wykryte przez W3 zespołu krasnoludów; poprawny pomiar: odstęp między odczytami 1 piksela (`readPixels`) albo zapytania czasowe GPU | P2 | engine-graphics | po sprincie krasnoludów (przed turniejami z kolumną ms) |
+| D5 integracja postaci ze stylem: arkusz „świecącego powietrza” przed płaszczyzną postaci (mgiełka na postaciach), materiał i obrys postaci do przeniesienia z `src/render/characters/render/` do `src/render/`, limit 12 świateł dynamicznych przy 200 lampkach, brak stencila w buforze post, promień bloomu nieskalowany do kadru 1:1, pochodnia L12 bieli tło do L* 60–85 | P2 | engine-graphics + lider zespołu krasnoludów | po turnieju krasnoludów (z C2/C3) |
 | BUG-001 nieznany id stylu → cichy render innego stylu; turniej nie weryfikuje | P2 | engine-graphics (lab i `tournament.mjs` — jeden właściciel, mniej przekazań) | **naprawiony** (runda 2, etap A) |
 | BUG-002 `frameMs` nie mierzy renderu | P2 | engine-graphics | **naprawiony** (runda 2, etap A) |
 | BUG-003 `World.fill()` psuje stan kafla | P2 (M3) | gameplay-programmer | **naprawiony** (F2-3 etap 1) |

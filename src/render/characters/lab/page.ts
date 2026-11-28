@@ -594,6 +594,13 @@ export function startDwarfLab(): void {
       return { frameMs: MX.median(frames), animMs: MX.median(anim), syncMs: MX.median(upload), drawCalls: crowd.stats.drawCalls, triangles: crowd.stats.triangles };
     };
     crowd.setCull(false);
+    // warm-up: 1.5 s of walking, so the state machine has finished its turns (facing -1 = mirrored placement)
+    for (let f = 0; f < 90; f++)
+      for (let i = 0; i < members.length; i++) {
+        const inp = inputs[i]!;
+        inp.edge!.t = (inp.edge!.t + 1 / 54) % 1;
+        members[i]!.anim.update(inp, 1 / 60);
+      }
     const one = run('grod', members.slice(0, 1), false);
     const zero = run('grod', [], false);
     const full = run('grod', members, true);

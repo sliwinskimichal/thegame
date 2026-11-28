@@ -30,13 +30,14 @@ for vid, v in m['variants'].items():
     s24 = shot(v, 'sil24').get('silhouette', {})
     con = []
     for sid in ('izba', 'grod', 'swiatlo'):
-        con += [(sid, x) for x in shot(v, sid).get('contrast', [])]
+        # a dwarf outside the frame (large pixel targets) has no contrast sample: skip it
+        con += [(sid, x) for x in shot(v, sid).get('contrast', []) if x.get('dL') is not None]
     lit = [abs(x['dL']) for _, x in con if x.get('lit')]
     dark = [abs(x['dL']) for _, x in con if not x.get('lit')]
     ok = sum(1 for _, x in con if abs(x['dL']) >= 15) / max(1, len(con))
     acc = []
     for sid in ('izba', 'grod', 'swiatlo'):
-        acc += [x['share'] for x in shot(v, sid).get('accent', [])]
+        acc += [x['share'] for x in shot(v, sid).get('accent', []) if x.get('share') is not None]
     stab = shot(v, 'seq30').get('stability', [])
     a = v.get('anim', {})
     r = {

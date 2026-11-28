@@ -1,7 +1,10 @@
 # Turniej nr 4 — model i ruch krasnoluda (F3-1, runda 1)
 
-**Status: w toku — etap E1 (zespół krasnoludów pracuje na kontrakcie).** Wyniki, plansze i finaliści zostaną
-dopisani po przebiegu E3. Lider: animator-ta; zespół i briefy: `docs/team/dwarf-team/BRIEFS.md`.
+**Status: runda 1 zakończona (12 wariantów × 4 role × 11 ujęć, zamrożony build 566cc91, światło L12).**
+**Finaliści do rundy 2: d06 „Kontur” (79,0), d04 „Wycinanka” (77,2), d11 „Kowadło+” (75,3)** — wyniki w §6,
+rekomendacja skali w §6.3. Lider: animator-ta; zespół i briefy: `docs/team/dwarf-team/BRIEFS.md`.
+
+![Plansza dla właściciela: finaliści × Izba / Gród / Okolica / chód / kopanie](04-dwarf/r1_owner.jpg)
 
 ## 1. Pytanie
 
@@ -113,12 +116,127 @@ wzrostu bez nakrycia), rola nieczytelna z sylwetki przy 75 px, podobieństwo do 
   rysowania. Do poprawy przed turniejem: odpowiedź materiału postaci na światło L12 (akcent C\* > 30 w 67–88%
   wypełnienia, strój za jasny), światło stanowiska za jasne, obrys rwany w L12, broda „deska”, kitka i kaganek jak
   rogi, żetony LOD2 bez szerokiej podstawy, trzymanie kilofa i topora.
+- **E2 (2026-11-28)** — W1: 12 wariantów (d08 SDF), broda-klin z pasm, kitka-pędzel, żeton LOD2 z szeroką
+  podstawą, cięższy młot i dłuższe szczypce; W2: kopanie, budowa, wspinaczka, maszyna stanów, `pose()` czyste,
+  `setDetail` dla Okolicy; W3: światło stanowiska jak w scenach tonu, materiał `DWARF_TONE`, obrys ciągły w L12,
+  parametry `scale`, `pxIzba/pxGrod/pxOkolica`, `lightgain`, benchmark lustra (`split` ~35% taniej od `discard`).
+  Uwaga W3 dla silnika: w Chromium `gl.finish` nie czeka na GPU — czasy laboratorium (`src/lab/frametime.ts`)
+  mogą być zaniżone; stanowisko mierzy zegarem ściennym między dwoma odczytami 1 px.
 - **Reguła ruchu (z E1)**: przy lokomocji miednica i nogi w profilu wzdłuż ruchu (stopy bez dryfu), tułów, broda
   i głowa skręcone ku kamerze o yaw wariantu; w spoczynku i przy pracy całe ciało pod yaw wariantu.
 
-## 6. Wyniki
+## 6. Wyniki rundy 1
 
-*(po E3: tabela metryk, tabela ocen, plansze `docs/variants/04-dwarf/`, finaliści)*
+Przebieg: `bash scripts/dwarf-e3run.sh /tmp/underhearth-dwarf/r1 all` na commicie 566cc91 — 12 wariantów, 464 s,
+0 błędów konsoli, 0 błędów póz. Plansze: `04-dwarf/r1_izba.jpg`, `r1_grod.jpg`, `r1_walk8.jpg`, `r1_dig8.jpg`,
+`r1_climb8.jpg`, `r1_swiatlo.jpg`, `r1_sil75.jpg`; wycinki 1:1 (krasnolud 218 / 75 px): `r1_izba_1to1.jpg`,
+`r1_grod_1to1.jpg`; dane: `r1_table.md`, `r1_eval.json`. Warunki: skala 1,0, zoomy 218 / 75 / 24 px,
+`lightgain=0,5`, materiał `DWARF_TONE` wspólny dla wszystkich.
+
+### 6.1 Tabela metryk
+
+| wariant | tr. LOD0/1/2 | sylw. 75 px: min 1−IoU / trafność | sylw. 24 px: min / trafność | |ΔL\*| światło / mrok | ΔL\*≥15 | akcent C\*>30 maks. | stab. min IoU | klatka 0→200 [ms] | wywołania 200 | anim. 200 [ms] | wzrost | czytelność (metr.) | wydajność (metr.) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| d01-karta | 3775/374/60 | 0,34 / 0,81 | 0,28 / 0,75 | 19,2 / 10,5 | 0,69 | 0,04 | 0,826 | 285→496 | 8 | 3,6 | 1,28 | 6,47 | 9,26 |
+| d02-toczone | 4640/382/60 | 0,34 / 0,81 | 0,28 / 0,75 | 19,1 / 10,5 | 0,69 | 0,04 | 0,831 | 306→507 | 8 | 3,7 | 1,28 | 6,46 | 9,47 |
+| d03-fasety | 1635/374/60 | 0,35 / 0,78 | 0,28 / 0,75 | 19,2 / 9,4 | 0,69 | 0,04 | 0,819 | 298→495 | 8 | 3,3 | 1,28 | 6,28 | 9,46 |
+| d04-wycinanka | 3384/372/60 | 0,35 / 0,84 | 0,34 / 0,78 | 22,0 / 13,2 | 0,75 | 0,04 | 0,636 | 308→583 | 8 | 4,5 | 1,28 | 7,08 | 8,91 |
+| d05-drewno | 4631/374/60 | 0,34 / 0,81 | 0,28 / 0,75 | 19,3 / 9,8 | 0,69 | 0,04 | 0,826 | 346→512 | 8 | 4,9 | 1,28 | 6,47 | 10,00 |
+| d06-kontur | 4319/372/60 | 0,25 / 0,84 | 0,28 / 0,81 | 23,8 / 14,7 | 0,81 | 0,04 | 0,807 | 284→507 | 8 | 3,5 | 1,28 | 6,61 | 9,15 |
+| d07-czesci | 3775/374/60 | 0,34 / 0,81 | 0,28 / 0,75 | 19,2 / 10,5 | 0,69 | 0,04 | 0,826 | 287→533 | 274 | 6,7 | 1,28 | 6,46 | 6,48 |
+| d08-glina | 5107/374/60 | 0,34 / 0,81 | 0,28 / 0,75 | 19,2 / 10,5 | 0,69 | 0,04 | 0,826 | 299→479 | 8 | 3,4 | 1,28 | 6,47 | 9,62 |
+| d09-beczka | 3775/374/60 | 0,34 / 0,75 | 0,32 / 0,81 | 18,2 / 8,8 | 0,62 | 0,04 | 0,832 | 286→499 | 8 | 3,1 | 1,21 | 6,32 | 9,24 |
+| d10-slup | 3775/374/60 | 0,34 / 0,84 | 0,26 / 0,81 | 21,2 / 9,9 | 0,69 | 0,04 | 0,798 | 295→505 | 8 | 3,8 | 1,39 | 6,76 | 9,32 |
+| d11-kowadlo | 3839/374/60 | 0,34 / 0,78 | 0,26 / 0,75 | 19,3 / 9,6 | 0,62 | 0,04 | 0,819 | 279→496 | 8 | 5,2 | 1,28 | 6,13 | 9,17 |
+| d12-trzy-glowy | 3811/374/60 | 0,34 / 0,81 | 0,28 / 0,81 | 19,4 / 9,8 | 0,69 | 0,04 | 0,834 | 285→513 | 8 | 3,4 | 1,29 | 6,65 | 9,11 |
+
+Czasy klatki to SwiftShader (CPU) — porównywalne tylko względnie; różnice ±40 ms między wariantami o tym samym koszcie
+to szum (por. klatka bez krasnoludów 279–346 ms przy identycznej scenie).
+
+**Najważniejsze obserwacje z metryk:**
+1. **Technika różnicuje przede wszystkim zoom Izba.** LOD1 większości technik wraca do wspólnych kształtów bazowych
+   (budżet 400 tr.), a LOD2 jest wspólnym żetonem — w Grodzie d01, d02, d05, d07 i d08 mają identyczne sylwetki
+   i kontrast, w Okolicy wszystkie 12 wariantów są takie same. Własne LOD1 mają tylko d04 i d06 (i to one różnią
+   się w metrykach Grodu). Wniosek dla rundy 2: technika finalisty musi mieć **własne LOD1**.
+2. **Role czytają się z sylwetki**: trafność klasyfikacji 75–84% (75 px) i 75–81% (24 px); najbliższa para to prawie
+   zawsze **hajer–kowal** (kopułowe nakrycie + narzędzie, 1 − IoU 0,26–0,35) — zadanie rundy 2.
+3. **Kontrast figury do tła** w plamie lampy 18–24 L\* (cel ≥ 15) we wszystkich wariantach; poza plamą 9–15 L\*;
+   najlepiej d06 (23,8 / 14,7) i d04 (22,0 / 13,2). Tragarz poza plamą ma jasny kosz na ciemnym tle (ΔL\* +2…+3).
+4. **Akcent** ≤ 4% pikseli postaci z C\* > 30 (cel ≤ 10%) — reguła „nasycenie = informacja” spełniona.
+5. **Stabilność** kolejnych klatek 30 kl./s: chód 0,94–0,98, kopanie 0,80–0,83, ale **d04 0,64** (kopanie) i 0,71
+   (kucie) — płaskie karty obracające się przy szybkim zamachu „przeskakują”.
+6. **Koszt**: 200 krasnoludów = 8 wywołań rysowania (role × wypełnienie/obrys), Okolica 9; **d07 (części) 274**
+   i +2,4 ms wysyłki macierzy — instancjonowanie części przegrywa ze spawaną siatką skórowaną. Animacja + wysyłka
+   200 krasnoludów w przeglądarce 3,1–5,2 ms (SwiftShader; Node 1,19 ms, z `setDetail(2)` 0,68 ms). Lustro przez
+   osobne kubełki kierunku (`split`) jest ~35% tańsze od `discard` przy tym samym obrazie (benchmark W3).
+
+### 6.2 Rubryka (lider)
+
+Czytelność = podocena metryczna (`dwarf-evaltable.py`) × 2,5 z korektą za wady widoczne na planszach; wydajność
+równa dla wariantów w granicach szumu, obniżona tylko za realny koszt (d07 wywołania, d04 wypełnienie kart).
+
+| Wariant | Czytelność 25 | Wow 25 | Atmosfera 15 | Spójność 10 | Skalowalność 10 | Wydajność 10 | Oryginalność 5 | **Suma** |
+|---|---|---|---|---|---|---|---|---|
+| **d06 Kontur** | 16,0 | 19 | 13 | 8,5 | 8,5 | 9,5 | 4,5 | **79,0** |
+| **d04 Wycinanka** | 16,7 | 19 | 12,5 | 8 | 8,5 | 8 | 4,5 | **77,2** |
+| **d11 Kowadło+** | 15,3 | 17,5 | 11 | 9 | 9 | 9,5 | 4 | **75,3** |
+| d02 Toczone | 16,2 | 17 | 11 | 9 | 8,5 | 9,5 | 3,5 | 74,7 |
+| d10 Słup | 16,9 | 17 | 11 | 7,5 | 9 | 9,5 | 3,5 | 74,4 |
+| d01 Karta | 16,2 | 16 | 11 | 9 | 9 | 9,5 | 3 | 73,7 |
+| d05 Drewno | 16,2 | 16 | 11 | 8 | 8,5 | 9,5 | 4 | 73,2 |
+| d08 Glina | 16,2 | 16,5 | 11 | 9 | 7,5 | 9,5 | 3,5 | 73,2 |
+| d03 Fasety | 15,7 | 14 | 11 | 7,5 | 9 | 9,5 | 3,5 | 70,2 |
+| d12 Trzy głowy | 16,6 | 14 | 11 | 6,5 | 9 | 9,5 | 2,5 | 69,1 |
+| d09 Beczka | 15,8 | 14 | 10,5 | 7 | 9 | 9,5 | 3 | 68,8 |
+| d07 Części | 16,2 | 16 | 11 | 9 | 7 | 6,5 | 3 | 68,7 |
+
+**Uzasadnienie:**
+- **d06 „Kontur”** — najcięższa, najbardziej „kowadłowa” bryła (profil 2D wyciągnięty z grubą zaokrągloną fazą);
+  w L12 najlepszy kontrast w plamie i poza nią (23,8 / 14,7 L\*), stabilny ruch; ciemna masa z jasnym okiem lampki
+  najwierniej realizuje biblię §2.3. Wada: najbliższa para ról przy 75 px (hajer–cieśla 0,25) i LOD0 4319 tr.
+- **d04 „Wycinanka”** — najbardziej ilustracyjny (płaskie karty jak wycinanka papierowa, czysta sylwetka, najwyższa
+  podocena czytelności 7,08 i najlepsza rozróżnialność przy 24 px 0,34). Wady: czysty profil gubi szerokość barków
+  (kowadło widać słabiej), kaptur cieśli w profilu z czerwonym chwostem grozi skojarzeniem z ogrodowym krasnalem,
+  karty przeskakują przy szybkim zamachu (stabilność 0,64), wyższy koszt wypełnienia.
+- **d11 „Kowadło+”** — wygrywa jako proporcje: przerysowane dłonie, barki i broda najlepiej realizują wizję („wielkie
+  dłonie i narzędzia, ciężko i pewnie”); technika jak d01. W rundzie 2 jako **dawca proporcji** dla d06 i d04.
+- d02 i d10 blisko podium: d02 to najstaranniejsze bryły (gładki obrys), ale w Grodzie nieodróżnialny od d01;
+  d10 „Słup” jest szlachetny i najlepiej czytelny z proporcji, ale traci krasnoludzkość (1,39 kafla, węższe barki).
+- d09 „Beczka” i d12 „Trzy głowy” potwierdzają ryzyka z karty: krąglej i z większą głową = słodziej (spójność).
+- d07 — ten sam obraz co d01 za 34× więcej wywołań rysowania: **instancjonowanie części odrzucone**, w grze spawana
+  siatka skórowana z teksturą kości.
+- d08 — gładka skóra SDF różni się od d01 tylko w zbliżeniu Izby (LOD1/2 to prymitywy), a kosztuje 5107 tr. i czas
+  budowy; zostaje jako technika dla postaci bohaterskich (towarzysze w zbliżeniu), nie dla tłumu.
+
+**Ślepy test oryginalności** (CHARTER §4) — do przeprowadzenia przez game-director na planszy finalistów w rundzie 2.
+
+### 6.3 Rekomendacja skali (zasada właściciela „świat skaluje się do modeli”)
+
+Eksperyment na finalistach (`dwarf-e3run.sh` z `pxGrod=95`, `pxGrod=115`, `scale=1.4&pxGrod=95`, `lightgain=1`;
+plansza `04-dwarf/r1_scale_d06.jpg`). Uwaga metodyczna: przy 95 i 115 px siatka ujęć sylwetek wychodzi poza kadr,
+więc metryki sylwetek i stabilności z tych przebiegów są nieważne — o pikselach rozstrzygają kadry Grodu
+i kontrast (ten nie zmienia się istotnie: d06 23,8 → 23,8 → 24,2 L\* w plamie).
+
+| Gród (1080p) | Co widać (d06) | Ocena |
+|---|---|---|
+| 75 px | role czytelne z sylwetki, twarze i brody to plamy; w kadrze ~14 wysokości krasnoluda | za mało detalu dla „głównych postaci” |
+| **95 px** | lampka, twarz, broda i dłoń na narzędziu czytelne; w kadrze ~11 wysokości krasnoluda | **najlepszy kompromis** |
+| 115 px | detal jak w małej Izbie, ale kadr obejmuje jeden odcinek tunelu — gród przestaje być widoczny | za ciasno na widok roboczy |
+
+| Skala | Wzrost | Kafel na ekranie przy 95 px | Ruch (W2) |
+|---|---|---|---|
+| 1,0 | 1,29 kafla | 73 px/kafel; w kadrze 1080p ~14,7 kafla w pionie | strop 2 kafle nad stopami poza zasięgiem 3 ról; kadencja 2,95 kroku/s przy 1,1 kafla/s |
+| **1,4** | **1,81 kafla** | **52 px/kafel; ~20,6 kafla w pionie** | **zasięg stropu dla wszystkich ról, szczeble dokładne, kadencja 2,42 kroku/s (karta 2,22), ciało nadal 2 wiersze nawigacji** |
+
+**Rekomendacja:** **skala 1,4 (krasnolud 1,81 kafla) i Gród 95 px** przy 1080p. Daje to jednocześnie **większe
+postacie** (95 zamiast 75 px — detal twarzy, brody, lampki, narzędzi) i **więcej świata w kadrze** (kafel 52 zamiast
+58 px, ~20 kafli w pionie zamiast ~19), bo świat dostosowuje się do krasnoluda. Izba zostaje przy ~218 px (już pełny
+detal); Okolicę proponuję podnieść z 24 do ~30 px (do sprawdzenia w rundzie 2 — przy 24 px wszystkie techniki dają
+ten sam żeton). Skutki dla innych działów (punkt kontrolny „Weryfikacja skali”): tunel minimalny 2 kafle = 1,1
+wysokości krasnoluda (ciasno, ale czytelnie — rozważyć 3 kafle dla korytarzy grodu), szczeble co 0,25 kafla (~0,7 nogi),
+prędkości nawigacji w kaflach/s do przeliczenia (chód 1,1 kafla/s przy skali 1,4 to krok 0,455 kafla).
+W prawdziwym świetle gry (`lightgain=1`) kontrast trzyma się (12–18 L\* poza plamą), ale akcent rośnie do 8–13%
+pikseli postaci — strojenie `figDesat` w rundzie 2.
 
 ## 7. Konflikt do rozstrzygnięcia: prędkość chodu a anatomia (analiza lidera)
 
@@ -146,11 +264,27 @@ każe chodzić **„ciężko i pewnie”: 2 kroki / 0,9 s** przy nogach **0,30 k
 
 Wniosek z ruchu: **skala ~1,4** spełnia jednocześnie zasięg pracy do stropu dla wszystkich ról, dokładne szczeble
 i kadencję bliską karcie przy tymczasowej prędkości 1,1 kafla/s, nie zmieniając jeszcze wysokości ciała w nawigacji
-(2 wiersze). Ostateczna rekomendacja (z czytelnością w px) — §6 po eksperymencie skali.
+(2 wiersze). Ostateczna rekomendacja (z czytelnością w px) — §6.3.
 
-## 8. Plan rundy 2 (szkic, do potwierdzenia po E3)
+## 8. Plan rundy 2
 
-Runda 2 dopracowuje 2–3 finalistów i domyka **pełną maszynę stanów** na prawdziwej symulacji (`src/sim/dwarves.ts`).
+**Warianty rundy 2** (każdy w 4 rolach, te same ujęcia + ujęcia skali): **d06 Kontur** i **d04 Wycinanka**, oba
+z proporcjami **A+ z d11** jako osobne podwarianty (d06/A, d06/A+, d04/A, d04/A+), oraz d11 jako kontrola.
+Zadania z rundy 1:
+1. **Własne LOD1 techniki** (≤ 400 tr.) — w Grodzie finalista ma wyglądać jak w Izbie, nie jak wspólny prymityw.
+2. **Hajer ≠ kowal z sylwetki**: kowal dostaje płaski kapelusz z osłoną karku zamiast kopuły albo wyższy komin
+   czapy; cel: najbliższa para ról 1 − IoU ≥ 0,35 przy 75 px i ≥ 0,30 przy 24 px, trafność ≥ 90% / 80%.
+3. **d04**: usunąć „przeskakiwanie” kart przy zamachu (stabilność kopania ≥ 0,80) — obrót kart ograniczony do
+   osi widoku albo podział zamachu na pozy kluczowe; wariant d04 z lekkim skrętem 15–20° (szerokość barków);
+   kaptur cieśli bez skojarzenia z ogrodowym krasnalem (szpic krótszy, opadający, chwost w barwie stanu, nie czerwień).
+4. **Ton materiału** (`DWARF_TONE`): strój 26–36 L\* w plamie, ≥ 24 w Grodzie, kontrast ≥ 15 — strojenie wspólne
+   dla finalistów; jasny kosz tragarza przyciemnić na skraju światła.
+5. **Skala i piksele** — przyjąć rekomendację §6.3 do wszystkich ujęć rundy 2 (świat stanowiska przeliczony).
+6. **Integracja**: lustro `split` jako domyślne, `setDetail(2)` dla Okolicy, kontrakt v3 (prośby W2: `setDetail`,
+   `NOTIFY.TOOL_HIT`, `worldPerModel` i nachylenie w `ClipContext`, rozstaw szczebli ~0,7 nogi; `ShotDwarf.z`
+   przez `probe.playZ`), test oryginalności na ślepo (game-director).
+
+Runda 2 domyka też **pełną maszynę stanów** na prawdziwej symulacji (`src/sim/dwarves.ts`).
 
 **Stany i wejścia** (kontrakt `AS`, `AnimInput`, `AnimEdge`, `AnimEvent`):
 

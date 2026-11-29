@@ -54,6 +54,8 @@ export interface StandLayout {
   climb: { ladders: number[]; floorY: number; topY: number; centerX: number };
   swiatlo: { floorY: number; torchX: number; core: number[]; edge: number[]; centerX: number };
   net: { tunnels: Span[]; shafts: Shaft[]; faces: { x: number; floorY: number; dir: 1 | -1 }[]; halls: Span[]; centerX: number; centerY: number; x0: number; x1: number };
+  /** twarze (v3): a portrait alcove — a deep hall lit by two torches, every face of the line-up in the pool core. */
+  portrait: { floorY: number; centerX: number; x0: number; x1: number };
   /** sim8 (v3): a compact one-level mine for the real colony simulation — store hall, two drifts, ore faces. */
   mine: { floorY: number; x0: number; x1: number; hall: Span; faces: { x: number; dir: 1 | -1; rows: [number, number] }[]; centerX: number; centerY: number };
 }
@@ -97,7 +99,9 @@ export function buildStandWorld(seed = 7): StandWorld {
   const netW = S(46);
   const xF0 = xE0 + netW + S(4);
   const mineW = S(14);
-  const W = xF0 + mineW + 8;
+  const xG0 = xF0 + mineW + S(4);
+  const portW = S(10);
+  const W = xG0 + portW + 6;
 
   // ---- vertical plan (rows: floor rows are solid tiles, feet Y = -row)
   const floorA = top + hallH + S(8); // shaft above the drift needs headroom
@@ -347,6 +351,20 @@ export function buildStandWorld(seed = 7): StandWorld {
   d.push({ kind: 'crate', x: mh0 + 1.2, y: -mF, z: -1.3 });
   d.push({ kind: 'barrel', x: mh1 - 0.6, y: -mF, z: -1.4 });
 
+  // ------------------------------------------------------------------ G: portrait alcove (twarze)
+  const gx0 = xG0;
+  const gx1 = xG0 + portW - 1;
+  const gF = floorA;
+  room(gx0, gx1, gF - hallH, gF - 1, undefined, HALL_DEPTH * 32);
+  planks(gx0, gx1, gF);
+  const gc = (gx0 + gx1 + 1) / 2;
+  const pf = frameTiles('izba').w / 4; // the line-up spacing of the shot
+  torch(Math.floor(gc - pf), gF - hallH, -HALL_DEPTH + 0.08);
+  torch(Math.floor(gc + pf) - 1, gF - hallH, -HALL_DEPTH + 0.08);
+  d.push({ kind: 'shelf', x: gc - 1.2, y: -gF, z: -HALL_DEPTH + 0.2 });
+  d.push({ kind: 'barrel', x: gc + 1.6, y: -gF, z: -1.45 });
+  d.push({ kind: 'toolrack', x: gc + 0.4, y: -gF + 0.55, z: -HALL_DEPTH + 0.07 });
+
   world.props = props;
   world.mannequins = [];
 
@@ -359,6 +377,7 @@ export function buildStandWorld(seed = 7): StandWorld {
     climb: { ladders, floorY: -floorC, topY: -climbTop, centerX: climbCenter },
     swiatlo: { floorY: -floorD, torchX: dc, core, edge, centerX: (core[0]! + edge[3]!) / 2 },
     net: { tunnels, shafts, faces, halls, centerX: (ex0 + ex1 + 1) / 2, centerY: -(netRows[0]! + netRows[3]!) / 2 + refH * 0.5, x0: ex0, x1: ex1 + 1 },
+    portrait: { floorY: -gF, centerX: gc, x0: gx0, x1: gx1 + 1 },
     mine: { floorY: -mF, x0: mx0, x1: mx1 + 1, hall: { floorY: -mF, x0: mh0 + 0.5, x1: mh1 + 0.5 }, faces: mineFaces, centerX: (mx0 + mx1 + 1) / 2, centerY: -mF + refH * 0.9 },
   };
   return { world, dressing: d, layout, probe: standProbe(world) };

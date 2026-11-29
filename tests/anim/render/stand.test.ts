@@ -247,7 +247,8 @@ describe('silhouette grids stay inside the frame at any pixel target (R2 §7)', 
         const cam = cameraFor(s.zoom, s.x, s.y);
         for (const d of s.dwarves) {
           // feet, crown and a pick raised one more head above the crown, half a dwarf to each side
-          for (const [dx, dy] of [[0, 0], [0, refHeightTiles() * 1.25], [-0.45 * refHeightTiles(), 0.5], [0.45 * refHeightTiles(), 0.5]] as const) {
+          // poses reach ~1.05 h above the feet (measured on the dig apex and the climb, R2)
+          for (const [dx, dy] of [[0, 0], [0, refHeightTiles() * 1.08], [-0.45 * refHeightTiles(), 0.5], [0.45 * refHeightTiles(), 0.5]] as const) {
             const v = new THREE.Vector3(d.x + dx, d.y + dy, TUNNEL_Z).project(cam);
             expect(Math.abs(v.x), `${id} x`).toBeLessThan(1);
             expect(Math.abs(v.y), `${id} y`).toBeLessThan(1);

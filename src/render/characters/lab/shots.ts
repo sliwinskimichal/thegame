@@ -186,7 +186,8 @@ export function buildShots(L: StandLayout): Record<ShotId, ShotDef> {
     const cy = L.strips.floors[0]! - 30; // empty air: silhouettes are drawn without the world
     const dx = f.w / 8;
     const dy = f.h / 4;
-    const at = (k: number, row: number) => ({ x: cx + (k - 3.5) * dx, y: cy + (1.5 - row) * dy - 0.42 * h });
+    // feet just above the bottom of the cell: the poses reach ~1.05 h up and ~0.7 h to the sides (measured, R2)
+    const at = (k: number, row: number) => ({ x: cx + (k - 3.5) * dx, y: cy + (1.5 - row) * dy - dy / 2 + 0.03 * h });
     return { cx, cy, at };
   };
   const silShot = (id: ShotId, zoom: 'grod' | 'okolica', namePl: string) => {
@@ -214,7 +215,7 @@ export function buildShots(L: StandLayout): Record<ShotId, ShotDef> {
   // ------------------------------------------------------------------ twarze (v3): heads and shoulders at the Izba density
   {
     const f = frameTiles('izba');
-    const cx = L.izba.torchX;
+    const cx = L.portrait.centerX;
     const xs = [-1.5, -0.5, 0.5, 1.5].map((k) => cx + k * (f.w / 4));
     const facing: (1 | -1)[] = [1, 1, -1, -1];
     add({
@@ -223,9 +224,9 @@ export function buildShots(L: StandLayout): Record<ShotId, ShotDef> {
       kind: 'scene',
       zoom: 'izba',
       x: cx,
-      y: L.izba.floorY + h * 0.72,
+      y: L.portrait.floorY + h * 0.72,
       tod: night,
-      dwarves: ROLES.map((r, i) => dw(r, 801 + i, xs[i]!, L.izba.floorY, facing[i]!, 'idle', 0.1 + 0.2 * i)),
+      dwarves: ROLES.map((r, i) => dw(r, 801 + i, xs[i]!, L.portrait.floorY, facing[i]!, 'idle', 0.1 + 0.2 * i)),
       metrics: ['contrast', 'accent'],
     });
   }

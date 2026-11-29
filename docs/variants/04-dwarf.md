@@ -268,8 +268,12 @@ i kadencję bliską karcie przy tymczasowej prędkości 1,1 kafla/s, nie zmienia
 
 ## 8. Plan rundy 2
 
-**Warianty rundy 2** (każdy w 4 rolach, te same ujęcia + ujęcia skali): **d06 Kontur** i **d04 Wycinanka**, oba
-z proporcjami **A+ z d11** jako osobne podwarianty (d06/A, d06/A+, d04/A, d04/A+), oraz d11 jako kontrola.
+**Start 2026-11-28** (decyzja producenta: skala 1,4 i Gród 95 px tymczasowo, do decyzji właściciela). Briefy i kontrakt
+v3: `docs/team/dwarf-team/BRIEFS-R2.md`. **Priorytet producenta: skok jakości detalu w Izbie** (twarz, broda jako masa
+włosa z warkoczami i znakami cechu, detal stroju, narzędzia z materiałem; LOD0 do 8000 tr.), przy 95 px rola, twarz
+i lampka w 1 s, maszyna stanów na prawdziwej symulacji (`src/sim`, tylko odczyt), reguła tonu stroju dla concept-artist.
+**Warianty rundy 2**: `r2-kontur-a` (d06, A), `r2-kontur-ap` (d06, A+), `r2-wycinanka-ap` (d04, A+, yaw 15–20°),
+`r2-karta-ap` (kontrola = d11 z detalem rundy 2); nowe ujęcia `twarze` (zbliżenia 218 px) i `sim8` (prawdziwa symulacja).
 Zadania z rundy 1:
 1. **Własne LOD1 techniki** (≤ 400 tr.) — w Grodzie finalista ma wyglądać jak w Izbie, nie jak wspólny prymityw.
 2. **Hajer ≠ kowal z sylwetki**: kowal dostaje płaski kapelusz z osłoną karku zamiast kopuły albo wyższy komin

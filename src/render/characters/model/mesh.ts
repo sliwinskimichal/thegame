@@ -18,6 +18,8 @@ export interface VertexAttrs {
   weight: number;
   emissive: number;
   layer: number;
+  /** Outline weight of the hull (contract v3 PartDef.ink: 1 = W1, ~0.31 = Wd, 0 = none). */
+  ink?: number;
 }
 
 const _n3 = new THREE.Matrix3();
@@ -33,6 +35,7 @@ export class MeshBuilder {
   readonly weight: number[] = [];
   readonly emissive: number[] = [];
   readonly layer: number[] = [];
+  readonly ink: number[] = [];
   readonly index: number[] = [];
 
   get vertexCount(): number {
@@ -69,6 +72,7 @@ export class MeshBuilder {
       this.weight.push(a.weight);
       this.emissive.push(a.emissive);
       this.layer.push(a.layer);
+      this.ink.push(a.ink ?? 1);
     }
     for (let t = 0; t < raw.i.length; t += 3) {
       const i0 = raw.i[t]! + base, i1 = raw.i[t + 1]! + base, i2 = raw.i[t + 2]! + base;
@@ -88,6 +92,7 @@ export class MeshBuilder {
     this.weight.push(a.weight);
     this.emissive.push(a.emissive);
     this.layer.push(a.layer);
+    this.ink.push(a.ink ?? 1);
     return this.vertexCount - 1;
   }
 
@@ -114,8 +119,10 @@ export class MeshBuilder {
  * the (quantised) position and the primary bone — flat-shaded corners get one outward direction, so
  * the shell pushed along the normal stays closed.
  */
-export function makeHull(g: THREE.BufferGeometry): THREE.BufferGeometry {
+export function makeHull(g: THREE.BufferGeometry, ink?: readonly number[]): THREE.BufferGeometry {
   const h = g.clone();
+  // contract v3: per-vertex outline weight on the hull (absent = 1)
+  h.setAttribute('aInk', new THREE.Float32BufferAttribute(ink && ink.length === g.getAttribute('position').count ? ink : new Array(g.getAttribute('position').count).fill(1), 1));
   const pos = g.getAttribute('position') as THREE.BufferAttribute;
   const nrm = g.getAttribute('normal') as THREE.BufferAttribute;
   const bones = g.getAttribute('aBones') as THREE.BufferAttribute;
@@ -155,5 +162,5 @@ export function makeHull(g: THREE.BufferGeometry): THREE.BufferGeometry {
 /** One rigid part as its own geometry in bone-local space (instanced-parts mode). */
 export function partMesh(name: string, bone: BoneId, slot: number, b: MeshBuilder, outline: boolean): PartMesh {
   const geometry = b.toGeometry();
-  return { name, bone, geometry, slot, hull: outline ? makeHull(geometry) : null };
+  return { name, bone, geometry, slot, hull: outline ? makeHull(geometry, b.ink) : null };
 }

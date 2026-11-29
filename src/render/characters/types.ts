@@ -116,6 +116,9 @@ export interface PartDef {
    *  draws it (0 = Izba only ... 2 = everywhere, default 2); fromLod > 0 marks LOD2 tokens (default 0). */
   minLod?: 0 | 1 | 2;
   fromLod?: 0 | 1 | 2;
+  /** Outline weight of the part's hull (v3): 1 = W1 silhouette (default), ~0.31 = Wd detail line (belts, patches,
+   *  strands, buckles), 0 = no outline (eyes, flame). Written to the hull attribute `aInk`. */
+  ink?: number;
 }
 
 /** Everything that makes one dwarf (deterministic from the seed). */
@@ -138,10 +141,11 @@ export interface DwarfSpec {
 export const LOD = { IZBA: 0, GROD: 1, OKOLICA: 2 } as const;
 export type LodLevel = (typeof LOD)[keyof typeof LOD];
 /**
- * Triangle budgets per dwarf. LOD1 <= 400 and LOD2 <= 60 (+ lamp sprite) are HARD (tests). LOD0 is SOFT
- * (reported, not blocking): owner 2026-11-28 — main characters, rich in detail, no saving in close-ups.
+ * Triangle budgets per dwarf. LOD1 and LOD2 (+ lamp sprite) are HARD (tests). LOD0 is SOFT (reported, not
+ * blocking): owner 2026-11-28 — main characters, rich in detail, no saving in close-ups.
+ * v3 (round 2, Gród at 95 px): LOD0 soft 8000, LOD1 600 (face, lamp and role must read at 95 px), LOD2 60.
  */
-export const LOD_TRIANGLE_BUDGET: readonly [number, number, number] = [4000, 400, 60];
+export const LOD_TRIANGLE_BUDGET: readonly [number, number, number] = [8000, 600, 60];
 export const LOD_BUDGET_HARD: readonly [boolean, boolean, boolean] = [false, true, true];
 
 /**
@@ -149,6 +153,7 @@ export const LOD_BUDGET_HARD: readonly [boolean, boolean, boolean] = [false, tru
  *  position vec3 · normal vec3 · color vec3 (LINEAR RGB; white where aSlot != FIXED)
  *  aSlot float (SLOT.*) · aBones vec2 (bone ids) · aWeight float (weight of aBones.x; rigid = 1)
  *  aEmissive float · aLayer float (-1, 0, 1; papercut z-order hint, 0 elsewhere)
+ * Hull geometry (v3) may carry `aInk` float: outline width factor per vertex (PartDef.ink; absent = 1).
  */
 export const MESH_ATTRIBUTES = ['position', 'normal', 'color', 'aSlot', 'aBones', 'aWeight', 'aEmissive', 'aLayer'] as const;
 
@@ -295,8 +300,10 @@ export interface ShotDef {
  *  sil75    silhouettes only (black on white): 4 roles × 8 poses at ~75 px
  *  sil24    the same at ~24 px
  *  seq30    silhouettes of 8 consecutive 30 fps frames (walk and dig) — stability between frames
+ *  twarze   (v3) face close-ups at the Izba density: heads and shoulders of the 4 roles in a lamp pool, 3/4 view
+ *  sim8     (v3) 8 frames (every 0.5 s) of a small REAL colony simulation (src/sim) driving the animators
  */
-export const SHOT_IDS = ['izba', 'grod', 'okolica', 'walk8', 'dig8', 'climb8', 'carry8', 'swiatlo', 'sil75', 'sil24', 'seq30'] as const;
+export const SHOT_IDS = ['izba', 'grod', 'okolica', 'walk8', 'dig8', 'climb8', 'carry8', 'swiatlo', 'sil75', 'sil24', 'seq30', 'twarze', 'sim8'] as const;
 export type ShotId = (typeof SHOT_IDS)[number];
 
 /** Camera distance for a given pixel density on a canvas of height H (FOV 30°, like the lab). */

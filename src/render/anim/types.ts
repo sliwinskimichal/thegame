@@ -5,6 +5,8 @@
  *
  * Contract v2 (2026-11-28): character scale is a parameter (the world scales to the models), LOD0 soft,
  * hand pitch in IK, ClipContext.viewYaw/danger/time, runtime re-parenting of tool sockets.
+ * Contract v3 (2026-11-28, round 2): NOTIFY.TOOL_HIT (building), optional ClipContext.worldPerModel/slope,
+ * optional DwarfAnimator.setDetail (animation LOD), head turn toward the camera for face reading.
  *
  * Conventions (shared by model, rig, renderer and lab):
  *  - Units: MODEL units (design metres; dwarf A is 1.294 tall with headgear) for proportions, joints,
@@ -317,6 +319,8 @@ export const NOTIFY = {
   LAND: 5,
   PICK_UP: 6,
   PUT_DOWN: 7,
+  /** Hit of a build / craft stroke (hammer, axe); DIG_HIT stays for digging. */
+  TOOL_HIT: 8,
 } as const;
 
 export interface AnimNotify {
@@ -346,6 +350,10 @@ export interface ClipContext {
   /** 0..1 danger (AnimInput.danger) and the animator's clock (seconds, deterministic) for idle fidgets. */
   danger: number;
   time: number;
+  /** World tiles per model unit (v3; the animator's own value when absent). */
+  worldPerModel?: number;
+  /** Ground slope under the feet (rise / run, model space), 0 on flat floors (v3). */
+  slope?: number;
 }
 
 /**
@@ -386,6 +394,8 @@ export interface DwarfAnimator {
   canCancel(): boolean;
   /** World position of the lamp flame into out[o..o+2]; false when there is no lit lamp. */
   lampWorld(out: Float32Array, o: number): boolean;
+  /** Animation LOD (v3): 0 full, 1 no secondary motion on small parts, 2 Okolica (half rate, no springs), 3 frozen. */
+  setDetail?(level: 0 | 1 | 2 | 3): void;
 }
 
 export interface AnimatorOptions {

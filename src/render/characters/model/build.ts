@@ -51,6 +51,7 @@ export function attrsOf(p: ModelPart, layer = 0): VertexAttrs {
     weight: 1,
     emissive: p.emissive ?? 0,
     layer: p.layer ?? layer,
+    ink: p.ink ?? 1,
   };
 }
 
@@ -73,7 +74,7 @@ function buildWelded(t: TechniqueImpl, parts: ModelPart[], lod: LodLevel, f: Fra
   for (const { part, out } of list) b.add(out.raw, out.space === 'local' ? partMatrix(part) : null, attrsOf(part, out.layer ?? 0));
   if (t.skin && t.skin.lods.includes(lod)) t.skin.build(drawn.filter((p) => p.skin), lod, f, b);
   const geometry = b.toGeometry();
-  return { lod, mode: 'welded', geometry, hull: makeHull(geometry), parts: null, triangles: b.triangles };
+  return { lod, mode: 'welded', geometry, hull: makeHull(geometry, b.ink), parts: null, triangles: b.triangles };
 }
 
 function buildParts(t: TechniqueImpl, parts: ModelPart[], lod: LodLevel, f: Frame, rest: Float32Array): DwarfMesh {
@@ -85,7 +86,7 @@ function buildParts(t: TechniqueImpl, parts: ModelPart[], lod: LodLevel, f: Fram
     const o: [number, number, number] = [rest[part.bone * 3]!, rest[part.bone * 3 + 1]!, rest[part.bone * 3 + 2]!];
     b.add(m.raw, m.space === 'local' ? partMatrix(part) : null, attrsOf(part, m.layer ?? 0), o);
     tris += b.triangles;
-    out.push(partMesh(part.name, part.bone, part.slot, b, !part.name.startsWith('eye.')));
+    out.push(partMesh(part.name, part.bone, part.slot, b, (part.ink ?? 1) > 0 && !part.name.startsWith('eye.')));
   }
   return { lod, mode: 'parts', geometry: null, hull: null, parts: out, triangles: tris };
 }

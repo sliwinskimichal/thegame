@@ -87,27 +87,29 @@ describe('dwarf contract: art direction data', () => {
 });
 
 describe('dwarf contract: lab', () => {
-  it('zooms give ~218 / ~75 / ~24 px dwarves and the matching LOD', () => {
-    const h = totalHeight(PROPORTION_PRESETS.A);
-    expect(refHeightTiles()).toBeCloseTo(h);
+  it('zooms give ~218 / ~95 / ~24 px dwarves and the matching LOD (round 2: scale 1.4)', () => {
+    const h = refHeightTiles();
+    expect(CHARACTER_SCALE.worldPerModel).toBeCloseTo(1.4);
+    expect(h).toBeCloseTo(totalHeight(PROPORTION_PRESETS.A) * 1.4);
     expect(ZOOMS.izba.pxPerTile * h).toBeCloseTo(218);
-    expect(ZOOMS.grod.pxPerTile * h).toBeCloseTo(75);
+    expect(ZOOMS.grod.pxPerTile * h).toBeCloseTo(95);
     expect(ZOOMS.okolica.pxPerTile * h).toBeCloseTo(24);
     for (const z of Object.values(ZOOMS)) {
       expect(lodForPxPerTile(z.pxPerTile)).toBe(z.lod);
       expect(lodForDwarfPx(z.dwarfPx)).toBe(z.lod);
     }
-    // 960x540 crop at the Gród density: d ~ 17.4 (a 1080p screen at d ~ 35)
-    expect(cameraDistance(ZOOMS.grod.pxPerTile, 540)).toBeCloseTo(17.38, 1);
+    // 960x540 crop at the Gród density (95 px dwarf of 1.81 tiles = 52.4 px per tile): d ~ 19.2
+    expect(ZOOMS.grod.pxPerTile).toBeCloseTo(52.44, 1);
+    expect(cameraDistance(ZOOMS.grod.pxPerTile, 540)).toBeCloseTo(19.21, 1);
     expect(LAB_LIGHT_VARIANT).toBe('l12-r2b-ink');
   });
 
   it('the character scale moves the camera, never the dwarf pixel size or the LOD', () => {
     const keep = CHARACTER_SCALE.worldPerModel;
     try {
-      CHARACTER_SCALE.worldPerModel = 1.4;
-      expect(refHeightTiles()).toBeCloseTo(totalHeight(PROPORTION_PRESETS.A) * 1.4);
-      expect(ZOOMS.grod.pxPerTile * refHeightTiles()).toBeCloseTo(75);
+      CHARACTER_SCALE.worldPerModel = 1.0;
+      expect(refHeightTiles()).toBeCloseTo(totalHeight(PROPORTION_PRESETS.A));
+      expect(ZOOMS.grod.pxPerTile * refHeightTiles()).toBeCloseTo(95);
       for (const z of Object.values(ZOOMS)) expect(lodForPxPerTile(z.pxPerTile)).toBe(z.lod);
     } finally {
       CHARACTER_SCALE.worldPerModel = keep;
@@ -123,7 +125,7 @@ describe('dwarf contract: lab', () => {
   });
 
   it('budgets and shots', () => {
-    expect(LOD_TRIANGLE_BUDGET[1]).toBe(400);
+    expect(LOD_TRIANGLE_BUDGET[1]).toBe(600);
     expect(LOD_TRIANGLE_BUDGET[2]).toBe(60);
     expect(LOD_BUDGET_HARD).toEqual([false, true, true]);
     expect(new Set(SHOT_IDS).size).toBe(SHOT_IDS.length);

@@ -47,7 +47,10 @@ export function totalHeight(p: Proportions): number {
  * assume 1 model unit = 1 tile: world inputs (edges, floors, rungs, speeds) are divided by this factor.
  * Set once at start-up (lab: `?scale=`); the tournament reports the recommended value.
  */
-export const CHARACTER_SCALE = { worldPerModel: 1 };
+export const CHARACTER_SCALE = { worldPerModel: 1.4 };
+/** Round 2 runs provisionally at scale 1.4 and Gród 95 px (lead's recommendation, docs/variants/04-dwarf.md
+ *  §6.3; the owner's decision is pending). Round 1 ran at scale 1.0 and Gród 75 px. */
+export const ROUND1 = { worldPerModel: 1, grodPx: 75 } as const;
 
 /** Height of the reference dwarf (preset A, with headgear) in world tiles at the current scale. */
 export function refHeightTiles(): number {
@@ -249,7 +252,7 @@ function zoomDef(id: ZoomDef['id'], namePl: string, dwarfPx: number, lod: ZoomDe
 }
 export const ZOOMS: Readonly<Record<ZoomDef['id'], ZoomDef>> = {
   izba: zoomDef('izba', 'Izba', 218, LOD.IZBA, 4, 1.25),
-  grod: zoomDef('grod', 'Gród', 75, LOD.GROD, 4, 1.25),
+  grod: zoomDef('grod', 'Gród', 95, LOD.GROD, 4, 1.25),
   okolica: zoomDef('okolica', 'Okolica', 24, LOD.OKOLICA, 3, 0),
 };
 /** LOD from the on-screen height of the reference dwarf (px): >= 129 Izba, >= 39 Gród, else Okolica. */

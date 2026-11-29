@@ -14,7 +14,7 @@ import { applyArmFK, blendArmFK, holdsOf, type BakedHold } from '../holds';
 import { AnimPose } from '../pose';
 import { rigData, type RigData } from '../rigdata';
 import { BONE, CARRY, NOTIFY, type AnimClip, type ClipContext, type PoseFrame } from '../types';
-import { fleeSpeed, gear, rdOf, walkSpeed, type AnimCtx } from './common';
+import { FACE_TURN, fleeSpeed, gear, rdOf, walkSpeed, type AnimCtx } from './common';
 
 export const FLAVOUR = { WALK: 0, CARRY: 1, FLEE: 2 } as const;
 
@@ -113,6 +113,7 @@ export function carryStanding(ctx: ClipContext, out: PoseFrame): void {
   out.rot[BONE.SPINE * 3 + 2] -= CARRY_LEAN * 0.55;
   out.rot[BONE.CHEST * 3 + 2] -= CARRY_LEAN * 0.45;
   out.rot[BONE.HEAD * 3 + 2] += CARRY_LEAN * 0.7;
+  out.rot[BONE.HEAD * 3 + 1] -= FACE_TURN;
   out.pos[BONE.PELVIS * 3 + 1] -= 0.012 * rigData(ctx.rig).legUnit;
   locoArms(ctx, out, FLAVOUR.CARRY, 0);
 }

@@ -14,6 +14,7 @@
 import { bump, easeIn, easeInOut, easeOut, frac, hermite, lerp, wrap01 } from './curves';
 import { AnimPose, setIK } from './pose';
 import type { RigData } from './rigdata';
+import { FACE_TURN } from './clips/common';
 import { BONE, IK, type PoseFrame } from './types';
 
 export interface GaitParams {
@@ -238,7 +239,8 @@ export function sampleGait(d: RigData, P: GaitParams, g: GaitGeom, phase: number
   out.root[3] = viewYaw;
   r[BONE.SPINE * 3 + 1] -= viewYaw * 0.45;
   r[BONE.CHEST * 3 + 1] -= viewYaw * 0.4;
-  r[BONE.HEAD * 3 + 1] -= viewYaw * 0.15;
+  // ... and the head a little further, so the face reads while walking (R2 §4)
+  r[BONE.HEAD * 3 + 1] -= viewYaw * 0.15 + FACE_TURN;
   foot(d, P, g, frac(ph), 1, out, slope);
   foot(d, P, g, frac(ph - 0.5), -1, out, slope);
   // free arms swing against the legs (right arm forward with the left leg), slight lag
@@ -330,6 +332,7 @@ function foot(d: RigData, P: GaitParams, g: GaitGeom, u: number, side: 1 | -1, o
     out.pivot[si * 3] = planted ? pvx : ax;
     out.pivot[si * 3 + 1] = planted ? slope * pvx : ayy - ay + yOff;
     out.pivot[si * 3 + 2] = pvz;
+    out.pivotKind[si] = planted && u / duty >= ST ? 1 : 0;
   }
 }
 

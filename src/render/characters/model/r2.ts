@@ -198,7 +198,7 @@ function beard(f: Frame): ModelPart[] {
     minLod: 1,
     round: 1,
     flow: [Math.sin(tilt), -Math.cos(tilt), 0],
-    lod1: { shape: { k: 'outline', pts: decimate(poly, 10), d: dTop }, round: 0 },
+    lod1: { shape: { k: 'outline', pts: decimate(poly, 10), d: dTop } },
   });
   // shallow strands on the front of the mass: Wd lines, tips at the curls
   const fronts = [-0.3, -0.15, 0, 0.15, 0.3];

@@ -359,8 +359,10 @@ export function buildStandWorld(seed = 7): StandWorld {
   planks(gx0, gx1, gF);
   const gc = (gx0 + gx1 + 1) / 2;
   const pf = frameTiles('izba').w / 4; // the line-up spacing of the shot
-  torch(Math.floor(gc - pf), gF - hallH, -HALL_DEPTH + 0.08);
-  torch(Math.floor(gc + pf) - 1, gF - hallH, -HALL_DEPTH + 0.08);
+  // torches at head height, between the pairs of the line-up: every face in the core of a pool
+  const tRow = gF - Math.max(2, Math.ceil(refH));
+  torch(Math.floor(gc - pf), tRow, -HALL_DEPTH + 0.08);
+  torch(Math.floor(gc + pf) - 1, tRow, -HALL_DEPTH + 0.08);
   d.push({ kind: 'shelf', x: gc - 1.2, y: -gF, z: -HALL_DEPTH + 0.2 });
   d.push({ kind: 'barrel', x: gc + 1.6, y: -gF, z: -1.45 });
   d.push({ kind: 'toolrack', x: gc + 0.4, y: -gF + 0.55, z: -HALL_DEPTH + 0.07 });

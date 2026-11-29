@@ -9,6 +9,7 @@ import { SLOT, type DwarfMesh, type DwarfModel, type DwarfSpec, type LodLevel, t
 import { bodyParts, makeFrame, type Frame } from './anatomy';
 import { makeHull, MeshBuilder, partMesh, type VertexAttrs } from './mesh';
 import { atLod, drawnAt, linearRgb, partMatrix, type ModelPart } from './part';
+import { round2Parts } from './r2';
 import { roleGear } from './roles';
 import { applyTaper, type Raw } from './shapes';
 import type { TechniqueImpl } from './techniques/common';
@@ -19,8 +20,11 @@ export interface Assembled {
   rig: RigInput;
 }
 
-/** Parts and rig of one dwarf (technique-independent). */
-export function assemble(spec: DwarfSpec): Assembled {
+/**
+ * Parts and rig of one dwarf (technique-independent). Generation 1 = round-1 parts (frozen variants d01–d12),
+ * generation 2 = round-2 detail layer (r2-* variants).
+ */
+export function assemble(spec: DwarfSpec, generation: 1 | 2 = 1): Assembled {
   const joints = referenceJoints(spec.proportions, new Float32Array(BONE_COUNT * 3));
   const frame = makeFrame(spec, joints);
   const gear = roleGear(frame);
@@ -29,7 +33,7 @@ export function assemble(spec: DwarfSpec): Assembled {
     joints[b * 3 + 1] = y;
     joints[b * 3 + 2] = z;
   }
-  const parts = [...bodyParts(frame), ...gear.parts];
+  const parts = generation === 2 ? round2Parts(frame, bodyParts(frame), gear.parts) : [...bodyParts(frame), ...gear.parts];
   const rig: RigInput = {
     rest: joints,
     toolR: gear.toolR,
@@ -99,8 +103,8 @@ function buildParts(t: TechniqueImpl, parts: ModelPart[], lod: LodLevel, f: Fram
 }
 
 /** Build a complete model with a technique. */
-export function buildModel(variantId: string, viewYawDeg: number, t: TechniqueImpl, spec: DwarfSpec): DwarfModel {
-  const a = assemble(spec);
+export function buildModel(variantId: string, viewYawDeg: number, t: TechniqueImpl, spec: DwarfSpec, generation: 1 | 2 = 1): DwarfModel {
+  const a = assemble(spec, generation);
   const parts = t.refine ? t.refine(a.parts, a.frame) : a.parts;
   const lods = ([0, 1, 2] as const).map((lod) =>
     t.mode === 'parts' ? buildParts(t, parts, lod, a.frame, a.rig.rest) : buildWelded(t, parts, lod, a.frame),

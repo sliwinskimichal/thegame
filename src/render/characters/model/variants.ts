@@ -11,7 +11,7 @@ import { facetedTechnique } from './techniques/faceted';
 import { latheTechnique } from './techniques/lathe';
 import { outlineTechnique } from './techniques/outline';
 import { papercutTechnique } from './techniques/papercut';
-import { primitivesTechnique } from './techniques/primitives';
+import { PRIM_Q_R2, primitivesTechnique } from './techniques/primitives';
 import { sdfTechnique } from './techniques/sdf';
 
 interface VariantDef {
@@ -22,6 +22,8 @@ interface VariantDef {
   proportions: Proportions;
   viewYawDeg: number;
   impl: () => TechniqueImpl;
+  /** 1 = round-1 parts (frozen), 2 = round-2 detail layer. */
+  generation?: 1 | 2;
 }
 
 function variant(d: VariantDef): DwarfVariant {
@@ -35,7 +37,7 @@ function variant(d: VariantDef): DwarfVariant {
     viewYawDeg: d.viewYawDeg,
     build(spec: DwarfSpec) {
       impl ??= d.impl();
-      return buildModel(d.id, d.viewYawDeg, impl, spec);
+      return buildModel(d.id, d.viewYawDeg, impl, spec, d.generation ?? 1);
     },
   };
 }
@@ -153,4 +155,48 @@ export const VARIANT_DEFS: readonly VariantDef[] = [
   },
 ];
 
-export const DWARF_VARIANTS: readonly DwarfVariant[] = VARIANT_DEFS.map(variant);
+/** Round 2 (BRIEFS-R2.md, contract v3): finalists d06 and d04 with the d11 proportions, d11 as the control. */
+export const VARIANT_DEFS_R2: readonly VariantDef[] = [
+  {
+    id: 'r2-kontur-a',
+    namePl: 'Kontur A (r2)',
+    descPl: 'Finalista 1 (d06) z detalem rundy 2: twarz, broda-masa z pasmami, linie wewnętrzne, nowe nakrycia; własne LOD1 z fazą.',
+    technique: 'outline',
+    proportions: P.A,
+    viewYawDeg: 25,
+    impl: () => outlineTechnique({ r2: true }),
+    generation: 2,
+  },
+  {
+    id: 'r2-kontur-ap',
+    namePl: 'Kontur A+ (r2)',
+    descPl: 'Finalista 1 (d06) w proporcjach d11 (barki 0,68, dłonie 0,16, broda 0,40) z detalem rundy 2.',
+    technique: 'outline',
+    proportions: P.A_PLUS,
+    viewYawDeg: 25,
+    impl: () => outlineTechnique({ r2: true }),
+    generation: 2,
+  },
+  {
+    id: 'r2-wycinanka-ap',
+    namePl: 'Wycinanka A+ (r2)',
+    descPl: 'Finalista 2 (d04) w proporcjach d11: karty 0,045 z fazą krawędzi, lekki skręt 18° (bez przeskakiwania), detal rundy 2.',
+    technique: 'papercut',
+    proportions: P.A_PLUS,
+    viewYawDeg: 18,
+    impl: () => papercutTechnique({ r2: true }),
+    generation: 2,
+  },
+  {
+    id: 'r2-karta-ap',
+    namePl: 'Karta A+ (r2)',
+    descPl: 'Kontrola: d11 (prymitywy, proporcje A+) z pełnym detalem rundy 2 i kutymi fazami narzędzi i okuć.',
+    technique: 'primitives',
+    proportions: P.A_PLUS,
+    viewYawDeg: 40,
+    impl: () => primitivesTechnique('welded', PRIM_Q_R2, { forge: true }),
+    generation: 2,
+  },
+];
+
+export const DWARF_VARIANTS: readonly DwarfVariant[] = [...VARIANT_DEFS, ...VARIANT_DEFS_R2].map(variant);

@@ -147,7 +147,13 @@ export function meshShape(part: ModelPart, q: Quality): Raw {
     }
     case 'outline': {
       const steps = q.bevelSteps ?? 0;
-      const b = steps > 0 ? Math.min(sh.d * 0.4, 0.035) * (part.round ?? 0) : 0;
+      // the inset must stay below the smallest feature (curls) or the bevelled cap self-intersects
+      let minEdge = Infinity;
+      for (let i = 0; i < sh.pts.length; i++) {
+        const a = sh.pts[i]!, c = sh.pts[(i + 1) % sh.pts.length]!;
+        minEdge = Math.min(minEdge, Math.hypot(c[0] - a[0], c[1] - a[1]));
+      }
+      const b = steps > 0 ? Math.min(sh.d * 0.4, 0.035, minEdge * 0.3) * (part.round ?? 0) : 0;
       return extrude(sh.pts as P2[], sh.d, b > 0.002 ? { bf: b, sf: steps, bb: b, sb: steps, creaseDeg: 35 } : { creaseDeg: 35 });
     }
   }
@@ -237,7 +243,7 @@ export function depthLayer(z0: number, z1: number): -1 | 0 | 1 {
  * and a union hull that stays compact (hull area <= 1.12 × the summed areas) — protrusions such as a
  * hood's spike or separated frame bars keep their own card.
  */
-export function mergeGroups(parts: readonly ModelPart[], profiles: readonly Profile[]): number[][] {
+export function mergeGroups(parts: readonly ModelPart[], profiles: readonly Profile[], maxRatio = 1.12): number[][] {
   const key = (p: ModelPart, pr: Profile) =>
     `${p.bone}|${p.slot}|${p.slot === 0 ? p.color : ''}|${p.emissive ?? 0}|${p.layer ?? depthLayer(pr.z0, pr.z1)}|${p.shape.k === 'outline' ? p.name : ''}`;
   const keys = parts.map((p, i) => key(p, profiles[i]!));
@@ -265,7 +271,7 @@ export function mergeGroups(parts: readonly ModelPart[], profiles: readonly Prof
       if (!(g.bb[0] - m <= bb[2] && bb[0] - m <= g.bb[2] && g.bb[1] - m <= bb[3] && bb[1] - m <= g.bb[3])) continue;
       const hull = convexHull2([...g.pts, ...pr.poly]);
       const sum = g.sum + area(pr.poly);
-      if (area(hull) > 1.12 * sum) continue;
+      if (area(hull) > maxRatio * sum) continue;
       g.idx.push(i);
       g.pts = hull;
       g.sum = sum;

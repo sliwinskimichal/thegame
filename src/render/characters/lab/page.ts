@@ -13,8 +13,11 @@
  * Automation: window.__dwarf (DwarfLabApi + extras), used by scripts/dwarf-tournament.mjs.
  */
 import * as THREE from 'three';
-import { animMetrics, createAnimator, MV, SIM, WORK } from '../../anim/index';
+import { animMetrics, AS, CARRY, createAnimator, MV, SIM, SimAnimBridge, WORK } from '../../anim/index';
 import type { AnimInput, AnimWorldProbe } from '../../anim/types';
+import { buildHeightfield } from '../../heightfield';
+import { CONFIG } from '../../../config';
+import { ColonySim } from '../../../sim/colony';
 import { daylightAt } from '../../daylight';
 import { WorldTex } from '../../worldTex';
 import { LightField } from '../../../world/lightfield';
@@ -145,7 +148,8 @@ export function startDwarfLab(): void {
     if (!lv) fail(`nieznane światło "${lightId}" (v1 albo: ${LIGHT_VARIANTS.map((v) => v.id).join(', ')})`);
     styleParams = illParams({ ...I08_DRAWING, ...lv!.params });
   }
-  const mirror = params.get('mirror') ?? 'discard';
+  // R2 §7: hardware culling per facing ('split', 2 buckets per role) is the default; 'discard' = round 1
+  const mirror = params.get('mirror') ?? 'split';
   if (mirror !== 'discard' && mirror !== 'split') fail(`nieznany tryb lustra "${mirror}" (discard | split)`);
   const benchMix = params.get('benchmix') === '1';
   const enginePx = params.has('enginepx') ? Number(params.get('enginepx')) : LAB_FRAME.enginePxScale;
@@ -198,6 +202,12 @@ export function startDwarfLab(): void {
 
   // ---- the style with the crowd as extra content
   let scene!: THREE.Scene;
+  // sim8 shows its 8 frames as a 4 x 2 sheet in a 2D overlay (the screenshot of the page captures it)
+  const overlay = document.createElement('canvas');
+  overlay.width = canvas.clientWidth || innerWidth;
+  overlay.height = canvas.clientHeight || innerHeight;
+  overlay.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;display:none;';
+  canvas.after(overlay);
   let u!: Record<string, THREE.IUniform>;
   const ctx: StyleContext = {
     renderer,
@@ -216,8 +226,11 @@ export function startDwarfLab(): void {
     sc.traverse((o) => {
       const mat = (o as THREE.Mesh).material as THREE.Material | undefined;
       if (o instanceof THREE.Mesh && mat && (mat.transparent || mat.depthWrite === false)) o.layers.set(LAYER_OTHER);
+      // the terrain is the heightfield (aEdge): sim8 rebuilds it while the colony digs
+      if (o instanceof THREE.Mesh && o.geometry.getAttribute('aEdge')) terrain = o;
     });
   });
+  let terrain: THREE.Mesh | null = null;
   const lights = { pos: u.uDynPos!.value as THREE.Vector4[], col: u.uDynCol!.value as THREE.Vector4[], count: u.uDynCount as THREE.IUniform<number> };
   const makeCrowd = () => {
     const c = new CrowdRenderer({ style: u, lights, layer: LAYER_CROWD, mirror: mirror as 'discard' | 'split', tone });
@@ -236,9 +249,9 @@ export function startDwarfLab(): void {
     const spec = specOf(variant)(seed, role, social as ShotDwarf['social'], variant.proportions);
     return { ...t, spec, rig: { ...t.rig, seed } };
   };
-  const makeMember = (d: ShotDwarf): CrowdMemberEx => {
+  const makeMember = (d: ShotDwarf, probe: AnimWorldProbe = animProbe): CrowdMemberEx => {
     const model = modelFor(d.role, d.seed, d.social);
-    const anim = createAnimator(model.rig, { viewYawDeg: model.viewYawDeg, worldPerModel: CHARACTER_SCALE.worldPerModel, probe: animProbe });
+    const anim = createAnimator(model.rig, { viewYawDeg: model.viewYawDeg, worldPerModel: CHARACTER_SCALE.worldPerModel, probe });
     return { model, anim, visible: true, lampOn: d.lampOn !== false };
   };
 
@@ -304,10 +317,22 @@ export function startDwarfLab(): void {
     (u.uCamPos!.value as THREE.Vector3).copy(camera.position);
   }
 
+  /** Silhouette grids stand in the air of the frame (no world): flat floors exactly under every row of feet. */
+  const flatProbe = (feet: readonly number[]): AnimWorldProbe => ({
+    floorAt(_x: number, y: number): number {
+      let best = Number.NaN;
+      for (const f of feet) if (Math.abs(f - y) <= 1 && !(Math.abs(best - y) <= Math.abs(f - y))) best = f;
+      return best;
+    },
+    ladder: stand.probe.ladder,
+    playZ: () => TUNNEL_Z,
+  });
+
   function stage(id: ShotId): Staged {
     const shot = shots[id];
+    const probe = shot.kind === 'sil' ? flatProbe([...new Set(shot.dwarves.map((d) => d.y))]) : animProbe;
     const members = shot.dwarves.map((d) => {
-      const m = makeMember(d);
+      const m = makeMember(d, probe);
       poseMember(m, d);
       return m;
     });
@@ -447,8 +472,122 @@ export function startDwarfLab(): void {
     return performance.now() - t0;
   };
 
+  // ---- sim8: a small REAL colony (src/sim) drives the animators through the animation team's bridge
+  const SIM_WARMUP_S = 1.5;
+  const SIM_STEP_S = 0.5;
+  let simFrames: string[] = [];
+  const simCanvas = document.createElement('canvas');
+  function syncWorldGpu(): void {
+    tex.sync();
+    light.compute(world);
+    if (lightGain !== 1) {
+      for (let i = 0; i < light.r.length; i++) {
+        light.r[i]! *= lightGain;
+        light.g[i]! *= lightGain;
+        light.b[i]! *= lightGain;
+      }
+      light.pack();
+    }
+    tex.light.needsUpdate = true;
+    if (terrain) {
+      terrain.geometry.dispose();
+      terrain.geometry = buildHeightfield(world, 0, 0, world.w, world.h);
+    }
+  }
+  function runSim8(): { staged: Staged; renderMs: number } {
+    const shot = shots.sim8;
+    placeCamera(shot);
+    // the colony digs: snapshot the stand world, give it back afterwards (every other shot stays identical)
+    const keys = ['mat', 'bg', 'cav', 'depth', 'fluid', 'fluidKind', 'flags', 'baseCav', 'baseDepth'] as const;
+    const snap = keys.map((k) => world[k].slice());
+    const props = world.props.slice();
+    const colony = new ColonySim(world, { seed: 8 });
+    const m = stand.layout.mine;
+    const floorRow = -m.floorY;
+    const n = shot.dwarves.length;
+    for (const d of shot.dwarves) colony.dwarves.spawn(Math.floor(d.x), floorRow - 1);
+    for (const f of m.faces) colony.orderDig(f.x, f.rows[0], f.x + f.dir * 2, f.rows[1]);
+    colony.orderStockpile(Math.floor(m.hall.x0), floorRow - 1, Math.floor(m.hall.x1), floorRow - 1);
+    const models: DwarfModel[] = [];
+    const sdOf = (d: number) => shot.dwarves[d % n]!;
+    const bridge = new SimAnimBridge(
+      colony,
+      (d) => {
+        const sd = sdOf(d);
+        const model = modelFor(sd.role, sd.seed + 97 * Math.floor(d / n), sd.social);
+        models[d] = model;
+        return createAnimator(model.rig, { viewYawDeg: model.viewYawDeg, worldPerModel: CHARACTER_SCALE.worldPerModel, probe: animProbe });
+      },
+      { carryStyle: (d) => (sdOf(d).role === ROLE.PORTER ? CARRY.BACK : CARRY.HANDS) },
+    );
+    const TICK = 1 / CONFIG.tickRate;
+    const DT = 1 / 60;
+    let acc = 0;
+    let version = world.terrainVersion;
+    const advance = (seconds: number) => {
+      for (let t = 0; t < seconds - 1e-9; t += DT) {
+        acc += DT;
+        while (acc >= TICK) {
+          colony.step();
+          bridge.afterTick();
+          acc -= TICK;
+        }
+        bridge.update(DT, acc / TICK);
+      }
+    };
+    const members = (): CrowdMemberEx[] =>
+      models.map((model, d) => ({ model, anim: bridge.animators[d]!, visible: bridge.animators[d]!.state !== AS.HIDDEN, lampOn: true }));
+    advance(SIM_WARMUP_S);
+    simFrames = [];
+    simCanvas.width = W;
+    simCanvas.height = H;
+    const c2 = simCanvas.getContext('2d')!;
+    const sheet = overlay.getContext('2d')!;
+    sheet.fillStyle = '#000';
+    sheet.fillRect(0, 0, W, H);
+    let staged: Staged = { shot, members: [] };
+    let renderMs = 0;
+    for (let k = 0; k < 8; k++) {
+      if (k > 0) advance(SIM_STEP_S);
+      if (world.terrainVersion !== version) {
+        version = world.terrainVersion;
+        syncWorldGpu();
+      }
+      staged = { shot, members: members() };
+      const t0 = performance.now();
+      renderColor(staged);
+      const img = readCanvas();
+      renderMs += performance.now() - t0;
+      c2.putImageData(new ImageData(new Uint8ClampedArray(img.data), W, H), 0, 0);
+      simFrames.push(simCanvas.toDataURL('image/png'));
+      const tx = (k % 4) * (W / 4);
+      const ty = Math.floor(k / 4) * (H / 2);
+      // each tile: the middle of the frame at full density (Gród), 2:1 so the mine reads across
+      sheet.drawImage(simCanvas, W / 4, H / 4, W / 2, H / 2, tx, ty, W / 4, H / 2);
+      sheet.fillStyle = '#ffe6b4';
+      sheet.font = '12px monospace';
+      sheet.fillText(`t = ${(SIM_WARMUP_S + k * SIM_STEP_S).toFixed(1)} s`, tx + 6, ty + 16);
+    }
+    simState = colony.dwarves.state.slice(0, colony.dwarves.n).join(',');
+    bridge.dispose();
+    snap.forEach((a, i) => (world[keys[i]!] as Uint8Array).set(a));
+    world.props = props;
+    world.terrainVersion++;
+    syncWorldGpu();
+    overlay.style.display = 'block';
+    current = staged;
+    return { staged, renderMs: renderMs / 8 };
+  }
+  let simState = '';
+
   async function shot(id: ShotId): Promise<{ boxes: Box[]; renderMs: number }> {
     if (!SHOT_IDS.includes(id)) throw new Error(`[dwarves] nieznane ujęcie "${id}"`);
+    overlay.style.display = 'none';
+    if (id === 'sim8') {
+      const r = runSim8();
+      hudText(`${variant.namePl} · ${r.staged.shot.namePl} · ${r.renderMs.toFixed(1)} ms/klatka`);
+      return { boxes: r.staged.members.map(boxOf), renderMs: r.renderMs };
+    }
     const s = stage(id);
     const sil = s.shot.kind === 'sil';
     // first frame compiles shaders; the measured frame is the second (same image)
@@ -470,6 +609,7 @@ export function startDwarfLab(): void {
   };
 
   async function analyze(id: ShotId): Promise<ShotMetrics> {
+    if (id === 'sim8') return { shot: id }; // the frames are the evidence; a re-run would only repeat them
     const { boxes } = await shot(id);
     const s = current!;
     const res: ShotMetrics = { shot: id };
@@ -666,6 +806,8 @@ export function startDwarfLab(): void {
     heights: () => ({ model: templates.map(modelHeight), median: variantHeight(templates), tiles: variantHeight(templates) * CHARACTER_SCALE.worldPerModel, refTiles: refHeightTiles() }),
     stats: () => ({ ...crowd.stats }),
     poseErrors: () => [...poseErrors],
+    simFrames: () => [...simFrames],
+    simState: () => simState,
     tone: () => ({ ...tone }),
     playZ: TUNNEL_Z,
   };

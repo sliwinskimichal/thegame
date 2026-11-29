@@ -18,6 +18,8 @@ export class AnimPose extends PoseFrame {
   readonly contact = new Float32Array(2);
   /** Per foot: root-space point that must not move while planted (heel, flat sole or toe). */
   readonly pivot = new Float32Array(6);
+  /** Per foot: which point is the pivot (0 heel / flat sole, 1 toe) — the foot lock re-anchors on a switch. */
+  readonly pivotKind = new Float32Array(2);
   /** Pole hint per effector (root space, 0,0,0 = rig default). */
   readonly pole = new Float32Array(IK_COUNT * 3);
   /** Per tool socket (0 TOOL_R, 1 TOOL_L): 0 = in the hand, 1 = slung on the back (child of CHEST). */
@@ -27,6 +29,7 @@ export class AnimPose extends PoseFrame {
     super.reset();
     this.contact.fill(0);
     this.pivot.fill(0);
+    this.pivotKind.fill(0);
     this.pole.fill(0);
     this.attach.fill(0);
     return this;
@@ -37,6 +40,7 @@ export class AnimPose extends PoseFrame {
     if (o instanceof AnimPose) {
       this.contact.set(o.contact);
       this.pivot.set(o.pivot);
+      this.pivotKind.set(o.pivotKind);
       this.pole.set(o.pole);
       this.attach.set(o.attach);
     }
@@ -49,6 +53,7 @@ export class AnimPose extends PoseFrame {
       for (let i = 0; i < 2; i++) {
         // contact is a flag: the target pose decides once it dominates
         this.contact[i] = t < 0.5 ? a.contact[i]! : b.contact[i]!;
+        this.pivotKind[i] = t < 0.5 ? a.pivotKind[i]! : b.pivotKind[i]!;
         this.attach[i] = a.attach[i]! + (b.attach[i]! - a.attach[i]!) * t;
       }
       for (let i = 0; i < 6; i++) this.pivot[i] = a.pivot[i]! + (b.pivot[i]! - a.pivot[i]!) * t;

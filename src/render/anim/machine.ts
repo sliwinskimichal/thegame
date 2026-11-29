@@ -91,6 +91,9 @@ export const STATE_CLIP: Readonly<Record<number, StateInfo>> = {
   [AS.RIDE]: { clip: 'idle', drive: DRIVE.TIME },
 };
 
+/** Bones whose yaw turns the body cards (papercut twist limit). */
+const TWIST_CHAIN = [BONE.PELVIS, BONE.SPINE, BONE.CHEST, BONE.HEAD] as const;
+
 /** Clip id -> the state pose() reports. */
 const CLIP_STATE: Readonly<Record<string, number>> = {
   idle: AS.IDLE,
@@ -124,6 +127,8 @@ export class Animator implements DwarfAnimator {
   readonly probe: AnimWorldProbe | null;
   /** Constant per-seed beard scale (crowd variety, ±10%). */
   readonly beardScale: number;
+  /** Largest turn of the body cards from facing the camera (papercut: never edge-on), radians. */
+  readonly maxTwist: number;
 
   private readonly sec: Secondary;
   private readonly ctx: AnimCtx;
@@ -170,6 +175,11 @@ export class Animator implements DwarfAnimator {
   private readonly nq = new Float64Array(NOTIFY_CAP * 6);
   private nCount = 0;
   private readonly tmp = new Float64Array(8);
+  /** Foot lock per foot: world correction (x, y, z), last displayed pivot (x, y, z), state. */
+  private readonly lockCorr = new Float64Array(6);
+  private readonly lockPrev = new Float64Array(6);
+  private readonly lockKind = new Float64Array(2);
+  private readonly lockOn = new Uint8Array(2);
   /** Animation LOD (proposal to the contract): 0 full, 1 springs every 2nd frame, 2 Okolica (24 px):
    *  no secondary motion and the skeleton solved every 2nd frame (alternating by seed, the placement
    *  still moves every frame), 3 culled: state machine and phases only, bones left as they were. */
@@ -187,6 +197,8 @@ export class Animator implements DwarfAnimator {
     this.viewYaw = (opts.viewYawDeg * Math.PI) / 180;
     this.probe = opts.probe ?? null;
     this.beardScale = 0.9 + 0.2 * this.d.seedC;
+    const mt = (opts as AnimatorOptions & { maxTwistDeg?: number }).maxTwistDeg;
+    this.maxTwist = mt !== undefined && mt > 0 ? (mt * Math.PI) / 180 : Math.PI;
     this.sec = new Secondary(this.rig);
     this.ctx = {
       rig: input,
@@ -229,6 +241,7 @@ export class Animator implements DwarfAnimator {
     const halfRate = this.detail === 2 && ((this.frame + (this.d.input.seed & 1)) & 1) === 1;
     if (this.detail < 3 && !halfRate) {
       this.floorProbe(this.out);
+      this.footLock(dt);
       this.rig.solve(this.out);
       const jumped = Math.abs(this.wx - this.prevWx) > 0.5 || Math.abs(this.wy - this.prevWy) > 0.5;
       if (jumped || this.state === AS.HIDDEN || this.detail >= 2) this.sec.reset();
@@ -273,6 +286,7 @@ export class Animator implements DwarfAnimator {
     const baseX = input.x;
     let baseY = input.y;
     if (this.drive === DRIVE.LATTICE) baseY = this.latticeY(input.y, phase);
+    ctx.cycle = this.drive === DRIVE.LATTICE ? this.latticeCycle(baseY - 1e-6) : 0;
     const playZ = this.probe ? this.probe.playZ(baseY) : -0.45;
     this.wz = clipId === 'climb' ? this.ladderZ() : playZ;
     // pre-roll the springs over the previous 0.75 cycle so the beard and aprons lag like in motion
@@ -547,6 +561,7 @@ export class Animator implements DwarfAnimator {
       this.phase = frac(this.phase + dist / Math.max(1e-6, len));
     } else if (this.drive === DRIVE.LATTICE) {
       this.phase = this.latticePhase(this.wy);
+      this.ctx.cycle = this.latticeCycle(this.wy);
     } else if (this.drive === DRIVE.EDGE) {
       this.phase = input.edge ? Math.min(1, Math.max(0, input.edge.t)) : 1;
     } else if (s === AS.LAND) {
@@ -597,6 +612,9 @@ export class Animator implements DwarfAnimator {
   }
   private latticePhase(wy: number): number {
     return frac((wy - this.rungOff()) / (2 * this.rungSp()));
+  }
+  private latticeCycle(wy: number): number {
+    return Math.floor((wy - this.rungOff()) / (2 * this.rungSp()) + 1e-9);
   }
   private latticeY(y: number, phase: number): number {
     const sp = this.rungSp();
@@ -675,11 +693,37 @@ export class Animator implements DwarfAnimator {
 
   private finalize(p: AnimPose): void {
     p.scale[BONE.BEARD] *= this.beardScale;
+    if (this.maxTwist < Math.PI) this.limitTwist(p);
     // the load is shown only while carried (pick-up: from the bottom of the bend; put-down: until it)
     let load = this.carrying > CARRY.NONE ? 1 : 0;
     if (this.pickT >= 0 && this.pickT < PICK_BOTTOM) load = this.pickKind === NOTIFY.PICK_UP ? 0 : 1;
     p.scale[BONE.LOAD] = load;
     if (this.state === AS.HIDDEN) p.scale[BONE.ROOT] = 0;
+  }
+
+  /**
+   * Papercut option (AnimatorOptions.maxTwistDeg, proposal): flat cards must never turn edge-on to
+   * the camera. The body chain's yaw (placement yaw + pelvis + spine + chest + head) is clamped to
+   * ±maxTwist from facing the camera by trimming each bone's local yaw (and the root yaw first).
+   */
+  private limitTwist(p: AnimPose): void {
+    const lim = this.maxTwist;
+    let acc = p.root[3]! - this.viewYaw;
+    if (acc > lim) {
+      p.root[3] -= acc - lim;
+      acc = lim;
+    } else if (acc < -lim) {
+      p.root[3] += -lim - acc;
+      acc = -lim;
+    }
+    for (const b of TWIST_CHAIN) {
+      const y = p.rot[b * 3 + 1]!;
+      let next = acc + y;
+      if (next > lim) next = lim;
+      else if (next < -lim) next = -lim;
+      p.rot[b * 3 + 1] = next - acc;
+      acc = next;
+    }
   }
 
   /** placement = T(world root + k M offset) · S(k) · M(sx) · Ry(root yaw - view yaw). */
@@ -732,6 +776,69 @@ export class Animator implements DwarfAnimator {
       if (dy < -lim) dy = -lim;
       p.ik[e * 4 + 1] += dy;
       p.pivot[s * 3 + 1] += dy;
+    }
+  }
+
+  /**
+   * Foot lock (gait states): a planted foot keeps its world position even when the clip's stance
+   * moves under it (speed change mid-stance: crawl edges, picking up a load; root corrections). The
+   * world correction is applied to the foot's IK target and fades out over the swing (~0.1 s), so
+   * nothing jumps. Re-anchors when the pivot switches heel -> toe; resets on turns, teleports and
+   * state changes.
+   */
+  private footLock(dt: number): void {
+    const p = this.out;
+    const st = this.state;
+    const gaitState = st === AS.WALK || st === AS.FLEE || st === AS.STAIRS;
+    const m = this.placement;
+    const k = this.k;
+    const turning = this.turnT < 1;
+    const jumped = Math.abs(this.wx - this.prevWx) > 0.5 || Math.abs(this.wy - this.prevWy) > 0.5;
+    const c = this.lockCorr;
+    const pv = this.lockPrev;
+    const t = this.tmp;
+    const decay = dt > 0 ? Math.exp(-dt / 0.08) : 1;
+    for (let s = 0; s < 2; s++) {
+      const o = s * 3;
+      if (!gaitState || turning || jumped || this.blendT < this.blendDur) {
+        this.lockOn[s] = 0;
+        c[o] = c[o + 1] = c[o + 2] = 0;
+        continue;
+      }
+      // the clip's pivot in the world now
+      this.toWorld(p.pivot[o]!, p.pivot[o + 1]!, p.pivot[o + 2]!, t, 0);
+      if (p.contact[s] === 1) {
+        if (this.lockOn[s] === 1 && this.lockKind[s] === p.pivotKind[s]) {
+          // keep the last displayed pivot: correction = displayed - clip
+          c[o] = pv[o]! - t[0]!;
+          c[o + 1] = pv[o + 1]! - t[1]!;
+          c[o + 2] = pv[o + 2]! - t[2]!;
+        }
+        // (a new stance or a heel -> toe switch keeps the current correction and re-anchors)
+        this.lockOn[s] = 1;
+        this.lockKind[s] = p.pivotKind[s]!;
+      } else {
+        this.lockOn[s] = 0;
+        c[o] *= decay;
+        c[o + 1] *= decay;
+        c[o + 2] *= decay;
+      }
+      pv[o] = t[0]! + c[o]!;
+      pv[o + 1] = t[1]! + c[o + 1]!;
+      pv[o + 2] = t[2]! + c[o + 2]!;
+      if (c[o] === 0 && c[o + 1] === 0 && c[o + 2] === 0) continue;
+      // world correction -> root space: (k R S)ᵀ / k² (placement is k · mirror · yaw, orthogonal)
+      const ik = (s === 0 ? IK.FOOT_R : IK.FOOT_L) * 4;
+      const inv = 1 / (k * k);
+      const dx = (m[0]! * c[o]! + m[1]! * c[o + 1]! + m[2]! * c[o + 2]!) * inv;
+      const dy = (m[4]! * c[o]! + m[5]! * c[o + 1]! + m[6]! * c[o + 2]!) * inv;
+      const dz = (m[8]! * c[o]! + m[9]! * c[o + 1]! + m[10]! * c[o + 2]!) * inv;
+      p.ik[ik] += dx;
+      p.ik[ik + 1] += dy;
+      p.ik[ik + 2] += dz;
+      p.pivot[o] += dx;
+      p.pivot[o + 1] += dy;
+      p.pivot[o + 2] += dz;
     }
   }
 

@@ -24,7 +24,7 @@ import { bump, easeInOut, easeInOut5, easeOut, seg, strikeIn } from '../curves';
 import { AnimPose, setIK } from '../pose';
 import type { RigData } from '../rigdata';
 import { BONE, IK, NOTIFY, type AnimClip, type ClipContext, type PoseFrame, type ToolInfo } from '../types';
-import { gear, plantFoot, rdOf, tileSize } from './common';
+import { FACE_TURN, gear, plantFoot, rdOf, tileSize } from './common';
 import { scratchRig } from './idle';
 import type { StrikeClip } from './index';
 
@@ -385,7 +385,7 @@ function sampleSwing(ctx: ClipContext, phase: number, out: PoseFrame, mode: numb
   r[BONE.SPINE * 3 + 2] = -k.lean * 0.5;
   r[BONE.CHEST * 3 + 1] = k.yaw * 0.35;
   r[BONE.CHEST * 3 + 2] = -k.lean * 0.5;
-  r[BONE.HEAD * 3 + 1] = -k.yaw * 0.6;
+  r[BONE.HEAD * 3 + 1] = -k.yaw * 0.6 - FACE_TURN;
   r[BONE.HEAD * 3 + 2] = k.lean * 0.6 - 0.14 * hitness;
   // staggered stance: left foot forward, back foot turned out; weight follows the pelvis
   // (within the legs' reach at the deepest knee bend of the strike: no pelvis drop)

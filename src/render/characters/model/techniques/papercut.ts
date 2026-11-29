@@ -64,31 +64,37 @@ interface Card {
   thick: number;
 }
 
-function buildCards(parts: readonly ModelPart[], lod: LodLevel): Card[] {
+function buildCards(parts: readonly ModelPart[], lod: LodLevel, thick = 0.032, lod1Verts = 6, mergeRatio = 1.12): Card[] {
   const prof: Profile[] = parts.map((p) => partProfile(p, flatSkew(p)));
   const layerOf = (p: ModelPart, pr: Profile) => (p.layer ?? depthLayer(pr.z0, pr.z1)) as -1 | 0 | 1;
   const cards: Card[] = [];
   if (lod === 1) {
-    for (const g of mergeGroups(parts, prof)) {
+    for (const g of mergeGroups(parts, prof, mergeRatio)) {
       const first = parts[g[0]!]!;
       const pts = g.flatMap((i) => prof[i]!.poly);
       const poly = g.length === 1 ? prof[g[0]!]!.poly : convexHull2(pts);
-      const n = profileVerts(poly, 0.125, 3, 6);
+      const n = profileVerts(poly, lod1Verts > 6 ? 0.1 : 0.125, 3, lod1Verts);
       // the group is sorted largest first: the dominant part sets the draw order
-      cards.push({ part: first, poly: reduceProfile(poly, n), layer: layerOf(first, prof[g[0]!]!), prio: cardPrio(first), order: g[0]!, thick: 0.03 });
+      cards.push({ part: first, poly: reduceProfile(poly, n), layer: layerOf(first, prof[g[0]!]!), prio: cardPrio(first), order: g[0]!, thick: thick * 0.94 });
     }
   } else {
     parts.forEach((p, i) => {
       const pr = prof[i]!;
       const n = profileVerts(pr.poly, 0.022, 4, 26);
       const small = Math.abs(pr.z1 - pr.z0) < 0.05 && n <= 6;
-      cards.push({ part: p, poly: reduceProfile(pr.poly, n), layer: layerOf(p, pr), prio: cardPrio(p), order: i, thick: small ? 0.02 : 0.032 });
+      cards.push({ part: p, poly: reduceProfile(pr.poly, n), layer: layerOf(p, pr), prio: cardPrio(p), order: i, thick: small ? thick * 0.62 : thick });
     });
   }
   return cards;
 }
 
-export function papercutTechnique(): TechniqueImpl {
+/**
+ * Round 2 (`r2`): cards 0.045 thick with a chamfered front edge (a printed-card bevel that catches light at a
+ * slight yaw of 15–20°, so turning cards never flip to a sliver), more LOD1 vertices (own LOD1, budget 600).
+ */
+export function papercutTechnique(opts: { r2?: boolean } = {}): TechniqueImpl {
+  const thick = opts.r2 ? 0.045 : 0.032;
+  const bevel = opts.r2 ? 0.009 : 0;
   return {
     technique: 'papercut',
     mode: 'welded',
@@ -99,12 +105,16 @@ export function papercutTechnique(): TechniqueImpl {
       const cards = buildCards(
         parts.filter((p) => p.fromLod !== 2),
         lod,
+        thick,
+        opts.r2 ? 7 : 6,
+        opts.r2 ? 1.3 : 1.12,
       );
       for (const layer of [-1, 0, 1] as const) {
         const inLayer = cards.filter((c) => c.layer === layer).sort((a, b) => a.prio - b.prio || a.order - b.order);
         inLayer.forEach((c, rank) => {
           const z = LAYER_Z[layer] + rank * STEP;
-          const raw = extrude(c.poly, c.thick, { creaseDeg: 30 });
+          const b = Math.min(bevel, c.thick * 0.3);
+          const raw = extrude(c.poly, c.thick, b > 0.003 && lod === 0 ? { bf: b, sf: 1, creaseDeg: 30 } : { creaseDeg: 30 });
           for (let k = 2; k < raw.p.length; k += 3) raw.p[k] = raw.p[k]! + z;
           out.push({ part: c.part, out: { raw, space: 'model', layer } });
         });

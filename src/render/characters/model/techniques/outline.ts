@@ -31,7 +31,11 @@ function slab(poly: P2[], z0: number, z1: number, bf: number, sf: number, bb = 0
   return raw;
 }
 
-export function outlineTechnique(): TechniqueImpl {
+/**
+ * Round 2 (`r2`): LOD1 keeps the technique's look at Gród — merged compact groups extruded with a 1-step
+ * rounded bevel on the camera side, more profile vertices (own LOD1, budget 600).
+ */
+export function outlineTechnique(opts: { r2?: boolean } = {}): TechniqueImpl {
   return {
     technique: 'outline',
     mode: 'welded',
@@ -41,10 +45,19 @@ export function outlineTechnique(): TechniqueImpl {
       const body = parts.filter((q) => q.fromLod !== 2);
       const prof: Profile[] = body.map((p) => partProfile(p));
       if (lod === 1) {
-        for (const g of mergeGroups(body, prof)) {
+        for (const g of mergeGroups(body, prof, opts.r2 ? 1.3 : 1.12)) {
           const poly = g.length === 1 ? prof[g[0]!]!.poly : convexHull2(g.flatMap((i) => prof[i]!.poly));
           const z0 = Math.min(...g.map((i) => prof[i]!.z0));
           const z1 = Math.max(...g.map((i) => prof[i]!.z1));
+          if (opts.r2) {
+            const r = inradius(poly);
+            const lead = body[g[0]!]!;
+            const big = r > 0.05 && z1 - z0 > 0.2 && lead.ident !== 'load';
+            const n = profileVerts(poly, 0.1, 3, big ? 8 : 5);
+            const bevel = big ? Math.min(0.05, 0.3 * Math.min(z1 - z0, 2 * r)) : 0;
+            out.push({ part: body[g[0]!]!, out: { raw: slab(reduceProfile(poly, n), z0, z1, bevel, bevel > 0.006 ? 1 : 0), space: 'model' } });
+            continue;
+          }
           const n = profileVerts(poly, 0.125, 3, 6);
           out.push({ part: body[g[0]!]!, out: { raw: slab(reduceProfile(poly, n), z0, z1, 0, 0), space: 'model' } });
         }

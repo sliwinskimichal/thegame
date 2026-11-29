@@ -16,11 +16,11 @@
  * yaw ψ a model point (x, z) lies on the plane when x = (standoff + cos ψ · z) / sin ψ.
  */
 import { MOTION } from '../../characters/direction';
-import { frac, hermite } from '../curves';
+import { bump, frac, hermite } from '../curves';
 import { AnimPose, setIK } from '../pose';
 import type { RigData } from '../rigdata';
 import { BONE, IK, NOTIFY, type AnimClip, type ClipContext, type PoseFrame } from '../types';
-import { gear, rdOf, rungSpacing } from './common';
+import { gear, rdOf, rungSpacing, type AnimCtx } from './common';
 
 /** Absolute yaw of the climbing body (placement Ry): forward into the wall, 30° to the right side. */
 export const CLIMB_YAW = (60 * Math.PI) / 180;
@@ -167,6 +167,14 @@ export const climbClip: AnimClip = {
     r[BONE.SPINE * 3 + 2] = 0.04;
     r[BONE.CHEST * 3] = 0.06 * Math.sin(2 * Math.PI * ph);
     r[BONE.HEAD * 3 + 2] = 0.3;
+    // every second cycle a glance back over the right shoulder (toward the camera): the face reads
+    const odd = (((ctx as AnimCtx).cycle ?? 0) & 1) === 1;
+    if (odd) {
+      const g = bump(ph, 0.5);
+      r[BONE.HEAD * 3 + 1] = -0.95 * g;
+      r[BONE.HEAD * 3 + 2] = 0.3 - 0.25 * g;
+      r[BONE.CHEST * 3 + 1] -= 0.15 * g;
+    }
     // the beard swings aside (toward the camera side) instead of pressing into the rungs
     r[BONE.BEARD * 3] = -0.4;
     r[BONE.BEARD * 3 + 2] = 0.1;

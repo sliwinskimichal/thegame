@@ -20,7 +20,12 @@ export interface AnimCtx extends ClipContext {
   rows?: number;
   /** The rig's derived data (saves a WeakMap lookup per sample). */
   rd?: RigData;
+  /** Integer cycle count of lattice-driven clips (climb: glance over the shoulder every 2nd cycle). */
+  cycle?: number;
 }
+
+/** Extra head turn toward the camera over the torso (face reading at 95 px, brief R2 §4): 12°. */
+export const FACE_TURN = (12 * Math.PI) / 180;
 
 /** RigData of the context's rig (from the animator's context, else the cache). */
 export function rdOf(ctx: ClipContext): RigData {

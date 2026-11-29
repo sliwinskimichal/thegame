@@ -20,9 +20,20 @@ export interface VertexAttrs {
   layer: number;
   /** Outline weight of the hull (contract v3 PartDef.ink: 1 = W1, ~0.31 = Wd, 0 = none). */
   ink?: number;
+  /** Hair / fibre direction in rest model space (contract v3.1 PartDef.flow; absent = no strokes). */
+  flow?: readonly [number, number, number];
 }
 
 const _n3 = new THREE.Matrix3();
+
+function pushFlow(out: number[], f: readonly [number, number, number] | undefined): void {
+  if (!f) {
+    out.push(0, 0, 0);
+    return;
+  }
+  const l = Math.hypot(f[0], f[1], f[2]) || 1;
+  out.push(f[0] / l, f[1] / l, f[2] / l);
+}
 const _v = new THREE.Vector3();
 
 /** Growable welded mesh with the contract attributes. */
@@ -36,6 +47,7 @@ export class MeshBuilder {
   readonly emissive: number[] = [];
   readonly layer: number[] = [];
   readonly ink: number[] = [];
+  readonly flow: number[] = [];
   readonly index: number[] = [];
 
   get vertexCount(): number {
@@ -73,6 +85,7 @@ export class MeshBuilder {
       this.emissive.push(a.emissive);
       this.layer.push(a.layer);
       this.ink.push(a.ink ?? 1);
+      pushFlow(this.flow, a.flow);
     }
     for (let t = 0; t < raw.i.length; t += 3) {
       const i0 = raw.i[t]! + base, i1 = raw.i[t + 1]! + base, i2 = raw.i[t + 2]! + base;
@@ -93,6 +106,7 @@ export class MeshBuilder {
     this.emissive.push(a.emissive);
     this.layer.push(a.layer);
     this.ink.push(a.ink ?? 1);
+    pushFlow(this.flow, a.flow);
     return this.vertexCount - 1;
   }
 
@@ -106,6 +120,8 @@ export class MeshBuilder {
     g.setAttribute('aWeight', new THREE.Float32BufferAttribute(this.weight, 1));
     g.setAttribute('aEmissive', new THREE.Float32BufferAttribute(this.emissive, 1));
     g.setAttribute('aLayer', new THREE.Float32BufferAttribute(this.layer, 1));
+    // v3.1: hair / fibre direction for ink strokes (zero = none)
+    g.setAttribute('aFlow', new THREE.Float32BufferAttribute(this.flow, 3));
     const idx = this.vertexCount > 65535 ? new Uint32Array(this.index) : new Uint16Array(this.index);
     g.setIndex(new THREE.BufferAttribute(idx, 1));
     g.computeBoundingBox();

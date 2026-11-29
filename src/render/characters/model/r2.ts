@@ -71,8 +71,14 @@ function face(f: Frame): ModelPart[] {
       slot: SLOT.BEARD,
       minLod: 0,
       ink: 0.5,
+      flow: [0.35, -0.2, s],
     });
-    add({ name: `eye.white${i}`, bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.012 * k, ry: 0.016 * k, rz: 0.027 * k }, t: [ex - 0.002, eyeY, ez], r: [0, s * 0.25, 0], slot: SLOT.FIXED, color: R2_COLORS.eyeWhite, minLod: 0, ink: 0, seg: 8, rings: 4 });
+    add({ name: `eye.white${i}`, bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.012 * k, ry: 0.016 * k, rz: 0.027 * k }, t: [ex - 0.002, eyeY, ez], r: [0, s * 0.25, 0], slot: SLOT.FIXED, color: R2_COLORS.eyeWhite, minLod: 0, ink: 0.4, seg: 8, rings: 4 });
+    // crow's feet at the outer corner and the nasolabial fold (Wd lines on the skin)
+    for (const [j, a] of [-0.45, 0.1, 0.6].entries()) {
+      add({ name: `crow${i}${j}`, bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.004, ry: 0.0035, rz: 0.018 * k }, t: [ex - 0.016 * k, eyeY - 0.004 + j * 0.01 * k, ez + s * 0.045 * k], r: [s * a, -s * 0.5, 0], slot: SLOT.SKIN, minLod: 0, ink: WD, seg: 6, rings: 3 });
+    }
+    add({ name: `fold.nose${i}`, bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.006, ry: 0.034 * k, rz: 0.006 }, t: [nb[0] - 0.03 * k, nb[1] - 0.045 * k, s * 0.062 * k], r: [s * 0.35, 0, 0.2], slot: SLOT.SKIN, minLod: 0, ink: WD, seg: 6, rings: 3 });
     add({
       name: `eye.${i === 0 ? 'R' : 'L'}`,
       bone: BONE.HEAD,
@@ -108,11 +114,12 @@ function face(f: Frame): ModelPart[] {
       slot: SLOT.BEARD,
       minLod: 0,
       ink: 0.6,
+      flow: [0.2, -0.55, s],
     });
   }
   // LOD1 (95 px): one brow eave, one moustache block
   add({ name: 'brow', bone: BONE.HEAD, shape: { k: 'box', w: 0.2 * k, h: 0.045 * k, d: 0.075 * k }, t: [hx + hrx * 0.86, eyeY + 0.038 * k, 0], r: [0, 0, -0.18], slot: SLOT.BEARD, fromLod: 1, minLod: 1 });
-  add({ name: 'mous', bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.055 * k, ry: 0.035 * k, rz: 0.13 * k }, t: [hx + hrx * 0.92, chin + 0.27 * hH, 0], r: [0, 0, -0.18], slot: SLOT.BEARD, fromLod: 1, minLod: 1, seg: 5, rings: 2 });
+  add({ name: 'mous', bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.055 * k, ry: 0.035 * k, rz: 0.13 * k }, t: [hx + hrx * 0.92, chin + 0.27 * hH, 0], r: [0, 0, -0.18], slot: SLOT.BEARD, fromLod: 1, minLod: 1, seg: 5, rings: 2, flow: [0.2, -0.6, 0] });
   // forehead lines (Wd)
   for (let i = 0; i < 2; i++) {
     const y = chin + (0.66 + i * 0.07) * hH;
@@ -190,6 +197,7 @@ function beard(f: Frame): ModelPart[] {
     slot: SLOT.BEARD,
     minLod: 1,
     round: 1,
+    flow: [Math.sin(tilt), -Math.cos(tilt), 0],
     lod1: { shape: { k: 'outline', pts: decimate(poly, 10), d: dTop }, round: 0 },
   });
   // shallow strands on the front of the mass: Wd lines, tips at the curls
@@ -216,6 +224,7 @@ function beard(f: Frame): ModelPart[] {
       minLod: 0,
       ink: WD,
       seg: 6,
+      flow: [dx, dy, dz],
     });
   });
   // guild braids with beads and a metal fitting (1 miner, 2 craftsmen), hanging on BEARD2
@@ -225,7 +234,7 @@ function beard(f: Frame): ModelPart[] {
     const x = xTop + (xBot - xTop) * 0.8 + 0.02;
     const zz = z * k;
     out.push(
-      { name: `braid${i}`, bone: BONE.BEARD2, shape: { k: 'capsule', r: 0.019, len: 0.2 }, t: [x, y - 0.08, zz], r: [0, 0, 0.08], slot: SLOT.BEARD, minLod: 1, ink: 0.6, lod1: { shape: { k: 'frustum', r0: 0, r1: 0.024, h: 0.2 }, seg: 3 } },
+      { name: `braid${i}`, bone: BONE.BEARD2, shape: { k: 'capsule', r: 0.019, len: 0.2 }, t: [x, y - 0.08, zz], r: [0, 0, 0.08], slot: SLOT.BEARD, minLod: 1, ink: 0.6, flow: [0.08, -1, 0], lod1: { shape: { k: 'frustum', r0: 0, r1: 0.024, h: 0.2 }, seg: 3 } },
       { name: `braid${i}.ring`, bone: BONE.BEARD2, shape: { k: 'frustum', r0: 0.024, r1: 0.024, h: 0.018 }, t: [x - 0.004, y - 0.03, zz], slot: SLOT.FIXED, color: FIXED_COLORS.iron, minLod: 0, cap: 0, seg: 8, ink: WD },
       stud(`bead${i}a`, BONE.BEARD2, [x - 0.012, y - 0.165, zz], 0.024, MODEL_COLORS.brass),
       stud(`bead${i}b`, BONE.BEARD2, [x - 0.016, y - 0.2, zz], 0.019, MODEL_COLORS.brass),
@@ -267,6 +276,31 @@ function costume(f: Frame): ModelPart[] {
   }
   const E = J(f, BONE.FORE_R);
   out.push({ name: 'patch.elbow', bone: BONE.FORE_R, shape: { k: 'ellipsoid', rx: 0.03, ry: 0.045, rz: 0.04 }, t: [E[0] - 0.05, E[1] - 0.02, E[2] + 0.012], slot: SLOT.FIXED, color: FIXED_COLORS.leather, minLod: 0, ink: WD });
+  // folds (Wd ridges): skirt pleats on the camera side, cloth bunched above the belt, knees and elbows
+  for (const [i, th] of [0.15, 0.55, 0.95, 1.35].entries()) {
+    const q = sk(th, hY + 0.07);
+    out.push({ name: `fold.skirt${i}`, bone: BONE.PELVIS, shape: { k: 'ellipsoid', rx: 0.009, ry: 0.075 - (i % 2) * 0.02, rz: 0.012 }, t: [q.t[0] * 1.02, q.t[1] - (i % 2) * 0.012, q.t[2] * 1.02], r: [0, q.ry, i % 2 ? 0.08 : -0.06], slot: SLOT.TUNIC, minLod: 0, ink: WD, seg: 6, rings: 4 });
+  }
+  for (const [i, th] of [0.35, 0.8, 1.2].entries()) {
+    const rx = (p.bellyR + 0.014) * TORSO_DEPTH;
+    const rz = p.bellyR + 0.014;
+    const x = rx * Math.cos(th), z = rz * Math.sin(th);
+    out.push({ name: `fold.belly${i}`, bone: BONE.SPINE, shape: { k: 'ellipsoid', rx: 0.008, ry: 0.05, rz: 0.01 }, t: [x * 1.02, bY + 0.075, z * 1.02], r: [0, Math.atan2(-z / (rz * rz), x / (rx * rx)), i % 2 ? 0.3 : -0.25], slot: SLOT.TUNIC, minLod: 0, ink: WD, seg: 6, rings: 4 });
+  }
+  for (const [sh, side, s] of [
+    [BONE.SHIN_R, 'R', 1],
+    [BONE.SHIN_L, 'L', -1],
+  ] as const) {
+    const K = J(f, sh);
+    for (let i = 0; i < 2; i++) out.push({ name: `fold.knee${i}.${side}`, bone: sh, shape: { k: 'ellipsoid', rx: 0.006, ry: 0.006, rz: 0.045 }, t: [K[0] + 0.05, K[1] + 0.02 + i * 0.03, K[2] + s * 0.02], r: [s * (0.3 + i * 0.2), 0, 0.2], slot: SLOT.TUNIC2, minLod: 0, ink: WD, seg: 6, rings: 3 });
+  }
+  for (const [fo, side, s] of [
+    [BONE.FORE_R, 'R', 1],
+    [BONE.FORE_L, 'L', -1],
+  ] as const) {
+    const Fo = J(f, fo);
+    for (let i = 0; i < 2; i++) out.push({ name: `fold.elbow${i}.${side}`, bone: fo, shape: { k: 'ellipsoid', rx: 0.006, ry: 0.006, rz: 0.04 }, t: [Fo[0] + 0.045, Fo[1] - 0.01 - i * 0.03, Fo[2] + s * 0.03], r: [s * (0.4 - i * 0.3), 0, 0], slot: SLOT.TUNIC2, minLod: 0, ink: WD, seg: 6, rings: 3 });
+  }
   // belt studs, keeper and a pouch button
   for (const [i, a] of [0.55, 1.0, -0.55].entries()) {
     out.push(stud(`belt.stud${i}`, BONE.PELVIS, [beltR * beltSx * Math.cos(a) + 0.004, bY, beltR * Math.sin(a)], 0.011, FIXED_COLORS.ironEdge));
@@ -282,6 +316,7 @@ function costume(f: Frame): ModelPart[] {
     for (let i = 0; i < 3; i++) {
       out.push({ name: `lace${i}.${side}`, bone: ft, shape: { k: 'box', w: 0.1, h: 0.008, d: 0.01 }, t: [A[0] + 0.07, 0.1 + i * 0.032, A[2]], r: [i % 2 ? 0.35 : -0.35, 0, -0.25], slot: SLOT.FIXED, color: R2_COLORS.lace, minLod: 0, ink: WD });
     }
+    out.push({ name: `boot.cuff.${side}`, bone: ft, shape: { k: 'frustum', r0: 0.08, r1: 0.083, h: 0.024 }, t: [A[0] - 0.005, 0.165, A[2]], slot: SLOT.FIXED, color: FIXED_COLORS.leatherDark, minLod: 0, cap: 0, seg: 10, ink: WD });
     out.push({ name: `toecap.${side}`, bone: ft, shape: { k: 'ellipsoid', rx: 0.04, ry: 0.05, rz: 0.066 }, t: [A[0] + 0.148, 0.052, A[2]], slot: SLOT.FIXED, color: FIXED_COLORS.iron, minLod: 0, ink: WD });
   }
   return out;
@@ -384,7 +419,7 @@ function carpenter(f: Frame, parts: ModelPart[]): ModelPart[] {
   out.push(
     { name: 'hood.spike1', bone: BONE.HEAD, shape: { k: 'frustum', r0: 0.075 * k, r1: 0.048 * k, h: l1 + 0.02 }, t: [b1[0] + (d1[0] * l1) / 2, b1[1] + (d1[1] * l1) / 2, 0], r: [0, 0, a1], s: [1, 1, 0.9], slot: SLOT.CLOTH, minLod: 1, identity: true, ident: 'headgear', lod1: { seg: 4, cap: CAP_BOTTOM } },
     { name: 'hood.spike2', bone: BONE.HEAD, shape: { k: 'frustum', r0: 0.05 * k, r1: 0.016, h: l2 + 0.015 }, t: [b2[0] + (d2[0] * l2) / 2, b2[1] + (d2[1] * l2) / 2, 0], r: [0, 0, a2], s: [1, 1, 0.9], slot: SLOT.CLOTH, minLod: 1, identity: true, ident: 'headgear', lod1: { seg: 4, cap: 0 } },
-    { name: 'tassel', bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.034, ry: 0.048, rz: 0.034 }, t: [tip[0], tip[1] - 0.03, 0], slot: SLOT.ACCENT, minLod: 1, lod1: { seg: 3, rings: 2 } },
+    { name: 'tassel', bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.034, ry: 0.048, rz: 0.034 }, t: [tip[0], tip[1] - 0.03, 0], slot: SLOT.ACCENT, minLod: 1, lod1: { seg: 3, rings: 2 }, flow: [0, -1, 0] },
     { name: 'tok.hood', bone: BONE.HEAD, shape: { k: 'dome', r: 0.21 * k, ry: 0.25 * k }, t: [hx - 0.06 * k, f.hy - 0.02, 0], slot: SLOT.CLOTH, fromLod: 2, minLod: 2, seg: 4, rings: 1, phase: Math.PI / 4, identity: true, ident: 'headgear' },
     { name: 'tok.spike', bone: BONE.HEAD, shape: { k: 'frustum', r0: 0.06 * k, r1: 0, h: 0.26 * k }, t: [(b1[0] + tip[0]) / 2, (b1[1] + tip[1]) / 2, 0], r: [0, 0, 2.3], slot: SLOT.CLOTH, fromLod: 2, minLod: 2, seg: 3, identity: true, ident: 'headgear' },
   );
@@ -437,6 +472,7 @@ function smith(f: Frame, parts: ModelPart[]): ModelPart[] {
       identity: true,
       ident: 'headgear',
       lod1: { seg: 6 },
+      flow: [1, 0.15, 0.3],
     },
     { name: 'cap.band', bone: BONE.HEAD, shape: { k: 'frustum', r0: 0.181 * k, r1: 0.18 * k, h: 0.03 * k }, t: [cc[0], base + 0.014, 0], s: [1.04, 1, 1.06], slot: SLOT.FIXED, color: FIXED_COLORS.leatherDark, minLod: 0, cap: 0, ink: WD, identity: true, ident: 'headgear' },
     {
@@ -450,6 +486,7 @@ function smith(f: Frame, parts: ModelPart[]): ModelPart[] {
       round: 0.6,
       identity: true,
       ident: 'headgear',
+      flow: [-0.3, -1, 0],
     },
   ];
   for (const [i, s] of [1, -1].entries()) {
@@ -462,7 +499,7 @@ function smith(f: Frame, parts: ModelPart[]): ModelPart[] {
   }
   out.push(
     { name: 'goggle.bridge', bone: BONE.HEAD, shape: { k: 'box', w: 0.04 * k, h: 0.014, d: 0.016 }, t: [hx + 0.172 * k, base + 0.045 * k, 0], slot: SLOT.FIXED, color: FIXED_COLORS.iron, minLod: 0, ink: WD },
-    { name: 'feather', bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.05, ry: 0.014, rz: 0.009 }, t: [hx - 0.15 * k, base + h * 0.75, 0.18 * k], r: [-0.15, 0, -0.35], slot: SLOT.ACCENT, minLod: 1, lod1: { seg: 3, rings: 2 } },
+    { name: 'feather', bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.05, ry: 0.014, rz: 0.009 }, t: [hx - 0.15 * k, base + h * 0.75, 0.18 * k], r: [-0.15, 0, -0.35], slot: SLOT.ACCENT, minLod: 1, lod1: { seg: 3, rings: 2 }, flow: [-0.94, 0.34, 0] },
     { name: 'tok.cap', bone: BONE.HEAD, shape: { k: 'frustum', r0: 0.2 * k, r1: 0.205 * k, h: h + 0.02 }, t: [cc[0] - 0.02, base + h / 2 - 0.005, 0], s: [1.1, 1, 1], slot: SLOT.CLOTH, fromLod: 2, minLod: 2, seg: 3, identity: true, ident: 'headgear' },
   );
   // apron rivets, tool material
@@ -476,9 +513,25 @@ function smith(f: Frame, parts: ModelPart[]): ModelPart[] {
 
 // ------------------------------------------------------------------------------------------------ entry
 /** Round-2 body + gear from the round-1 lists (pure: the inputs are not modified). */
+/** Hair direction of round-1 parts kept in round 2 (beard jaw, nape hair, porter's hair, plume, knot). */
+const KEEP_FLOW: Record<string, readonly [number, number, number]> = {
+  'beard.jaw': [0.25, -1, 0],
+  'hair.nape': [-0.35, -1, 0],
+  'hair.top': [-1, -0.35, 0],
+  'hair.back': [-0.4, -1, 0],
+  plume: [-0.35, 1, 0],
+  'plume.tuft0': [-0.5, 1, 0.3],
+  'plume.tuft1': [-0.5, 1, -0.3],
+  knot: [-1, -0.3, 0],
+  'knot.end0': [-0.4, -1, 0],
+  'knot.end1': [-0.4, -1, 0],
+};
+
 export function round2Parts(f: Frame, body: ModelPart[], gear: ModelPart[]): ModelPart[] {
   // replace the round-1 face and beard; keep the jaw mass and the LOD2 token
-  const b = drop(body, /^(nose|brow|eye\.[RL]|ear\.[RL]|mous\.[RL]|beard\.(s\d[ul]|fork\d|lock\d)|braid\d|bead\d)$/);
+  const b = drop(body, /^(nose|brow|eye\.[RL]|ear\.[RL]|mous\.[RL]|beard\.(s\d[ul]|fork\d|lock\d)|braid\d|bead\d)$/).map((q) =>
+    KEEP_FLOW[q.name] ? { ...q, flow: KEEP_FLOW[q.name] } : q,
+  );
   let g: ModelPart[];
   switch (f.role) {
     case ROLE.MINER:
@@ -493,5 +546,6 @@ export function round2Parts(f: Frame, body: ModelPart[], gear: ModelPart[]): Mod
     default:
       g = smith(f, gear);
   }
+  g = g.map((q) => (KEEP_FLOW[q.name] && !q.flow ? { ...q, flow: KEEP_FLOW[q.name] } : q));
   return [...b, ...face(f), ...beard(f), ...costume(f), ...g];
 }

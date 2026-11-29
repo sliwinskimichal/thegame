@@ -53,6 +53,7 @@ export function attrsOf(p: ModelPart, layer = 0): VertexAttrs {
     emissive: p.emissive ?? 0,
     layer: p.layer ?? layer,
     ink: p.ink ?? 1,
+    flow: p.flow,
   };
 }
 

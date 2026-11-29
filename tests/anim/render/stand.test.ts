@@ -1,6 +1,6 @@
 // Dwarf station (owner: W3): LOD choice from the reference dwarf, the stand world and the fixed shot list.
 import * as THREE from 'three';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { CHARACTER_SCALE, lodForDwarfPx, refHeightTiles, ZOOMS } from '../../../src/render/characters/direction';
 import { buildShots, DIG_APEX, DIG_HIT, silPoses } from '../../../src/render/characters/lab/shots';
 import { buildStandWorld, LADDER_Z, RUNG_OFFSET, RUNG_SPACING, TUNNEL_Z } from '../../../src/render/characters/lab/world';
@@ -9,9 +9,22 @@ import { cameraDistance, ROLE, SHOT_IDS, type ShotDef } from '../../../src/rende
 import { LightField } from '../../../src/world/lightfield';
 
 const H = 540;
-afterEach(() => {
-  CHARACTER_SCALE.worldPerModel = 1;
-});
+// Contract v3: tests never depend on the default scale / pixel targets — they set them and restore them.
+const DEFAULTS = { scale: CHARACTER_SCALE.worldPerModel, grodPx: ZOOMS.grod.dwarfPx, okolicaPx: ZOOMS.okolica.dwarfPx };
+const SCALE = 1.4;
+const GROD_PX = 95;
+function setScale(scale = SCALE, grodPx = GROD_PX, okolicaPx = 24): void {
+  CHARACTER_SCALE.worldPerModel = scale;
+  ZOOMS.grod.dwarfPx = grodPx;
+  ZOOMS.okolica.dwarfPx = okolicaPx;
+}
+function restore(): void {
+  CHARACTER_SCALE.worldPerModel = DEFAULTS.scale;
+  ZOOMS.grod.dwarfPx = DEFAULTS.grodPx;
+  ZOOMS.okolica.dwarfPx = DEFAULTS.okolicaPx;
+}
+beforeEach(() => setScale());
+afterEach(restore);
 
 function cameraFor(zoom: keyof typeof ZOOMS, x = 0, y = 0): THREE.PerspectiveCamera {
   const d = cameraDistance(ZOOMS[zoom].pxPerTile, H);
@@ -79,8 +92,12 @@ describe('stand world', () => {
 });
 
 describe('shot list', () => {
+  setScale();
   const stand = buildStandWorld(7);
   const shots = buildShots(stand.layout);
+  restore();
+  beforeAll(() => setScale());
+  afterAll(restore);
   const light = new LightField(stand.world.w, stand.world.h);
   light.compute(stand.world);
   const level = (x: number, y: number) => {
@@ -151,10 +168,37 @@ describe('shot list', () => {
   it('is deterministic', () => {
     expect(JSON.stringify(buildShots(buildStandWorld(7).layout))).toBe(JSON.stringify(shots));
   });
+  it('twarze: the four roles at the Izba density, in the lamp pool, inside the frame', () => {
+    const t = shots.twarze;
+    expect(t.zoom).toBe('izba');
+    expect(roles(t).size).toBe(4);
+    const cam = cameraFor('izba', t.x, t.y);
+    for (const d of t.dwarves) {
+      expect(level(d.x, d.y)).toBeGreaterThanOrEqual(1); // in the pool
+      for (const dy of [0.05, refHeightTiles()]) {
+        const v = new THREE.Vector3(d.x, d.y + dy, TUNNEL_Z).project(cam);
+        expect(Math.abs(v.x)).toBeLessThan(0.95);
+        expect(Math.abs(v.y)).toBeLessThan(1);
+      }
+    }
+  });
+  it('sim8: Gród zoom, colony spawn in the mine, on its floor', () => {
+    const s8 = shots.sim8;
+    expect(s8.zoom).toBe('grod');
+    expect(s8.dwarves.length).toBeGreaterThanOrEqual(4);
+    for (const d of s8.dwarves) {
+      expect(d.x).toBeGreaterThan(stand.layout.mine.x0);
+      expect(d.x).toBeLessThan(stand.layout.mine.x1);
+      expect(stand.probe.floorAt(d.x, d.y + 0.1)).toBe(d.y);
+    }
+    expect(stand.layout.mine.faces.length).toBe(2);
+  });
 });
 
 describe('stand lighting and dressing (E1 review)', () => {
+  setScale();
   const stand = buildStandWorld(7);
+  restore();
   const light = new LightField(stand.world.w, stand.world.h);
   light.compute(stand.world);
   const at = (x: number, y: number) => {
@@ -187,4 +231,36 @@ describe('stand lighting and dressing (E1 review)', () => {
     for (const d of behind) expect(d.z, d.kind).toBeLessThanOrEqual(-0.84);
     for (const d of stand.dressing.filter((x) => x.kind === 'support')) expect(d.z).toBeLessThanOrEqual(-0.84);
   });
+});
+
+describe('silhouette grids stay inside the frame at any pixel target (R2 §7)', () => {
+  for (const [grodPx, okolicaPx] of [
+    [75, 24],
+    [95, 24],
+    [115, 30],
+  ] as const) {
+    it(`Gród ${grodPx} px, Okolica ${okolicaPx} px`, () => {
+      setScale(SCALE, grodPx, okolicaPx);
+      const sh = buildShots(buildStandWorld(7).layout);
+      for (const id of ['sil75', 'sil24', 'seq30'] as const) {
+        const s = sh[id];
+        const cam = cameraFor(s.zoom, s.x, s.y);
+        for (const d of s.dwarves) {
+          // feet, crown and a pick raised one more head above the crown, half a dwarf to each side
+          for (const [dx, dy] of [[0, 0], [0, refHeightTiles() * 1.25], [-0.45 * refHeightTiles(), 0.5], [0.45 * refHeightTiles(), 0.5]] as const) {
+            const v = new THREE.Vector3(d.x + dx, d.y + dy, TUNNEL_Z).project(cam);
+            expect(Math.abs(v.x), `${id} x`).toBeLessThan(1);
+            expect(Math.abs(v.y), `${id} y`).toBeLessThan(1);
+          }
+        }
+      }
+      // strips keep integer spacing (identical light) and their 8 phases inside the Gród frame
+      const st = buildStandWorld(7).layout.strips;
+      const steps = st.xs.slice(1).map((x, k) => x - st.xs[k]!);
+      expect(new Set(steps).size).toBe(1);
+      expect(Number.isInteger(steps[0])).toBe(true);
+      const cam = cameraFor('grod', st.centerX, st.floors[0]!);
+      for (const x of [st.xs[0]! - 0.4 * refHeightTiles(), st.xs[7]! + 0.4 * refHeightTiles()]) expect(Math.abs(new THREE.Vector3(x, st.floors[0]! + 0.5, TUNNEL_Z).project(cam).x)).toBeLessThan(1.02);
+    });
+  }
 });

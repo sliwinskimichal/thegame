@@ -175,6 +175,9 @@ export class Animator implements DwarfAnimator {
    *  still moves every frame), 3 culled: state machine and phases only, bones left as they were. */
   private detail = 0;
   private frame = 0;
+  /** Playback rate of time-driven clips (the sim adapter stretches the dig cycle ±15% so the last
+   *  DIG_HIT lands on digDone); 1 everywhere else. */
+  private timeScale = 1;
   private secDt = 0;
 
   constructor(input: RigInput, opts: AnimatorOptions) {
@@ -364,6 +367,11 @@ export class Animator implements DwarfAnimator {
     out[o + 2] = m[2]! * x + m[6]! * y + m[10]! * z + m[14]!;
   }
 
+  /** Playback rate of time-driven clips (dig / build sync); clamped to 0.5..2. */
+  setTimeScale(r: number): void {
+    this.timeScale = r > 2 ? 2 : r < 0.5 ? 0.5 : r;
+  }
+
   /** Animation LOD: see `detail`. Cheap to switch every frame (the renderer knows the zoom). */
   setDetail(level: 0 | 1 | 2 | 3): void {
     if (level >= 2 && this.detail < 2) this.sec.reset();
@@ -545,7 +553,7 @@ export class Animator implements DwarfAnimator {
       this.landT += dt;
       this.phase = Math.min(1, this.landT / this.landSeconds());
     } else {
-      let p = this.phase + dt / Math.max(1e-6, len);
+      let p = this.phase + (dt * this.timeScale) / Math.max(1e-6, len);
       if (s === AS.DIG || s === AS.BUILD) {
         if (p >= 1 && (this.digFinishing || this.digStop)) {
           // the last strike and its recovery are done: hold the end, the next decide() leaves
@@ -784,7 +792,7 @@ export class Animator implements DwarfAnimator {
       const e = side === 0 ? IK.HAND_R : IK.HAND_L;
       this.toWorld(p.ik[e * 4]!, p.ik[e * 4 + 1]!, p.ik[e * 4 + 2]!, t, 0);
       strength = 0.4;
-    } else if (kind === NOTIFY.DIG_HIT) {
+    } else if (kind === NOTIFY.DIG_HIT || kind === NOTIFY.TOOL_HIT) {
       const c = this.clip as Partial<StrikeClip>;
       if (c.strike) c.strike(this.ctx, t);
       else this.rig.point(BONE.TOOL_R, 0, 0, 0, t, 0);

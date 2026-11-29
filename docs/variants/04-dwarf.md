@@ -274,6 +274,24 @@ włosa z warkoczami i znakami cechu, detal stroju, narzędzia z materiałem; LOD
 i lampka w 1 s, maszyna stanów na prawdziwej symulacji (`src/sim`, tylko odczyt), reguła tonu stroju dla concept-artist.
 **Warianty rundy 2**: `r2-kontur-a` (d06, A), `r2-kontur-ap` (d06, A+), `r2-wycinanka-ap` (d04, A+, yaw 15–20°),
 `r2-karta-ap` (kontrola = d11 z detalem rundy 2); nowe ujęcia `twarze` (zbliżenia 218 px) i `sim8` (prawdziwa symulacja).
+
+**Poziom szczegółowości (wejście właściciela 2026-11-29, `BRIEFS-R2.md` R2.1)**: z lokalnych ilustracji innego studia
+(tylko jako inspiracja poziomu detalu, nigdy w repo ani na planszach, bez kształtów i proporcji) przenosimy cztery cechy:
+linie wewnętrzne tuszem na granicach części, fałdach, szwach i łatach; faktura włosa, brody i futra kreską wzdłuż włosa
+oraz kreskowanie cienia; twarz zawsze czytelna (oczy tuszem z kontrastem jasne/ciemne, brwi, nos); gruby obrys o zmiennej
+grubości. **Nowa metryka — gęstość tuszu wewnątrz sylwetki**: postać przeskalowana do H px (218 / 95), piksel tuszu =
+L\* < 35 i (maksimum L\* w oknie (2r+1)², r = max(1, round(H/110))) − L\* > 25, wnętrze = maska wypełnienia zerodowana
+o max(2, round(0,018 H)) px; gęstość = udział pikseli tuszu we wnętrzu.
+
+| Pomiar | 218 px | 95 px |
+|---|---|---|
+| referencje właściciela (3 postacie, tylko liczby) | 0,14–0,25 | 0,15–0,19 |
+| runda 1, przybliżenie z kadrów izby (d01 / d04 / d06 / d11, średnia ról) | 0,12 / 0,12 / 0,07 / 0,12 | 0,10 / 0,10 / 0,06 / 0,10 |
+| **cel rundy 2** | **0,15–0,28** | **0,12–0,20** (górna granica: faktura, nie szum) |
+
+Wrażliwość definicji: próg luźniejszy (L\* < 28, różnica > 15) liczy cieniowanie ciemnych strojów jako tusz i zawyża
+naszą rundę 1 do poziomu referencji (0,13–0,18) — dlatego wiąże próg ostrzejszy. Wniosek: tusz (L\* ~9) czyta się
+dopiero na powierzchni o L\* ≥ ~34, więc strój w plamie trzymamy w górnej części pasma 26–36.
 Zadania z rundy 1:
 1. **Własne LOD1 techniki** (≤ 400 tr.) — w Grodzie finalista ma wyglądać jak w Izbie, nie jak wspólny prymityw.
 2. **Hajer ≠ kowal z sylwetki**: kowal dostaje płaski kapelusz z osłoną karku zamiast kopuły albo wyższy komin

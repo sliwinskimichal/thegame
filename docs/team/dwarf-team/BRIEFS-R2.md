@@ -104,3 +104,42 @@ zrzuty `twarze` i `sim8`, tabela tonu, koszt (LOD0 do 8000 tr.).
 Kontrakt v3 (zrobione), odbiór przyrostowy (zrzuty `twarze` co etap), przebieg końcowy rundy 2, ocena, dokument,
 plansza właściciela (finaliści × Izba / Gród / Okolica / chód / kopanie + zbliżenia twarzy przy 218 px),
 propozycja reguły tonu dla concept-artist.
+
+## Uzupełnienie R2.1 (2026-11-29) — poziom szczegółowości (wejście właściciela)
+
+Właściciel przysłał lokalnie (`.reference/detail/`, ignorowane przez git) **3 ilustracje postaci innego studia „tylko
+i wyłącznie dla inspiracji poziomu szczegółowości”**. **Nigdy ich nie commitujemy, nie kopiujemy do repo ani na plansze,
+nie bierzemy kształtów, proporcji (tam: wielkie głowy i patykowate nogi — zakazane przez wizję), postaci, twarzy ani
+znaków.** Przenosimy wyłącznie mierzalne cechy poziomu detalu:
+1. **Linie wewnętrzne tuszem**: każda granica części (broda/tunika, pas, rękaw, but, nakrycie) oraz fałdy, szwy i łaty
+   są rysowane — linie wewnątrz sylwetki to duża część rysunku, nie tylko obrys.
+2. **Faktura kreską**: włosy, broda i futro jako wiązki pociągnięć tuszem wzdłuż kierunku włosa; cień w ciemniejszym
+   tonie z kreskowaniem.
+3. **Twarz zawsze czytelna**: oczy jako wyraźne kształty tuszem (kontrast jasne/ciemne), brwi, nos — czytelne także
+   w cieniu nakrycia.
+4. **Obrys** gruby, o zmiennej grubości, lekko nierówny; płaska barwa w 2 tonach z delikatną plamistością.
+
+**Kontrakt v3.1**: `PartDef.flow` (kierunek włosa / włókna w przestrzeni modelu) → atrybut wypełnienia `aFlow`
+(zerowy = brak kresek). `PartDef.ink` / `aInk` jak w v3.
+
+**Metryka lidera — gęstość tuszu wewnątrz sylwetki** (W3 liczy ją na stanowisku na dokładnych maskach):
+1. wytnij ramkę maski postaci i przeskaluj tak, by postać miała H px (218 — Izba/`twarze`, 95 — Gród);
+2. L\* pikseli; `lmax` = maksimum L\* w oknie (2r+1)², r = max(1, round(H / 110));
+3. piksel tuszu = L\* < 35 **i** `lmax` − L\* > 25 (ciemny i liniowy — wnętrza dużych ciemnych plam się nie liczą);
+4. wnętrze = maska wypełnienia zerodowana o e = max(2, round(0,018 H)) px (bez obrysu zewnętrznego);
+5. gęstość = piksele tuszu we wnętrzu / piksele wnętrza.
+Kalibracja na referencjach (tylko liczby): **0,14–0,25 przy 218 px, 0,15–0,19 przy 95 px**. Runda 1 (przybliżenie
+z kadrów izby): 0,07–0,12 / 0,04–0,13 (d06 najniżej). **Cele: Izba 0,15–0,28; Gród 0,12–0,20** (górna granica:
+przy 95 px detal ma być fakturą, nie szumem). Wniosek dla tonu: tusz (L\* ~9) czyta się dopiero na stroju o L\* ≥ ~34
+— strój w plamie trzymamy w górnej części pasma 26–36.
+
+**Podział:**
+- **W1**: linie wewnętrzne w geometrii (granice części i krawędzie zagięć jako paski tuszu lub części z `ink`; fałdy,
+  szwy, łaty), twarz z elementów tuszu (oczy: jasne białko + ciemna źrenica w obwódce tuszu, brwi, zmarszczki czoła
+  i kurze łapki, bruzdy nosowe), kosmyki brody, warkocze, włosy i futro jako geometria z `flow` do kresek.
+- **W3**: shader pociągnięć dla włosa, brody i futra (kreski wzdłuż `aFlow` w przestrzeni modelu — skórowane razem
+  z ciałem, stabilne w ruchu; gęstość kresek zależna od px jak `hatchLines` silnika, żeby przy 95 px była faktura,
+  a nie szum), kreskowanie tonu cienia, **obowiązkowe linie wewnętrzne Wd 1,25 px** (`aInk`, ewentualnie krawędzie
+  z bufora identyfikatorów części), zmienna grubość obrysu; metryka gęstości tuszu na stanowisku (218 i 95 px)
+  w `metrics.json`.
+- **W2**: bez zmian (adapter symulacji, twarz w ruchu); kreski nie mogą migotać w ruchu — test stabilności `seq30`.

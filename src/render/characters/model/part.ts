@@ -6,6 +6,8 @@
  *  - `prio`  papercut draw order inside one layer (higher = nearer the camera);
  *  - `seg`, `rings`, `phase`  segment-count override for round shapes (LOD2 tokens use exact counts);
  *  - `round` 0..1 how much a technique may round / bevel the part (0 = keep crisp: blades, plates);
+ *  - `taper` scale of the shape's local Z, linear in local Y from y0 (s0) to y1 (s1) — a hair mass thick under
+ *            the chin and thin at the tips (a wedge in profile with any front outline);
  *  - `lod1`  overrides applied when meshing LOD1 (Gród, <= 400 triangles: simpler shape, fewer segments,
  *            open tube ends hidden inside other parts). Dropping a part at LOD1 = `minLod: 0`.
  * All lengths are MODEL units (contract v2: the world scales to the models).
@@ -24,6 +26,7 @@ export interface ModelPart extends PartDef {
   rings?: number;
   phase?: number;
   round?: number;
+  taper?: { y0: number; y1: number; s0: number; s1: number };
   lod1?: Partial<Omit<ModelPart, 'name' | 'bone' | 'lod1' | 'minLod' | 'fromLod' | 'ident' | 'identity'>>;
 }
 

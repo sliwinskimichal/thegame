@@ -5,8 +5,8 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
-import { MOTION, PROPORTION_PRESETS } from '../../../src/render/characters/direction';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { CHARACTER_SCALE, MOTION, PROPORTION_PRESETS } from '../../../src/render/characters/direction';
 import { CLIPS } from '../../../src/render/anim/clips/index';
 import { conceptSpeed } from '../../../src/render/anim/gait';
 import { Animator } from '../../../src/render/anim/machine';
@@ -19,6 +19,17 @@ import { createAnimator } from '../../../src/render/anim/index';
 import { makeRig, ROLES, scaled } from './fixture';
 
 const require = createRequire(import.meta.url);
+
+// Contract v3: tests never depend on the default character scale. This file runs at scale 1.0 (round 1
+// baseline) unless a test passes worldPerModel explicitly; the default is restored afterwards.
+const SAVED_SCALE = CHARACTER_SCALE.worldPerModel;
+beforeAll(() => {
+  CHARACTER_SCALE.worldPerModel = 1;
+});
+afterAll(() => {
+  CHARACTER_SCALE.worldPerModel = SAVED_SCALE;
+});
+
 
 const SPEEDS = (rigC: number) => [
   ['koncepcyjny', rigC],
@@ -59,7 +70,7 @@ describe('walk / jog: the planted foot stays put (slip < 2% of the speed)', () =
   for (const k of [1.2, 1.4]) {
     it(`character scale worldPerModel = ${k}: no slip, the stride grows with the scale`, () => {
       const rig = makeRig('hajer');
-      const base = measureSlip(rig, MOTION.walkTilesPerSecond, { seconds: 3 });
+      const base = measureSlip(rig, MOTION.walkTilesPerSecond, { worldPerModel: 1, seconds: 3 });
       const r = measureSlip(rig, MOTION.walkTilesPerSecond, { worldPerModel: k, seconds: 3 });
       expect(r.slip).toBeLessThan(0.02);
       expect(r.stride).toBeGreaterThan(base.stride);
@@ -203,7 +214,7 @@ describe('feet on the floor probe', () => {
       ladder: { rungSpacing: 0.25, rungOffset: 0, z: -0.85 },
       playZ: () => -0.45,
     };
-    const a = new Animator(rig, { viewYawDeg: 0, probe });
+    const a = new Animator(rig, { viewYawDeg: 0, probe, worldPerModel: 1 });
     a.pose('idle', 0.1, baseInput(rootX, floorY));
     // idle stance: the right foot is a little ahead -> on the step
     const sole = (b: number) => a.bones[b * 16 + 13]! - d.ankleY + floorY;

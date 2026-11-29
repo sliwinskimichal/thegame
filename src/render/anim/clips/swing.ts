@@ -439,7 +439,8 @@ function makeSwing(id: string, mode: number): StrikeClip {
     notifies: [
       { phase: 0.001, kind: NOTIFY.DIG_WINDUP, side: 0 },
       { phase: SWING.holdEnd + 0.3 * (SWING.hit - SWING.holdEnd), kind: NOTIFY.TOOL_SWOOSH, side: 0 },
-      { phase: SWING.hit, kind: NOTIFY.DIG_HIT, side: 0 },
+      // contract v3: DIG_HIT for digging only, TOOL_HIT for build / craft strokes
+      { phase: SWING.hit, kind: mode === MODE.DIG ? NOTIFY.DIG_HIT : NOTIFY.TOOL_HIT, side: 0 },
     ],
     cancel: [
       [SWING.hit, 1.0000001],

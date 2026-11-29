@@ -10,6 +10,7 @@ import { bodyParts, makeFrame, type Frame } from './anatomy';
 import { makeHull, MeshBuilder, partMesh, type VertexAttrs } from './mesh';
 import { atLod, drawnAt, linearRgb, partMatrix, type ModelPart } from './part';
 import { roleGear } from './roles';
+import { applyTaper, type Raw } from './shapes';
 import type { TechniqueImpl } from './techniques/common';
 
 export interface Assembled {
@@ -55,6 +56,11 @@ export function attrsOf(p: ModelPart, layer = 0): VertexAttrs {
   };
 }
 
+/** Shape-frame deformation shared by every technique (taper of hair masses); model-space meshes carry it already. */
+function localTaper(part: ModelPart, out: { raw: Raw; space: 'local' | 'model' }): Raw {
+  return part.taper && out.space === 'local' ? applyTaper(out.raw, part.taper) : out.raw;
+}
+
 function meshesFor(t: TechniqueImpl, parts: ModelPart[], lod: LodLevel, f: Frame) {
   const drawn = parts.filter((p) => drawnAt(p, lod)).map((p) => atLod(p, lod));
   const skinLod = t.skin && t.skin.lods.includes(lod);
@@ -71,7 +77,7 @@ function meshesFor(t: TechniqueImpl, parts: ModelPart[], lod: LodLevel, f: Frame
 function buildWelded(t: TechniqueImpl, parts: ModelPart[], lod: LodLevel, f: Frame): DwarfMesh {
   const b = new MeshBuilder();
   const { drawn, list } = meshesFor(t, parts, lod, f);
-  for (const { part, out } of list) b.add(out.raw, out.space === 'local' ? partMatrix(part) : null, attrsOf(part, out.layer ?? 0));
+  for (const { part, out } of list) b.add(localTaper(part, out), out.space === 'local' ? partMatrix(part) : null, attrsOf(part, out.layer ?? 0));
   if (t.skin && t.skin.lods.includes(lod)) t.skin.build(drawn.filter((p) => p.skin), lod, f, b);
   const geometry = b.toGeometry();
   return { lod, mode: 'welded', geometry, hull: makeHull(geometry, b.ink), parts: null, triangles: b.triangles };
@@ -84,7 +90,7 @@ function buildParts(t: TechniqueImpl, parts: ModelPart[], lod: LodLevel, f: Fram
   for (const { part, out: m } of list) {
     const b = new MeshBuilder();
     const o: [number, number, number] = [rest[part.bone * 3]!, rest[part.bone * 3 + 1]!, rest[part.bone * 3 + 2]!];
-    b.add(m.raw, m.space === 'local' ? partMatrix(part) : null, attrsOf(part, m.layer ?? 0), o);
+    b.add(localTaper(part, m), m.space === 'local' ? partMatrix(part) : null, attrsOf(part, m.layer ?? 0), o);
     tris += b.triangles;
     out.push(partMesh(part.name, part.bone, part.slot, b, (part.ink ?? 1) > 0 && !part.name.startsWith('eye.')));
   }

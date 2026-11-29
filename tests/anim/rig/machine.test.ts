@@ -1,11 +1,23 @@
 // W2: the animation state machine — move/sim/event mapping, transition times, load visibility,
 // lab poses for every clip id, stairs, lamp position.
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { CHARACTER_SCALE } from '../../../src/render/characters/direction';
 import { MOTION } from '../../../src/render/characters/direction';
 import { Animator, TRANSITION_IN } from '../../../src/render/anim/machine';
 import { baseInput, footPoints, pinnedIsToe } from '../../../src/render/anim/metrics';
 import { AS, BONE, CARRY, CLIP_IDS, MV, NOTIFY, SIM, WORK, type AnimEdge, type AnimEvent, type AnimInput, type AnimNotify } from '../../../src/render/anim/types';
 import { makeRig, ROLES } from './fixture';
+
+// Contract v3: tests never depend on the default character scale. This file runs at scale 1.0 (round 1
+// baseline) unless a test passes worldPerModel explicitly; the default is restored afterwards.
+const SAVED_SCALE = CHARACTER_SCALE.worldPerModel;
+beforeAll(() => {
+  CHARACTER_SCALE.worldPerModel = 1;
+});
+afterAll(() => {
+  CHARACTER_SCALE.worldPerModel = SAVED_SCALE;
+});
+
 
 const edge = (move: number, fromX: number, fromY: number, toX: number, toY: number, durationMs: number, rows = 0): AnimEdge => ({ move, fromX, fromY, toX, toY, t: 0, durationMs, rows });
 

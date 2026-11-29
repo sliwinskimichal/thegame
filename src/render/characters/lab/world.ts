@@ -17,7 +17,7 @@ import { M, SOLID } from '../../../world/materials';
 import { CAV, PROP, TF, World, type Prop } from '../../../world/world';
 import type { DressItem } from '../../../lab/arena';
 import type { AnimWorldProbe } from '../../anim/types';
-import { refHeightTiles } from '../direction';
+import { LAB_FRAME, refHeightTiles, ZOOMS } from '../direction';
 
 export const TUNNEL_Z = -0.45;
 export const LADDER_Z = -0.85;
@@ -54,6 +54,14 @@ export interface StandLayout {
   climb: { ladders: number[]; floorY: number; topY: number; centerX: number };
   swiatlo: { floorY: number; torchX: number; core: number[]; edge: number[]; centerX: number };
   net: { tunnels: Span[]; shafts: Shaft[]; faces: { x: number; floorY: number; dir: 1 | -1 }[]; halls: Span[]; centerX: number; centerY: number; x0: number; x1: number };
+  /** sim8 (v3): a compact one-level mine for the real colony simulation — store hall, two drifts, ore faces. */
+  mine: { floorY: number; x0: number; x1: number; hall: Span; faces: { x: number; dir: 1 | -1; rows: [number, number] }[]; centerX: number; centerY: number };
+}
+
+/** Width and height (tiles) of the lab frame at a zoom: the stand's layout must fit it at any pixel target. */
+export function frameTiles(zoom: keyof typeof ZOOMS): { w: number; h: number } {
+  const ppt = ZOOMS[zoom].pxPerTile;
+  return { w: LAB_FRAME.w / ppt, h: LAB_FRAME.h / ppt };
 }
 
 export interface StandWorld {
@@ -87,7 +95,9 @@ export function buildStandWorld(seed = 7): StandWorld {
   const darkW = S(32);
   const xE0 = xD0 + darkW + S(4);
   const netW = S(46);
-  const W = xE0 + netW + 4;
+  const xF0 = xE0 + netW + S(4);
+  const mineW = S(14);
+  const W = xF0 + mineW + 8;
 
   // ---- vertical plan (rows: floor rows are solid tiles, feet Y = -row)
   const floorA = top + hallH + S(8); // shaft above the drift needs headroom
@@ -218,7 +228,10 @@ export function buildStandWorld(seed = 7): StandWorld {
   room(sx0, sx1, floorB2 - tH, floorB2 - 1);
   // identical light for every dwarf of a strip: integer tile spacing, dwarves on tile centres, one torch per
   // dwarf at the same offset (period = spacing; the light field is per tile)
-  const stripStep = Math.max(2, Math.round(2 * u));
+  // integer spacing (identical light) that keeps all 8 phases inside the Gród frame at any pixel target:
+  // 3.5 steps + half a dwarf on each side of the centre
+  const fw = frameTiles('grod').w;
+  const stripStep = Math.max(1, Math.min(Math.round(2 * u), Math.floor((fw / 2 - 0.45 * refH) / 3.5)));
   const stripX0 = Math.floor((sx0 + sx1 + 1) / 2 - 3.5 * stripStep);
   const stripXs = Array.from({ length: 8 }, (_, k) => stripX0 + k * stripStep + 0.5);
   const stripCenter = (stripXs[0]! + stripXs[7]!) / 2;
@@ -311,6 +324,29 @@ export function buildStandWorld(seed = 7): StandWorld {
       shafts.push({ x: x + 0.5, yBottom: bt.floorY, yTop: t.floorY });
     }
   }
+  // ------------------------------------------------------------------ F: mine for the real simulation (sim8)
+  const mF = floorA;
+  const mx0 = xF0;
+  const mx1 = xF0 + mineW - 1;
+  room(mx0, mx1, mF - tH, mF - 1);
+  const mh0 = mx0 + Math.round(mineW * 0.35);
+  const mh1 = mh0 + S(4);
+  room(mh0, mh1, mF - hallH, mF - 1, undefined, HALL_DEPTH * 32);
+  planks(mx0, mx1, mF);
+  torch(mh0 + 1, mF - hallH, -HALL_DEPTH + 0.08);
+  torch(mx0 + 1, mF - tH);
+  torch(mx1 - 1, mF - tH);
+  const mineFaces: StandLayout['mine']['faces'] = [];
+  for (const [fx, dir] of [
+    [mx0 - 1, -1],
+    [mx1 + 1, 1],
+  ] as const) {
+    for (let y = mF - tH; y <= mF - 1; y++) for (let k = 0; k < 4; k++) if (SOLID[mat[I(fx + dir * k, y)]!] && rng.chance(0.55)) mat[I(fx + dir * k, y)] = dir > 0 ? M.IRON : M.COPPER;
+    mineFaces.push({ x: fx, dir, rows: [mF - tH, mF - 1] });
+  }
+  d.push({ kind: 'crate', x: mh0 + 1.2, y: -mF, z: -1.3 });
+  d.push({ kind: 'barrel', x: mh1 - 0.6, y: -mF, z: -1.4 });
+
   world.props = props;
   world.mannequins = [];
 
@@ -323,6 +359,7 @@ export function buildStandWorld(seed = 7): StandWorld {
     climb: { ladders, floorY: -floorC, topY: -climbTop, centerX: climbCenter },
     swiatlo: { floorY: -floorD, torchX: dc, core, edge, centerX: (core[0]! + edge[3]!) / 2 },
     net: { tunnels, shafts, faces, halls, centerX: (ex0 + ex1 + 1) / 2, centerY: -(netRows[0]! + netRows[3]!) / 2 + refH * 0.5, x0: ex0, x1: ex1 + 1 },
+    mine: { floorY: -mF, x0: mx0, x1: mx1 + 1, hall: { floorY: -mF, x0: mh0 + 0.5, x1: mh1 + 0.5 }, faces: mineFaces, centerX: (mx0 + mx1 + 1) / 2, centerY: -mF + refH * 0.9 },
   };
   return { world, dressing: d, layout, probe: standProbe(world) };
 }

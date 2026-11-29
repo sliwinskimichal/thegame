@@ -1,11 +1,23 @@
 // W2: forward kinematics against three.js, two-bone IK, pelvis drop, slung tools.
 import * as THREE from 'three';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { CHARACTER_SCALE } from '../../../src/render/characters/direction';
 import { Rig } from '../../../src/render/anim/rig';
 import { AnimPose, setIK } from '../../../src/render/anim/pose';
 import { BONE, BONE_COUNT, BONE_PARENT, IK } from '../../../src/render/anim/types';
 import { Rng } from '../../../src/core/rng';
 import { makeRig } from './fixture';
+
+// Contract v3: tests never depend on the default character scale. This file runs at scale 1.0 (round 1
+// baseline) unless a test passes worldPerModel explicitly; the default is restored afterwards.
+const SAVED_SCALE = CHARACTER_SCALE.worldPerModel;
+beforeAll(() => {
+  CHARACTER_SCALE.worldPerModel = 1;
+});
+afterAll(() => {
+  CHARACTER_SCALE.worldPerModel = SAVED_SCALE;
+});
+
 
 function threeBones(rest: Float32Array, p: AnimPose): THREE.Matrix4[] {
   const out: THREE.Matrix4[] = [];

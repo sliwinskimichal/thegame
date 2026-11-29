@@ -563,3 +563,19 @@ export function jitter(m: Raw, amp: number, seed: number): Raw {
   }
   return m;
 }
+
+/** Scale local Z by a factor linear in local Y (clamped between y0 and y1); normals follow (inverse scale). */
+export function applyTaper(m: Raw, t: { y0: number; y1: number; s0: number; s1: number }): Raw {
+  const span = t.y1 - t.y0 || 1;
+  for (let k = 0; k < m.p.length; k += 3) {
+    const u = Math.max(0, Math.min(1, (m.p[k + 1]! - t.y0) / span));
+    const sc = t.s0 + (t.s1 - t.s0) * u;
+    m.p[k + 2] = m.p[k + 2]! * sc;
+    const nx = m.n[k]!, ny = m.n[k + 1]!, nz = m.n[k + 2]! / Math.max(1e-3, sc);
+    const l = Math.hypot(nx, ny, nz) || 1;
+    m.n[k] = nx / l;
+    m.n[k + 1] = ny / l;
+    m.n[k + 2] = nz / l;
+  }
+  return m;
+}

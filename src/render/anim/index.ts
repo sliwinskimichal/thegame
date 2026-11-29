@@ -17,5 +17,6 @@ export { animMetrics, measureSlip, seamJump } from './metrics';
 export { CLIPS } from './clips/index';
 export { TRANSITION_IN, STATE_CLIP, TURN_SECONDS } from './machine';
 export { conceptSpeed } from './gait';
+export { SimAnimBridge, SIM_TO_ANIM, type SimAnimOptions } from './sim';
 
 export const createAnimator: CreateAnimator = (rig, opts) => new Animator(rig, opts);

@@ -119,6 +119,9 @@ export interface PartDef {
   /** Outline weight of the part's hull (v3): 1 = W1 silhouette (default), ~0.31 = Wd detail line (belts, patches,
    *  strands, buckles), 0 = no outline (eyes, flame). Written to the hull attribute `aInk`. */
   ink?: number;
+  /** Hair / fibre direction in REST MODEL SPACE for ink strokes (v3.1: beard, brows, hair, braids, fur, felt);
+   *  absent = no strokes. Written per vertex to `aFlow` (normalised; zero vector = no strokes). */
+  flow?: readonly [number, number, number];
 }
 
 /** Everything that makes one dwarf (deterministic from the seed). */
@@ -154,6 +157,8 @@ export const LOD_BUDGET_HARD: readonly [boolean, boolean, boolean] = [false, tru
  *  aSlot float (SLOT.*) · aBones vec2 (bone ids) · aWeight float (weight of aBones.x; rigid = 1)
  *  aEmissive float · aLayer float (-1, 0, 1; papercut z-order hint, 0 elsewhere)
  * Hull geometry (v3) may carry `aInk` float: outline width factor per vertex (PartDef.ink; absent = 1).
+ * Fill geometry (v3.1) may carry `aFlow` vec3: hair / fibre direction in rest model space (PartDef.flow), skinned
+ * like the normal; the renderer draws ink strokes along it (zero = none).
  */
 export const MESH_ATTRIBUTES = ['position', 'normal', 'color', 'aSlot', 'aBones', 'aWeight', 'aEmissive', 'aLayer'] as const;
 

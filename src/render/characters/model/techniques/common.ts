@@ -22,6 +22,7 @@ import {
   lathe,
   perimeter,
   wedgeCorners,
+  applyTaper,
   type P2,
   type Raw,
 } from '../shapes';
@@ -61,6 +62,8 @@ export interface Quality {
   lathePts: number;
   /** Frustum radii below apexRatio * the other radius collapse to a cone apex (0 = never). */
   apexRatio: number;
+  /** Rounded bevel steps for outline extrusions with `round` > 0 (0 = crisp). */
+  bevelSteps?: number;
 }
 
 /** Ellipse perimeter (Ramanujan). */
@@ -142,8 +145,11 @@ export function meshShape(part: ModelPart, q: Quality): Raw {
       const seg = part.seg ?? segFor(rmax * sm, q);
       return lathe(simplifyProfile(sh.profile, q.lathePts), seg, cap, 50, ph);
     }
-    case 'outline':
-      return extrude(sh.pts as P2[], sh.d, { creaseDeg: 35 });
+    case 'outline': {
+      const steps = q.bevelSteps ?? 0;
+      const b = steps > 0 ? Math.min(sh.d * 0.4, 0.035) * (part.round ?? 0) : 0;
+      return extrude(sh.pts as P2[], sh.d, b > 0.002 ? { bf: b, sf: steps, bb: b, sb: steps, creaseDeg: 35 } : { creaseDeg: 35 });
+    }
   }
 }
 
@@ -188,7 +194,8 @@ export function partProfile(part: ModelPart, skew?: (x: number, z: number) => nu
   partMatrix(part, _m);
   const sh = part.shape;
   const inPlane = !part.r || (Math.abs(part.r[0]) < 1e-6 && Math.abs(part.r[1]) < 1e-6);
-  const fine = sh.k === 'outline' && inPlane ? null : meshShape({ ...part, seg: undefined, rings: undefined }, FINE);
+  const fine = sh.k === 'outline' && inPlane && !part.taper ? null : meshShape({ ...part, seg: undefined, rings: undefined }, FINE);
+  if (fine && part.taper) applyTaper(fine, part.taper);
   let z0 = Infinity;
   let z1 = -Infinity;
   const pts: P2[] = [];

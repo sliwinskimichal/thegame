@@ -1,11 +1,23 @@
 // W2: ladder climbing on the rung lattice — hands and feet on rungs in every phase, no sliding on the
 // rungs, RUNG_GRAB per hand landing, back to the camera, tools slung, at several character scales.
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { CHARACTER_SCALE } from '../../../src/render/characters/direction';
 import { BEAT, LIMBS, MOVE } from '../../../src/render/anim/clips/climb';
 import { Animator } from '../../../src/render/anim/machine';
 import { baseInput } from '../../../src/render/anim/metrics';
 import { AS, BONE, MV, NOTIFY, SIM, type AnimNotify, type AnimWorldProbe } from '../../../src/render/anim/types';
 import { makeRig } from './fixture';
+
+// Contract v3: tests never depend on the default character scale. This file runs at scale 1.0 (round 1
+// baseline) unless a test passes worldPerModel explicitly; the default is restored afterwards.
+const SAVED_SCALE = CHARACTER_SCALE.worldPerModel;
+beforeAll(() => {
+  CHARACTER_SCALE.worldPerModel = 1;
+});
+afterAll(() => {
+  CHARACTER_SCALE.worldPerModel = SAVED_SCALE;
+});
+
 
 const SP = 0.25;
 const OFF = 0.05;

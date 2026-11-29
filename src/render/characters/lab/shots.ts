@@ -8,7 +8,7 @@ import { CARRY, type ClipId } from '../../anim/types';
 import { MOTION } from '../direction';
 import { Rng } from '../../../core/rng';
 import { ROLE, SHOT_IDS, SOCIAL, type RoleId, type ShotDef, type ShotDwarf, type ShotId, type SocialId } from '../types';
-import { rungY, type StandLayout } from './world';
+import { frameTiles, rungY, type StandLayout } from './world';
 
 /** Work clip of each role (contract v2 §12: the smith and the carpenter build, the others dig). */
 export const WORK_CLIP: readonly ClipId[] = ['dig', 'build', 'dig', 'build'];
@@ -178,27 +178,74 @@ export function buildShots(L: StandLayout): Record<ShotId, ShotDef> {
     add({ id: 'swiatlo', namePl: 'Światło: w rdzeniu plamy i na jej skraju', kind: 'scene', zoom: 'grod', x: s.centerX, y: s.floorY + h * 1.3, tod: night, dwarves, metrics: ['contrast', 'accent'] });
   }
   // ------------------------------------------------------------------ silhouettes (black on white, no world)
-  const silShot = (id: ShotId, zoom: 'grod' | 'okolica', namePl: string) => {
-    const dx = 2 * u;
-    const dy = 2.2 * u;
+  // The 8 x 4 grid is laid out in the FRAME of the zoom (cells = frame / 8 x frame / 4), so it never leaves the frame
+  // whatever the pixel target; the dwarf stands a little below the centre of its cell (the swing goes up).
+  const grid = (zoom: 'grod' | 'okolica') => {
+    const f = frameTiles(zoom);
     const cx = L.strips.centerX;
-    const top = L.strips.floors[0]! + 3 * dy * 0.5;
-    const dwarves: ShotDwarf[] = [];
-    ROLES.forEach((role, ri) => silPoses(role).forEach((p, k) => dwarves.push(dw(role, 600 + ri * 10 + k, cx + (k - 3.5) * dx, top - ri * dy, 1, p.clip, p.phase))));
-    add({ id, namePl, kind: 'sil', zoom, x: cx, y: top - 1.5 * dy + h * 0.5, tod: night, dwarves, metrics: ['silhouette'] });
+    const cy = L.strips.floors[0]! - 30; // empty air: silhouettes are drawn without the world
+    const dx = f.w / 8;
+    const dy = f.h / 4;
+    const at = (k: number, row: number) => ({ x: cx + (k - 3.5) * dx, y: cy + (1.5 - row) * dy - 0.42 * h });
+    return { cx, cy, at };
   };
-  silShot('sil75', 'grod', 'Sylwetki ~75 px: 4 role × 8 póz');
-  silShot('sil24', 'okolica', 'Sylwetki ~24 px: 4 role × 8 póz');
+  const silShot = (id: ShotId, zoom: 'grod' | 'okolica', namePl: string) => {
+    const g = grid(zoom);
+    const dwarves: ShotDwarf[] = [];
+    ROLES.forEach((role, ri) => silPoses(role).forEach((p, k) => {
+      const c = g.at(k, ri);
+      dwarves.push(dw(role, 600 + ri * 10 + k, c.x, c.y, 1, p.clip, p.phase));
+    }));
+    add({ id, namePl, kind: 'sil', zoom, x: g.cx, y: g.cy, tod: night, dwarves, metrics: ['silhouette'] });
+  };
+  silShot('sil75', 'grod', 'Sylwetki w Grodzie: 4 role × 8 póz');
+  silShot('sil24', 'okolica', 'Sylwetki w Okolicy: 4 role × 8 póz');
   {
-    const dx = 2 * u;
-    const dy = 2.2 * u;
-    const cx = L.strips.centerX;
-    const top = L.strips.floors[0]! + 3 * dy * 0.5;
+    const g = grid('grod');
     const dwarves: ShotDwarf[] = [];
     SEQ30_ROWS.forEach((row, ri) => {
-      for (let k = 0; k < 8; k++) dwarves.push(dw(row.role, 700 + ri * 10, cx + (k - 3.5) * dx, top - ri * dy, 1, row.clip, (row.start + k / 30 / row.cycleS) % 1));
+      for (let k = 0; k < 8; k++) {
+        const c = g.at(k, ri);
+        dwarves.push(dw(row.role, 700 + ri * 10, c.x, c.y, 1, row.clip, (row.start + k / 30 / row.cycleS) % 1));
+      }
     });
-    add({ id: 'seq30', namePl: 'Stabilność: 8 kolejnych klatek 30 kl./s', kind: 'sil', zoom: 'grod', x: cx, y: top - 1.5 * dy + h * 0.5, tod: night, dwarves, metrics: ['stability'] });
+    add({ id: 'seq30', namePl: 'Stabilność: 8 kolejnych klatek 30 kl./s', kind: 'sil', zoom: 'grod', x: g.cx, y: g.cy, tod: night, dwarves, metrics: ['stability'] });
+  }
+  // ------------------------------------------------------------------ twarze (v3): heads and shoulders at the Izba density
+  {
+    const f = frameTiles('izba');
+    const cx = L.izba.torchX;
+    const xs = [-1.5, -0.5, 0.5, 1.5].map((k) => cx + k * (f.w / 4));
+    const facing: (1 | -1)[] = [1, 1, -1, -1];
+    add({
+      id: 'twarze',
+      namePl: 'Twarze: głowy i barki 4 ról w plamie lampy (gęstość Izby)',
+      kind: 'scene',
+      zoom: 'izba',
+      x: cx,
+      y: L.izba.floorY + h * 0.72,
+      tod: night,
+      dwarves: ROLES.map((r, i) => dw(r, 801 + i, xs[i]!, L.izba.floorY, facing[i]!, 'idle', 0.1 + 0.2 * i)),
+      metrics: ['contrast', 'accent'],
+    });
+  }
+  // ------------------------------------------------------------------ sim8 (v3): the mine of a real colony simulation
+  // The dwarves come from the simulation at run time (adapter of the animation team); the definition fixes the
+  // frame, the time of day and where the colony starts (spawn points = these dwarves at t = 0).
+  {
+    const m = L.mine;
+    const spawn = [m.hall.x0 + 0.5, m.hall.x0 + 1.5, m.hall.x1 - 1.5, m.hall.x1 - 0.5];
+    add({
+      id: 'sim8',
+      namePl: 'Symulacja: 8 klatek co 0,5 s z prawdziwej kolonii',
+      kind: 'crowd',
+      zoom: 'grod',
+      x: m.centerX,
+      y: m.centerY,
+      tod: night,
+      dwarves: ROLES.map((r, i) => dw(r, 901 + i, spawn[i]!, m.floorY, i % 2 ? -1 : 1, 'idle', 0)),
+      metrics: [],
+    });
   }
   for (const id of SHOT_IDS) if (!shots[id]) throw new Error(`shot "${id}" has no definition`);
   return shots;

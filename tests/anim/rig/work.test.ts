@@ -1,6 +1,6 @@
 // W2: dig / build swings — timing, the hit frame and its world position, cancel windows, events.
-import { describe, expect, it } from 'vitest';
-import { MOTION } from '../../../src/render/characters/direction';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { CHARACTER_SCALE, MOTION } from '../../../src/render/characters/direction';
 import { digClip, buildClip, swingPlan, SWING } from '../../../src/render/anim/clips/swing';
 import { Animator } from '../../../src/render/anim/machine';
 import { baseInput } from '../../../src/render/anim/metrics';
@@ -9,7 +9,19 @@ import { Rig } from '../../../src/render/anim/rig';
 import { AS, BONE, NOTIFY, SIM, WORK, type AnimNotify } from '../../../src/render/anim/types';
 import { makeRig, ROLES } from './fixture';
 
-const ctxFor = (rig: ReturnType<typeof makeRig>, aimX = 1, aimY = 0.5) => ({ rig, speed: 0, carry: 0, aimX, aimY, probe: null, viewYaw: 0.7, danger: 0, time: 0 });
+// explicit scale 1.0: the aim (1 tile ahead, half a tile up) is in model units = tiles
+const ctxFor = (rig: ReturnType<typeof makeRig>, aimX = 1, aimY = 0.5) => ({ rig, speed: 0, carry: 0, aimX, aimY, probe: null, viewYaw: 0.7, danger: 0, time: 0, worldPerModel: 1 });
+
+// Contract v3: tests never depend on the default character scale. This file runs at scale 1.0 (round 1
+// baseline) unless a test passes worldPerModel explicitly; the default is restored afterwards.
+const SAVED_SCALE = CHARACTER_SCALE.worldPerModel;
+beforeAll(() => {
+  CHARACTER_SCALE.worldPerModel = 1;
+});
+afterAll(() => {
+  CHARACTER_SCALE.worldPerModel = SAVED_SCALE;
+});
+
 
 describe('dig: timing from the concept card', () => {
   it('windup 0.35 -> hold 0.08 -> strike 0.15 -> recovery 0.32 s', () => {
@@ -155,10 +167,12 @@ describe('dig in the state machine', () => {
     expect(a.phase).toBeLessThan(0.05);
   });
 
-  it('build: one hit per cycle with the role tool (smith: hammer, one hand)', () => {
+  it('build: one TOOL_HIT per cycle with the role tool (smith: hammer, one hand)', () => {
     const { got, a } = run('kowal', SWING.seconds * 3 + 0.01, WORK.BUILD);
     expect(a.state).toBe(AS.BUILD);
-    expect(got.filter((n) => n.kind === NOTIFY.DIG_HIT).length).toBe(3);
+    // contract v3: building strikes are TOOL_HIT, never DIG_HIT
+    expect(got.filter((n) => n.kind === NOTIFY.TOOL_HIT).length).toBe(3);
+    expect(got.filter((n) => n.kind === NOTIFY.DIG_HIT).length).toBe(0);
     expect(swingPlan(ctxFor(makeRig('kowal')), 'build').two).toBe(false);
     expect(buildClip.id).toBe('build');
   });

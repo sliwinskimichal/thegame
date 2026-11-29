@@ -1,5 +1,11 @@
 // W2 round 2: the simulation -> animation adapter on a REAL small colony (ColonySim with dig, haul,
 // build, failing roofs) for ~30 s of game time at 60 render frames per second (3 per 20 Hz tick).
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { CHARACTER_SCALE } from '../../../src/render/characters/direction';
 import { ColonySim } from '../../../src/sim/colony';
@@ -9,7 +15,7 @@ import { M } from '../../../src/world/materials';
 import { Animator } from '../../../src/render/anim/machine';
 import { footPoints, pinnedIsToe } from '../../../src/render/anim/metrics';
 import { SimAnimBridge } from '../../../src/render/anim/sim';
-import { AS, MV, NOTIFY, type AnimNotify } from '../../../src/render/anim/types';
+import { AS, BONE, MV, NOTIFY, type AnimNotify } from '../../../src/render/anim/types';
 import { carve, slab } from '../../sim/helpers';
 import { makeRig, ROLES } from './fixture';
 
@@ -47,6 +53,9 @@ interface Run {
   dones: { d: number; f: number; x: number; y: number }[];
   states: Set<number>;
   final: number[];
+  /** Beard tip relative to the head: largest per-frame step and largest change of step (smoothness). */
+  beardStep: number;
+  beardJerk: number;
 }
 
 /** Animation states a sim state may show (plus the transient ones: landing, finishing a strike). */
@@ -82,7 +91,9 @@ function allowed(simState: number, move: number | null): number[] {
 function run(seconds: number, k = 1): Run {
   const c = colony();
   const bridge = new SimAnimBridge(c, (d) => new Animator(makeRig(ROLES[d % 4]!, 100 + d), { viewYawDeg: 40, worldPerModel: k }));
-  const r: Run = { c, bridge, frames: 0, mismatches: [], nan: 0, maxSlip: 0, slipFrames: 0, hits: [], dones: [], states: new Set(), final: [] };
+  const r: Run = { c, bridge, frames: 0, mismatches: [], nan: 0, maxSlip: 0, slipFrames: 0, hits: [], dones: [], states: new Set(), final: [], beardStep: 0, beardJerk: 0 };
+  const beardPrev: (number[] | null)[] = [];
+  const beardVel: (number[] | null)[] = [];
   c.bus.on('digDone', (e) => r.dones.push({ d: e.worker, f: r.frames, x: e.x, y: e.y }));
   const notes: AnimNotify[] = [];
   const dt = 1 / 60;
@@ -103,6 +114,21 @@ function run(seconds: number, k = 1): Run {
         const an = bridge.animators[d] as Animator;
         const inp = bridge.inputs[d]!;
         if (!an.bones.every(Number.isFinite) || !an.placement.every(Number.isFinite)) r.nan++;
+        // beard smoothness (R2.1: strands drawn along the hair must not jerk)
+        if (an.state === AS.HIDDEN) beardPrev[d] = beardVel[d] = null;
+        else {
+          const b = an.bones;
+          const rel = [0, 1, 2].map((k) => b[BONE.BEARD2 * 16 + 12 + k]! - b[BONE.HEAD * 16 + 12 + k]!);
+          const p = beardPrev[d];
+          if (p) {
+            const v = rel.map((x, k) => x - p[k]!);
+            r.beardStep = Math.max(r.beardStep, Math.hypot(...v));
+            const pv = beardVel[d];
+            if (pv) r.beardJerk = Math.max(r.beardJerk, Math.hypot(...v.map((x, k) => x - pv[k]!)));
+            beardVel[d] = v;
+          }
+          beardPrev[d] = rel;
+        }
         r.states.add(an.state);
         if (an.state !== lastState[d]) {
           lastState[d] = an.state;
@@ -182,6 +208,11 @@ describe('sim adapter on a real colony (~30 s of game time)', () => {
     expect(lags[Math.floor(lags.length / 2)]!).toBeLessThan(0.12);
   });
 
+  it('the beard moves smoothly (no jumps: per-frame step <= 0.05, change of step <= 0.06 model units)', () => {
+    expect(r.beardStep).toBeLessThan(0.05);
+    expect(r.beardJerk).toBeLessThan(0.06);
+  });
+
   it('deterministic: the same colony and frames give bitwise the same bones', () => {
     const again = run(6);
     const first = run(6);
@@ -217,4 +248,18 @@ describe('sim adapter: burial and rescue', () => {
     expect(bridge.animators[0]!.state).toBe(AS.STUNNED);
     bridge.dispose();
   });
+});
+
+// Opt-in: ANIM_BENCH=1 npx vitest run tests/anim/rig/sim.test.ts -t benchmark --silent=false
+describe.runIf(!!process.env.ANIM_BENCH)('benchmark on a real colony', () => {
+  it('adapter + 200 animators per render frame (bundled, clean Node process)', () => {
+    const require = createRequire(import.meta.url);
+    const dir = mkdtempSync(join(tmpdir(), 'w2-simbench-'));
+    const out = join(dir, 'simbench.mjs');
+    const entry = fileURLToPath(new URL('./simbench.entry.ts', import.meta.url));
+    execFileSync(process.execPath, [join(dirname(require.resolve('rolldown/package.json')), 'bin', 'cli.mjs'), entry, '--file', out, '--format', 'esm', '--platform', 'node'], { stdio: 'pipe' });
+    const res = JSON.parse(execFileSync(process.execPath, [out], { encoding: 'utf8' }).trim().split('\n').pop()!) as { median: number; p95: number };
+    console.log(`[bench] real colony, 200 dwarves: median ${res.median.toFixed(3)} ms, p95 ${res.p95.toFixed(3)} ms per frame`);
+    expect(res.median).toBeLessThan(3);
+  }, 120000);
 });

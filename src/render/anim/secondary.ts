@@ -1,9 +1,13 @@
 /**
  * Secondary motion (owner: W2): beard (2 bones), front apron, back apron ("tylnik") and the belt
- * lantern as damped springs on a tip particle in WORLD space. The rigid pose gives each bone's
- * target tip; the particle lags behind it (inertia of walking, stopping, swinging a pick) and sags
- * toward world-down by a per-bone share (aprons and the lantern hang, the beard is stiff). The
- * particle's direction is turned back into a local pitch/roll offset of the bone.
+ * lantern as damped springs on a tip particle, integrated in the frame that moves WITH the pivot:
+ *   rel'' = ω² (target - rel) - 2ζω rel' - κ · a_pivot
+ * so a constant walking speed leaves the beard where the pose puts it (no drag), while starting,
+ * stopping, a swing or a landing give a follow-through from the pivot's acceleration (clamped).
+ * The target is the rigid tip mixed with world-down by a per-bone share (aprons and the lantern
+ * hang, the beard is stiff). The particle's direction becomes a local pitch / roll offset of the
+ * bone, saturated SOFTLY (lim · tanh(angle / lim)) — no hard stops, so lines drawn along the hair
+ * (round 2: strands along aFlow) never jerk.
  *
  * Integration: semi-implicit Euler with fixed-size substeps (<= 1/120 s), targets interpolated
  * across the substeps -> stable and (nearly) frame-rate independent; deterministic (no randomness,
@@ -25,10 +29,13 @@ interface Spring {
 }
 
 const H = 1 / 120;
+/** Largest pivot acceleration fed to the springs (tiles/s² at scale 1) and its coupling. */
+const ACC_MAX = 30;
+const INERTIA = 0.35;
 
 export class Secondary {
   private readonly springs: Spring[] = [];
-  /** per spring: particle p(3), velocity v(3), previous target(3) */
+  /** per spring: rel(3) particle - pivot, vel(3), previous target rel(3), pivot(3), pivot velocity(3) */
   private readonly st: Float64Array;
   private ready = false;
   private readonly v = new Float64Array(12);
@@ -54,7 +61,7 @@ export class Secondary {
       const L = Math.max(0.04 * u, r[BONE.LANTERN * 3 + 1]! - rig.d.input.lamp.offset[1]);
       this.springs.push({ bone: BONE.LANTERN, len: L, omega: Math.sqrt(9.81 / Math.max(0.05, L)), zeta: 0.14, hang: 0.9, limZ: 1.0, limX: 0.8 });
     }
-    this.st = new Float64Array(this.springs.length * 9);
+    this.st = new Float64Array(this.springs.length * 15);
   }
 
   reset(): void {
@@ -88,38 +95,67 @@ export class Secondary {
       const tx = v[9]! + (v[6]! - v[9]!) * s.hang;
       const ty = v[10]! + (v[7]! - L - v[10]!) * s.hang;
       const tz = v[11]! + (v[8]! - v[11]!) * s.hang;
-      const o = i * 9;
+      const o = i * 15;
+      // target relative to the pivot
+      const gx = tx - v[6]!;
+      const gy = ty - v[7]!;
+      const gz = tz - v[8]!;
       if (!this.ready || dt <= 0) {
-        st[o] = tx;
-        st[o + 1] = ty;
-        st[o + 2] = tz;
+        st[o] = gx;
+        st[o + 1] = gy;
+        st[o + 2] = gz;
         st[o + 3] = st[o + 4] = st[o + 5] = 0;
-        st[o + 6] = tx;
-        st[o + 7] = ty;
-        st[o + 8] = tz;
+        st[o + 6] = gx;
+        st[o + 7] = gy;
+        st[o + 8] = gz;
+        st[o + 9] = v[6]!;
+        st[o + 10] = v[7]!;
+        st[o + 11] = v[8]!;
+        st[o + 12] = st[o + 13] = st[o + 14] = 0;
       } else {
+        // pivot velocity and acceleration (finite differences, acceleration clamped: a start from
+        // rest at walking speed is a follow-through, not a whiplash)
+        const vx = (v[6]! - st[o + 9]!) / dt;
+        const vy = (v[7]! - st[o + 10]!) / dt;
+        const vz = (v[8]! - st[o + 11]!) / dt;
+        let ax = (vx - st[o + 12]!) / dt;
+        let ay = (vy - st[o + 13]!) / dt;
+        let az2 = (vz - st[o + 14]!) / dt;
+        const am = Math.sqrt(ax * ax + ay * ay + az2 * az2);
+        const amax = ACC_MAX * scale;
+        if (am > amax) {
+          ax *= amax / am;
+          ay *= amax / am;
+          az2 *= amax / am;
+        }
+        st[o + 9] = v[6]!;
+        st[o + 10] = v[7]!;
+        st[o + 11] = v[8]!;
+        st[o + 12] = vx;
+        st[o + 13] = vy;
+        st[o + 14] = vz;
         const w2 = s.omega * s.omega;
         const c = 2 * s.zeta * s.omega;
         for (let k = 1; k <= steps; k++) {
           const f = k / steps;
-          const gx = st[o + 6]! + (tx - st[o + 6]!) * f;
-          const gy = st[o + 7]! + (ty - st[o + 7]!) * f;
-          const gz = st[o + 8]! + (tz - st[o + 8]!) * f;
-          st[o + 3] += (w2 * (gx - st[o]!) - c * st[o + 3]!) * h;
-          st[o + 4] += (w2 * (gy - st[o + 1]!) - c * st[o + 4]!) * h;
-          st[o + 5] += (w2 * (gz - st[o + 2]!) - c * st[o + 5]!) * h;
+          const qx = st[o + 6]! + (gx - st[o + 6]!) * f;
+          const qy = st[o + 7]! + (gy - st[o + 7]!) * f;
+          const qz = st[o + 8]! + (gz - st[o + 8]!) * f;
+          st[o + 3] += (w2 * (qx - st[o]!) - c * st[o + 3]! - INERTIA * ax) * h;
+          st[o + 4] += (w2 * (qy - st[o + 1]!) - c * st[o + 4]! - INERTIA * ay) * h;
+          st[o + 5] += (w2 * (qz - st[o + 2]!) - c * st[o + 5]! - INERTIA * az2) * h;
           st[o] += st[o + 3]! * h;
           st[o + 1] += st[o + 4]! * h;
           st[o + 2] += st[o + 5]! * h;
         }
-        st[o + 6] = tx;
-        st[o + 7] = ty;
-        st[o + 8] = tz;
+        st[o + 6] = gx;
+        st[o + 7] = gy;
+        st[o + 8] = gz;
       }
       // direction pivot -> particle in the PARENT's local frame (inverse of placement * W[parent] via transpose)
-      const dx = st[o]! - v[6]!;
-      const dy = st[o + 1]! - v[7]!;
-      const dz = st[o + 2]! - v[8]!;
+      const dx = st[o]!;
+      const dy = st[o + 1]!;
+      const dz = st[o + 2]!;
       const p = BONE_PARENT[b]! * 16;
       // world dir -> model dir: Aᵀ d for A = placement 3x3 (orthogonal * scale, maybe mirrored)
       const mx = placement[0]! * dx + placement[1]! * dy + placement[2]! * dz;
@@ -139,8 +175,9 @@ export class Secondary {
       if (az < -Math.PI) az += 2 * Math.PI;
       if (ax > Math.PI) ax -= 2 * Math.PI;
       if (ax < -Math.PI) ax += 2 * Math.PI;
-      az = az > s.limZ ? s.limZ : az < -s.limZ ? -s.limZ : az;
-      ax = ax > s.limX ? s.limX : ax < -s.limX ? -s.limX : ax;
+      // soft saturation: smooth all the way, never a hard stop
+      az = s.limZ * Math.tanh(az / s.limZ);
+      ax = s.limX * Math.tanh(ax / s.limX);
       rig.rot[b * 3] += ax;
       rig.rot[b * 3 + 2] += az;
       rig.refresh(b, pose);

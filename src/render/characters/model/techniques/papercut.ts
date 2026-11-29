@@ -5,7 +5,7 @@
  * inside each layer. Designed for a pure profile view (yaw 0). LOD1 merges overlapping cards of the same
  * bone and colour into one card; LOD2 uses the shared token.
  */
-import type { LodLevel } from '../../types';
+import { SLOT, type LodLevel } from '../../types';
 import { type ModelPart } from '../part';
 import { convexHull2, extrude, type P2 } from '../shapes';
 import { depthLayer, meshShape, mergeGroups, partProfile, profileVerts, reduceProfile, type MeshOut, type Profile, type TechniqueImpl } from './common';
@@ -64,7 +64,9 @@ interface Card {
   thick: number;
 }
 
-function buildCards(parts: readonly ModelPart[], lod: LodLevel, thick = 0.032, lod1Verts = 6, mergeRatio = 1.12): Card[] {
+function buildCards(parts: readonly ModelPart[], lod: LodLevel, thick = 0.032, lod1Verts = 6, mergeRatio = 1.12, accentOnTop = false): Card[] {
+  // round 2: the social accent (plume, tassel, knot, feather) is the information of the figure — always on top
+  const prioOf = (p: ModelPart) => (accentOnTop && p.slot === SLOT.ACCENT ? 6.4 : cardPrio(p));
   const prof: Profile[] = parts.map((p) => partProfile(p, flatSkew(p)));
   const layerOf = (p: ModelPart, pr: Profile) => (p.layer ?? depthLayer(pr.z0, pr.z1)) as -1 | 0 | 1;
   const cards: Card[] = [];
@@ -75,14 +77,14 @@ function buildCards(parts: readonly ModelPart[], lod: LodLevel, thick = 0.032, l
       const poly = g.length === 1 ? prof[g[0]!]!.poly : convexHull2(pts);
       const n = profileVerts(poly, lod1Verts > 6 ? 0.1 : 0.125, 3, lod1Verts);
       // the group is sorted largest first: the dominant part sets the draw order
-      cards.push({ part: first, poly: reduceProfile(poly, n), layer: layerOf(first, prof[g[0]!]!), prio: cardPrio(first), order: g[0]!, thick: thick * 0.94 });
+      cards.push({ part: first, poly: reduceProfile(poly, n), layer: layerOf(first, prof[g[0]!]!), prio: prioOf(first), order: g[0]!, thick: thick * 0.94 });
     }
   } else {
     parts.forEach((p, i) => {
       const pr = prof[i]!;
       const n = profileVerts(pr.poly, 0.022, 4, 26);
       const small = Math.abs(pr.z1 - pr.z0) < 0.05 && n <= 6;
-      cards.push({ part: p, poly: reduceProfile(pr.poly, n), layer: layerOf(p, pr), prio: cardPrio(p), order: i, thick: small ? thick * 0.62 : thick });
+      cards.push({ part: p, poly: reduceProfile(pr.poly, n), layer: layerOf(p, pr), prio: prioOf(p), order: i, thick: small ? thick * 0.62 : thick });
     });
   }
   return cards;
@@ -108,6 +110,7 @@ export function papercutTechnique(opts: { r2?: boolean } = {}): TechniqueImpl {
         thick,
         opts.r2 ? 7 : 6,
         opts.r2 ? 1.3 : 1.12,
+        !!opts.r2,
       );
       for (const layer of [-1, 0, 1] as const) {
         const inLayer = cards.filter((c) => c.layer === layer).sort((a, b) => a.prio - b.prio || a.order - b.order);

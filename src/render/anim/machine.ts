@@ -14,6 +14,7 @@ import { CLIPS, type StrikeClip } from './clips/index';
 import { breathPeriod } from './clips/idle';
 import { carryStanding, carryType } from './clips/locomotion';
 import { climbStandoff } from './clips/climb';
+import { SWING } from './clips/swing';
 import type { AnimCtx } from './clips/common';
 import { bump, easeInOut, frac } from './curves';
 import { edgeRoot, isClimbMove, isDropMove, isLedgeMove, isStairMove, isWalkMove } from './edge';
@@ -408,8 +409,13 @@ export class Animator implements DwarfAnimator {
         this.crack = ev.stage;
         break;
       case 'digDone':
-        if (this.state === AS.DIG || this.state === AS.BUILD) this.digFinishing = true;
-        else this.digLatch = true;
+        if (this.state === AS.DIG || this.state === AS.BUILD) {
+          // the tile is gone: a strike already on its way lands (<= 0.15 s), a windup that has not
+          // reached the hold blends back to rest instead of hitting air; otherwise finish the recovery
+          const p = this.phase;
+          if (p >= 0.2 * SWING.windupEnd && p < SWING.holdEnd) this.digLatch = true;
+          else this.digFinishing = true;
+        } else this.digLatch = true;
         break;
       case 'digBlocked':
         this.digStop = true;

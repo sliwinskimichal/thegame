@@ -80,10 +80,29 @@ function toolOf(d: RigData): ToolInfo {
   return d.toolR ?? HANDS;
 }
 
+/**
+ * Plans shared by every rig with the same geometry and tool (a crowd of one role shares them: the
+ * seed changes only the palette and the timing offsets). Keyed by the rig's shape + aim + view, so a
+ * dig start costs a Map lookup instead of a search, except for the first dwarf of a kind.
+ */
+const SHARED = new Map<string, Plan>();
+const SHARED_MAX = 4096;
+
+function shapeKey(d: RigData): string {
+  const c = d.cache as { shapeKey?: string };
+  if (c.shapeKey === undefined) {
+    let h = 0;
+    for (let i = 0; i < d.rest.length; i++) h = (Math.imul(h, 31) + Math.round(d.rest[i]! * 1e5)) | 0;
+    const t = toolOf(d);
+    c.shapeKey = `${h}:${t.kind}:${t.length}:${t.gripL}:${t.head}:${t.strike.join(',')}:${d.toolL ? d.toolL.kind : '-'}`;
+  }
+  return c.shapeKey;
+}
+
 function planFor(d: RigData, ctx: ClipContext, mode: number): Plan {
   const c = d.cache as { swing?: Plan[] };
   if (!c.swing) c.swing = [newPlan(), newPlan()];
-  const p = c.swing[mode]!;
+  let p = c.swing[mode]!;
   const tile = tileSize(ctx);
   let ax = ctx.aimX;
   let ay = ctx.aimY;
@@ -91,9 +110,20 @@ function planFor(d: RigData, ctx: ClipContext, mode: number): Plan {
     ax = tile;
     ay = 0.5 * tile;
   }
-  if (p.aimX !== ax || p.aimY !== ay || p.tile !== tile || p.view !== ctx.viewYaw) {
-    solvePlan(d, mode, Math.abs(ax), ay, tile, ctx.viewYaw, p);
-    refinePlan(d, ctx, mode, p);
+  if (p.aimX !== Math.abs(ax) || p.aimY !== ay || p.tile !== tile || p.view !== ctx.viewYaw) {
+    const key = `${shapeKey(d)}|${mode}|${Math.abs(ax)}|${ay}|${tile}|${ctx.viewYaw}`;
+    const shared = SHARED.get(key);
+    if (shared) p = shared;
+    else {
+      p = newPlan();
+      // the refinement samples the swing through planFor: hand it the plan being built
+      c.swing[mode] = p;
+      solvePlan(d, mode, Math.abs(ax), ay, tile, ctx.viewYaw, p);
+      refinePlan(d, ctx, mode, p);
+      if (SHARED.size >= SHARED_MAX) SHARED.clear();
+      SHARED.set(key, p);
+    }
+    c.swing[mode] = p;
   }
   return p;
 }
@@ -385,7 +415,8 @@ function sampleSwing(ctx: ClipContext, phase: number, out: PoseFrame, mode: numb
   r[BONE.SPINE * 3 + 2] = -k.lean * 0.5;
   r[BONE.CHEST * 3 + 1] = k.yaw * 0.35;
   r[BONE.CHEST * 3 + 2] = -k.lean * 0.5;
-  r[BONE.HEAD * 3 + 1] = -k.yaw * 0.6 - FACE_TURN;
+  // the head turns with the torso and a little further toward the camera (face reading, R2 §4)
+  r[BONE.HEAD * 3 + 1] = -FACE_TURN;
   r[BONE.HEAD * 3 + 2] = k.lean * 0.6 - 0.14 * hitness;
   // staggered stance: left foot forward, back foot turned out; weight follows the pelvis
   // (within the legs' reach at the deepest knee bend of the strike: no pelvis drop)

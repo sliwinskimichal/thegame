@@ -1,0 +1,114 @@
+{
+  "comment": "Part polygons for scripts/art-slice.py (W1, dwarf team, owner-art prototype). Coordinates are SOURCE pixels of the owner's local card .reference/owner-art/gornik-karta-b.jpg (git-ignored; never commit the image or its derivatives). The figure faces -x in the source; the slicer mirrors every part so the model faces +X. 'holes' = areas covered by another part in the drawing, inpainted (simple diffusion).",
+  "source": "gornik-karta-b.jpg",
+  "view": "BOK",
+  "groundY": 537,
+  "helmetTopY": 212,
+  "rootX": 540,
+  "heightModel": 1.294,
+  "joints": {
+    "ROOT": [540, 537, 0],
+    "PELVIS": [548, 472, 0],
+    "SPINE": [545, 445, 0],
+    "CHEST": [545, 365, 0],
+    "HEAD": [528, 335, 0],
+    "BEARD": [478, 342, 0],
+    "BEARD2": [470, 385, 0],
+    "ARM_R": [556, 352, 0.2],
+    "FORE_R": [558, 397, 0.2],
+    "HAND_R": [560, 433, 0.2],
+    "TOOL_R": [550, 452, 0.2],
+    "ARM_L": [556, 352, -0.2],
+    "FORE_L": [558, 397, -0.2],
+    "HAND_L": [560, 433, -0.2],
+    "TOOL_L": [550, 452, -0.2],
+    "THIGH_R": [550, 472, 0.08],
+    "SHIN_R": [551, 492, 0.08],
+    "FOOT_R": [551, 510, 0.08],
+    "THIGH_L": [538, 472, -0.08],
+    "SHIN_L": [536, 492, -0.08],
+    "FOOT_L": [534, 510, -0.08],
+    "BACK": [617, 380, 0],
+    "LOAD": [440, 420, 0],
+    "APRON_F": [480, 450, 0],
+    "APRON_B": [595, 450, 0],
+    "LANTERN": [548, 450, 0.15]
+  },
+  "lampFlame": [527, 185],
+  "parts": [
+    {
+      "name": "tylnik", "bone": "BACK", "layer": 0, "order": 1, "ink": 1,
+      "poly": [[595, 266], [613, 266], [629, 284], [641, 320], [644, 380], [639, 440], [626, 479], [610, 494], [594, 492], [592, 380]]
+    },
+    {
+      "name": "skirt", "bone": "PELVIS", "layer": 0, "order": 2,
+      "poly": [[478, 451], [597, 451], [597, 470], [591, 493], [570, 497], [545, 495], [520, 498], [500, 495], [485, 491], [478, 475]],
+      "holes": [[[523, 451], [578, 451], [578, 478], [523, 478]]]
+    },
+    {
+      "name": "torso", "bone": "SPINE", "layer": 0, "order": 3,
+      "poly": [[505, 338], [548, 340], [570, 349], [586, 364], [597, 395], [599, 420], [597, 442], [560, 443], [520, 443], [482, 443], [473, 436], [472, 420], [474, 395], [478, 372], [486, 352]],
+      "holes": [[[530, 344], [578, 344], [580, 400], [572, 443], [522, 443], [522, 428], [546, 428], [548, 400], [530, 372]], [[473, 360], [520, 360], [516, 392], [500, 412], [484, 430], [473, 430]]]
+    },
+    {
+      "name": "belt", "bone": "PELVIS", "layer": 0, "order": 4,
+      "poly": [[475, 435], [598, 435], [598, 455], [475, 455]],
+      "holes": [[[523, 435], [578, 435], [578, 455], [523, 455]]]
+    },
+    {
+      "name": "beard.bot", "bone": "BEARD2", "layer": 0, "order": 5, "flow": [0.1, -1, 0],
+      "poly": [[446, 382], [470, 385], [495, 385], [519, 382], [514, 400], [501, 416], [486, 429], [472, 433], [461, 421], [451, 406], [444, 392]]
+    },
+    {
+      "name": "beard.top", "bone": "BEARD", "layer": 0, "order": 6, "flow": [0.15, -1, 0],
+      "poly": [[450, 334], [470, 337], [505, 343], [530, 340], [529, 360], [522, 386], [495, 389], [470, 389], [447, 386], [444, 365], [446, 347]]
+    },
+    {
+      "name": "head", "bone": "HEAD", "layer": 0, "order": 7, "ident": "headgear",
+      "poly": [[519, 133], [534, 133], [542, 150], [543, 175], [546, 205], [553, 214], [556, 195], [565, 175], [580, 157], [604, 161], [629, 184], [624, 209], [606, 215], [591, 222], [593, 245], [595, 268], [593, 292], [591, 305], [589, 322], [579, 335], [555, 339], [530, 343], [505, 347], [480, 343], [462, 339], [446, 334], [439, 322], [443, 309], [451, 301], [453, 292], [451, 283], [451, 262], [457, 245], [469, 228], [489, 215], [512, 210], [513, 205], [513, 175], [514, 150]]
+    },
+    {
+      "name": "shin.R", "bone": "SHIN_R", "layer": 1, "order": 1,
+      "poly": [[539, 484], [564, 484], [565, 509], [539, 509]]
+    },
+    {
+      "name": "thigh.R", "bone": "THIGH_R", "layer": 1, "order": 0, "synthetic": "copy of the shin stretched under the skirt (hidden in the drawing)",
+      "copyOf": "shin.R", "pivotSrc": [550, 472], "placeSrc": [539, 466, 565, 492]
+    },
+    {
+      "name": "boot.R", "bone": "FOOT_R", "layer": 1, "order": 2,
+      "poly": [[496, 521], [509, 505], [534, 502], [560, 502], [569, 507], [575, 522], [575, 538], [497, 539]]
+    },
+    {
+      "name": "arm.R", "bone": "ARM_R", "layer": 1, "order": 4,
+      "poly": [[531, 344], [560, 342], [576, 351], [579, 375], [573, 398], [552, 403], [537, 396], [529, 370]]
+    },
+    {
+      "name": "fore.R", "bone": "FORE_R", "layer": 1, "order": 5,
+      "poly": [[547, 391], [569, 391], [571, 412], [567, 437], [551, 439], [547, 415]]
+    },
+    {
+      "name": "hand.R", "bone": "HAND_R", "layer": 1, "order": 6,
+      "poly": [[522, 431], [548, 427], [571, 429], [579, 445], [576, 463], [566, 476], [545, 477], [529, 469], [523, 452]]
+    },
+    {
+      "name": "pick", "bone": "TOOL_R", "layer": 1, "order": 3, "ident": "tool",
+      "source": "pickDetail"
+    }
+  ],
+  "far": {
+    "comment": "far limbs (layer -1): copies of the near parts on the left-side bones, darkened",
+    "map": { "shin.R": "shin.L", "thigh.R": "thigh.L", "boot.R": "boot.L", "arm.R": "arm.L", "fore.R": "fore.L", "hand.R": "hand.L" },
+    "bones": { "shin.R": "SHIN_L", "thigh.R": "THIGH_L", "boot.R": "FOOT_L", "arm.R": "ARM_L", "fore.R": "FORE_L", "hand.R": "HAND_L" },
+    "shiftSrc": [6, 0],
+    "darken": 0.82
+  },
+  "pickDetail": {
+    "comment": "pick from 'KILOF (DETAL)' (top-left), drawn at another scale: scaled so its length matches the pick held in the PRZOD view (~275 px at the figure scale)",
+    "poly": [[63, 162], [78, 143], [104, 130], [112, 118], [131, 118], [133, 127], [151, 131], [172, 141], [175, 151], [160, 146], [136, 141], [135, 152], [135, 251], [115, 251], [115, 152], [110, 141], [90, 146], [67, 167]],
+    "gripSrc": [125, 238],
+    "headSrc": [125, 136],
+    "strikeSrc": [173, 147],
+    "lengthAtFigureScalePx": 275
+  }
+}

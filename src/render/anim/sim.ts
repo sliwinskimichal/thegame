@@ -242,21 +242,14 @@ export class SimAnimBridge {
     // nominal seconds until the next hit from the current phase
     let toHit = (SWING.hit - p) * S;
     if (toHit <= 1e-6) toHit += S;
-    let best = 1;
-    let bestErr = Infinity;
-    for (let k = 1; k <= 64; k++) {
-      const nominal = toHit + (k - 1) * S;
-      const r = nominal / left;
-      const err = Math.abs(Math.log(r));
-      if (err < bestErr) {
-        bestErr = err;
-        best = r;
-      }
-      if (nominal > left * (1 + this.stretch) * 2) break;
-    }
+    // the most strikes that can still land by digDone at a rate <= 1 + stretch; the rate then makes
+    // the last one land on digDone (or as close as the -stretch bound allows, never after it)
     const lo = 1 - this.stretch;
     const hi = 1 + this.stretch;
-    an.setTimeScale(best < lo ? lo : best > hi ? hi : best);
+    let k = Math.max(1, Math.floor((left * hi - toHit) / S) + 1);
+    if (toHit + (k - 1) * S > left * hi) k = 1;
+    const r = (toHit + (k - 1) * S) / left;
+    an.setTimeScale(r < lo ? lo : r > hi ? hi : r);
   }
 }
 

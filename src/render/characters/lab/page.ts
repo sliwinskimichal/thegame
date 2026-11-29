@@ -202,6 +202,7 @@ export function startDwarfLab(): void {
 
   // ---- the style with the crowd as extra content
   let scene!: THREE.Scene;
+  let terrain: THREE.Mesh | null = null; // declared before the style: its scene callback assigns it
   // sim8 shows its 8 frames as a 4 x 2 sheet in a 2D overlay (the screenshot of the page captures it)
   const overlay = document.createElement('canvas');
   overlay.width = canvas.clientWidth || innerWidth;
@@ -230,7 +231,6 @@ export function startDwarfLab(): void {
       if (o instanceof THREE.Mesh && o.geometry.getAttribute('aEdge')) terrain = o;
     });
   });
-  let terrain: THREE.Mesh | null = null;
   const lights = { pos: u.uDynPos!.value as THREE.Vector4[], col: u.uDynCol!.value as THREE.Vector4[], count: u.uDynCount as THREE.IUniform<number> };
   const makeCrowd = () => {
     const c = new CrowdRenderer({ style: u, lights, layer: LAYER_CROWD, mirror: mirror as 'discard' | 'split', tone });
@@ -473,7 +473,8 @@ export function startDwarfLab(): void {
   };
 
   // ---- sim8: a small REAL colony (src/sim) drives the animators through the animation team's bridge
-  const SIM_WARMUP_S = 1.5;
+  // the colony needs ~8 s of game time until every dwarf has a job (dig, haul): frames at 8.0 … 11.5 s
+  const SIM_WARMUP_S = 8;
   const SIM_STEP_S = 0.5;
   let simFrames: string[] = [];
   const simCanvas = document.createElement('canvas');
@@ -560,14 +561,19 @@ export function startDwarfLab(): void {
       renderMs += performance.now() - t0;
       c2.putImageData(new ImageData(new Uint8ClampedArray(img.data), W, H), 0, 0);
       simFrames.push(simCanvas.toDataURL('image/png'));
-      const tx = (k % 4) * (W / 4);
-      const ty = Math.floor(k / 4) * (H / 2);
-      // each tile: the middle of the frame at full density (Gród), 2:1 so the mine reads across
-      sheet.drawImage(simCanvas, W / 4, H / 4, W / 2, H / 2, tx, ty, W / 4, H / 2);
+      // 3 x 3 sheet of whole frames at 1/3 size (the 9th cell: legend); full-density frames: simFrames()
+      const tx = (k % 3) * (W / 3);
+      const ty = Math.floor(k / 3) * (H / 3);
+      sheet.drawImage(simCanvas, 0, 0, W, H, tx, ty, W / 3, H / 3);
       sheet.fillStyle = '#ffe6b4';
       sheet.font = '12px monospace';
       sheet.fillText(`t = ${(SIM_WARMUP_S + k * SIM_STEP_S).toFixed(1)} s`, tx + 6, ty + 16);
     }
+    sheet.fillStyle = '#ffe6b4';
+    sheet.font = '13px monospace';
+    sheet.fillText(`${variant.id}: kolonia (src/sim), ${n} krasnoludy`, (2 * W) / 3 + 8, (2 * H) / 3 + 24);
+    sheet.fillText(`kopanie przodków, noszenie do składu`, (2 * W) / 3 + 8, (2 * H) / 3 + 44);
+    sheet.fillText(`klatki co ${SIM_STEP_S} s, Gród ${ZOOMS.grod.dwarfPx} px`, (2 * W) / 3 + 8, (2 * H) / 3 + 64);
     simState = colony.dwarves.state.slice(0, colony.dwarves.n).join(',');
     bridge.dispose();
     snap.forEach((a, i) => (world[keys[i]!] as Uint8Array).set(a));

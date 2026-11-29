@@ -51,7 +51,8 @@ function face(f: Frame): ModelPart[] {
   const add = (q: ModelPart) => out.push(q);
   // nose: bulb, bridge and nostril wings (Wd lines around the wings)
   const nb: V3 = [hx + hrx * 0.97, chin + 0.4 * hH, 0];
-  add({ name: 'nose', bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.058 * k, ry: 0.063 * k, rz: 0.053 * k }, t: nb, r: [0, 0, -0.25], slot: SLOT.SKIN, minLod: 1, lod1: { seg: 5, rings: 2 } });
+  const ns = 1 + (f.spec.beardShape - 0.5) * 0.12; // hero models only (crowds share one canonical geometry)
+  add({ name: 'nose', bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.058 * k * ns, ry: 0.063 * k * ns, rz: 0.053 * k * ns }, t: nb, r: [0, 0, -0.25], slot: SLOT.SKIN, minLod: 1, lod1: { seg: 5, rings: 2 } });
   add({ name: 'nose.bridge', bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.03 * k, ry: 0.06 * k, rz: 0.032 * k }, t: [hx + hrx * 0.93, chin + 0.5 * hH, 0], r: [0, 0, -0.32], slot: SLOT.SKIN, minLod: 0, ink: WD });
   for (const [i, s] of [1, -1].entries()) {
     add({ name: `nose.wing${i}`, bone: BONE.HEAD, shape: { k: 'ellipsoid', rx: 0.028 * k, ry: 0.022 * k, rz: 0.022 * k }, t: [nb[0] - 0.014 * k, nb[1] - 0.03 * k, s * 0.034 * k], slot: SLOT.SKIN, minLod: 0, ink: WD });
@@ -134,6 +135,7 @@ function face(f: Frame): ModelPart[] {
 /** Front outline of the beard mass (local x = width, y from 0 down to -1 × length); curls / fork from the knob. */
 export function beardOutline(w0: number, w1: number, len: number, shape: number): P2[] {
   const fork = shape < 0.35;
+  const c = 0.75 + 0.5 * shape; // curl depth varies with the hero knob
   const half = (y: number) => {
     // width grows from w0 at the top to w1 at 72% of the length
     const u = Math.min(1, -y / (0.72 * len));
@@ -145,20 +147,20 @@ export function beardOutline(w0: number, w1: number, len: number, shape: number)
   // bottom edge, right half (x from +W/2 to 0): curls of different length
   const bottom: P2[] = fork
     ? [
-        [0.46 * W, -0.84 * len],
-        [0.34 * W, -0.8 * len],
-        [0.26 * W, -0.97 * len],
-        [0.16 * W, -1.0 * len],
-        [0.07 * W, -0.9 * len],
-        [0, -0.84 * len],
+        [0.46 * W, -(0.72 + 0.12 * c) * len],
+        [0.34 * W, -(0.72 + 0.08 * c) * len],
+        [0.26 * W, -(0.72 + 0.25 * c) * len],
+        [0.16 * W, -(0.72 + 0.28 * c) * len],
+        [0.07 * W, -(0.72 + 0.18 * c) * len],
+        [0, -(0.72 + 0.12 * c) * len],
       ]
     : [
-        [0.44 * W, -0.86 * len],
-        [0.32 * W, -0.83 * len],
-        [0.22 * W, -0.95 * len],
-        [0.12 * W, -0.91 * len],
-        [0.05 * W, -1.02 * len],
-        [0, -1.04 * len],
+        [0.44 * W, -(0.72 + 0.14 * c) * len],
+        [0.32 * W, -(0.72 + 0.11 * c) * len],
+        [0.22 * W, -(0.72 + 0.23 * c) * len],
+        [0.12 * W, -(0.72 + 0.19 * c) * len],
+        [0.05 * W, -(0.72 + 0.30 * c) * len],
+        [0, -(0.72 + 0.32 * c) * len],
       ];
   const rightSide = [...right, ...bottom];
   const leftSide = rightSide
@@ -367,7 +369,7 @@ function miner(f: Frame, parts: ModelPart[]): ModelPart[] {
   const lift = headgearLift(f);
   const top = f.crownY + f.p.hatH;
   const out = parts.map((q) => {
-    if (q.bone !== BONE.HEAD || !/^(helmet|lamp|plume|tok\.helmet|tok\.lamp)/.test(q.name)) return q;
+    if (q.bone !== BONE.HEAD || !/^(helmet|lamp|tok\.helmet|tok\.lamp)/.test(q.name)) return q;
     const moved: ModelPart = { ...q, t: [q.t[0], q.t[1] + lift, q.t[2]] };
     // the dome keeps its top height: shrink it by the lift
     if ((q.name === 'helmet' || q.name === 'helmet.rib') && q.shape.k === 'dome') moved.shape = { ...q.shape, ry: Math.max(0.12, top + (q.name === 'helmet.rib' ? 0.006 : 0) - (q.t[1] + lift)) };

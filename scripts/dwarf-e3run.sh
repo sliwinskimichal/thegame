@@ -15,6 +15,9 @@ cd "$REPO"
 git rev-parse --short HEAD > "$TMP/commit.txt"
 pkill -f "http.server $PORT" || true
 npx vite build --outDir "$TMP/frozen" --emptyOutDir > "$TMP/build.log" 2>&1
+# illustrated path (art-gornik): the owner's art atlas stays outside the repo; the frozen build serves it at ./art/
+ART_DIR="${DWARF_ART:-$REPO/.reference/owner-art/derived}"
+if [ -d "$ART_DIR" ]; then mkdir -p "$TMP/frozen/art" && cp -r "$ART_DIR"/. "$TMP/frozen/art/"; fi
 nohup python3 -m http.server "$PORT" --directory "$TMP/frozen" > "$TMP/http.log" 2>&1 &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null || true' EXIT

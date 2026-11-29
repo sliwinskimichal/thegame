@@ -21,6 +21,10 @@ const IDS = [
   'd10-slup',
   'd11-kowadlo',
   'd12-trzy-glowy',
+  'r2-kontur-a',
+  'r2-kontur-ap',
+  'r2-wycinanka-ap',
+  'r2-karta-ap',
 ];
 const ROLES = [0, 1, 2, 3] as const;
 const SEED = 4242;
@@ -51,12 +55,12 @@ function hashModel(m: DwarfModel): number {
 }
 
 describe('model variants: the list', () => {
-  it('has exactly the 12 tournament ids with Polish names and the contract fields', () => {
+  it('has exactly the 12 round-1 ids and the 4 round-2 ids with Polish names and the contract fields', () => {
     expect(DWARF_VARIANTS.map((v) => v.id)).toEqual(IDS);
     for (const v of DWARF_VARIANTS) {
       expect(v.namePl.length).toBeGreaterThan(2);
       expect(v.descPl.length).toBeGreaterThan(20);
-      expect([0, 25, 40]).toContain(v.viewYawDeg);
+      expect([0, 18, 25, 40]).toContain(v.viewYawDeg);
     }
     const tech = Object.fromEntries(DWARF_VARIANTS.map((v) => [v.id, v.technique]));
     expect(tech).toMatchObject({ 'd01-karta': 'primitives', 'd02-toczone': 'lathe', 'd03-fasety': 'faceted', 'd04-wycinanka': 'papercut', 'd05-drewno': 'carved', 'd06-kontur': 'outline', 'd07-czesci': 'parts', 'd08-glina': 'sdf' });
@@ -221,6 +225,29 @@ describe.each(IDS)('variant %s', (id) => {
           expect(accentShare(r), `role ${m.spec.role} LOD${lod} yaw ${yaw}`).toBeLessThanOrEqual(VALUE_BANDS.accentMaxShare);
           expect(accentShare(r)).toBeGreaterThan(0); // the accent exists and is visible
         }
+  });
+});
+
+describe('contract v3 / v3.1: outline weights and hair flow', () => {
+  it('every hull carries aInk in 0..1; round-2 variants use Wd lines (< 1), invisible outlines (0) and hair flow', () => {
+    for (const id of IDS) {
+      const m = models.get(id)![0]!;
+      const lod = m.lods[0];
+      const hulls = lod.mode === 'welded' ? [lod.hull!] : lod.parts!.filter((p) => p.hull).map((p) => p.hull!);
+      for (const h of hulls) {
+        const ink = h.getAttribute('aInk') as THREE.BufferAttribute;
+        expect(ink, id).toBeDefined();
+        expect((ink.array as Float32Array).every((x) => x >= 0 && x <= 1)).toBe(true);
+      }
+      if (!id.startsWith('r2')) continue;
+      const ink = Array.from((lod.hull!.getAttribute('aInk') as THREE.BufferAttribute).array);
+      expect(ink.some((x) => Math.abs(x - 0.31) < 0.01)).toBe(true);
+      expect(ink.some((x) => x === 0)).toBe(true);
+      const flow = lod.geometry!.getAttribute('aFlow') as THREE.BufferAttribute;
+      let haired = 0;
+      for (let i = 0; i < flow.count; i++) if (Math.hypot(flow.getX(i), flow.getY(i), flow.getZ(i)) > 0.99) haired++;
+      expect(haired / flow.count, id).toBeGreaterThan(0.05);
+    }
   });
 });
 

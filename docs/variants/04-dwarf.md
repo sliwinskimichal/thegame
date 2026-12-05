@@ -376,14 +376,42 @@ lokalnie (`.reference/owner-art/`, `/tmp/underhearth-dwarf/paths/`) — trafią 
 Wniosek: ilość kreski wewnątrz sylwetki jest u trzech ścieżek podobna (0,10–0,12); różnica widoczna gołym okiem to
 **jakość i charakter linii** (rysunek ręczny z fakturą vs geometria vs wektor), nie ich liczba.
 
-**Metryki stanowiska (przebieg porównawczy, zamrożony build c5d4d87, L12, skala 1,4):**
+**Metryki stanowiska (przebieg końcowy, zamrożony build 48d575e, atlas i materiał po poprawkach W1/W3, L12, skala 1,4):**
 | Metryka | Proceduralne `r2-karta-ap` | Wycinanka `art-gornik` | Uwagi |
 |---|---|---|---|
 | trójkąty na krasnoluda (LOD0/1/2) | 6488 / 468 / 60 | 40 / 40 / 40 | wycinanka = 20 kart |
 | wywołania rysowania, 200 krasnoludów | 8 | 4 | wycinanka bez skorupy obrysu |
-| klatka 0 → 200 krasnoludów (SwiftShader, względnie) | 212 → 279 ms | 210 → 277 ms | równe |
-| kontrast figury do tła, górnik w plamie / na skraju | −16,9 / −11,6 L\* | −12,2 / −6,4 L\* | rysunek jaśniejszy od stroju proceduralnego |
+| klatka 0 → 200 krasnoludów (SwiftShader, względnie) | 210 → 274 ms | 244 → 281 ms | w granicach szumu |
+| kontrast figury do tła, górnik w plamie / na skraju | −16,9 / −11,6 L\* | −14,4 / −9,3 L\* | rysunek jaśniejszy od stroju proceduralnego |
 | akcent C\* > 30 (maks.) | 3% | 8% | barwy rysunku nie są odbarwiane |
-| stabilność kolejnych klatek (min. IoU) | 0,84 | 0,57 | karty jednego rysunku przy zamachu |
+| stabilność kolejnych klatek: chód / kopanie (min. IoU) | 0,95 / 0,84 | 0,92 / 0,64 | karty jednego rysunku przy szybkim zamachu |
+| jasna obwódka (piksele L\* > 85 w pasie 2 px wokół sylwetki, izba) | 15 na zewnątrz | 0 | po poprawce W1/W3: erozja, dekontaminacja, alfa premnożona |
 | wzrost (z kagankiem) | 1,28 | 1,62 | kaganek na rysunku stoi nad hełmem |
 | rozróżnialność ról | 1 − IoU 0,27, trafność 84% | — | w prototypie wszystkie role = górnik (nieporównywalne) |
+
+**Ograniczenia prototypu (uczciwie):**
+1. **Jedna rola, jeden widok**: tylko górnik, profil z karty „BOK” odbity lustrem; pozostałe role w wariancie to górnik.
+   Ujęcia z 4 rolami (rozróżnialność ról z sylwetki) są dla wycinanki nieporównywalne.
+2. **Brakujące części ciała**: karta pokazuje postać w jednej pozie — tułów pod ręką i brodą, pas i spódnica pod dłonią
+   uzupełnione prostym inpaintingiem, udo zbudowane z brzegu spódnicy, daleka ręka i noga to przyciemnione kopie
+   bliskich; nogi wychodzą wąskie z małym butem. Prawdziwa poprawka = **karta części od właściciela** (każda część
+   osobno, płaskie tło, neutralne światło, te same widoki) — szablon promptu przygotowuje producent.
+3. **Rozdzielczość źródła**: postać na karcie ma ~325 px (z kagankiem ~400 px); w Izbie (218 px) rysunek jest
+   zmniejszany, ale kilof (powiększony ×2,07 z detalu karty) jest lekko rozmyty.
+4. **Ruch z modelu 3D na płaskim rysunku**: przy szybkim zamachu karty przeskakują (stabilność kopania 0,64 przy 0,84
+   w 3D); rękawica zaciśnięta na trzonku leży dobrze w pozie „kilof na barku” (sprawdzone w zbliżeniu Izby).
+5. **Światło**: rysunek ma wypalone cienie; światło L12 działa jako mnożnik (bez przemalowania) — akcent C\* > 30
+   do 8% (proceduralne 3%), w granicy celu.
+6. **Rysunek kodem** to 1 statyczna poza bez światła gry i bez ruchu — kontrola jakości ręcznie pisanego wektora.
+7. Gęstość tuszu wycinanki z kadru stanowiska nie jest mierzalna moim przybliżeniem (rysunek nie ma ciągłego ciemnego
+   obrysu, na którym opiera się maska); wartość 0,12 / 0,105 pochodzi ze złożonej karty w spoczynku.
+
+**Plansza dla właściciela** (lokalnie, z pochodnymi rysunku właściciela — nie w repo):
+`/tmp/underhearth-dwarf/paths/plansza_sciezki.jpg` (wiersze: proceduralne 3D / ilustrowana wycinanka / rysunek kodem;
+kolumny: Izba / Gród / Okolica / chód / kopanie; górnik w wycinkach 1:1).
+
+**Ocena lidera (do decyzji właściciela)**: wycinanka z karty właściciela daje wyraźnie bogatszy, „ilustracyjny”
+detal (faktura brody, rdza hełmu, kreska ręczna) przy 40 trójkątach i 4 wywołaniach rysowania; proceduralne 3D wygrywa
+skalą produkcji (dowolna rola, ekwipunek i poza bez nowych obrazów), stabilnością ruchu i rozróżnialnością ról;
+rysunek kodem wyraźnie odstaje jakością. Jeśli właściciel wybierze wycinankę, warunkiem produkcji jest seria kart
+części (role, towarzysze, ekwipunek, stworzenia) w stałym szablonie — bez tego brakujące części zostaną protezami.

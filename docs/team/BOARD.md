@@ -51,7 +51,7 @@ Statusy: `kolejka` · `w toku` · `do przeglądu` · `zrobione` · `zablokowane 
 ## Fala 3 — postacie, efekty, dźwięk (M3–M4)
 | Id | Zadanie | Agent | Status |
 |---|---|---|---|
-| F3-1 | Krasnolud: model i ruch (turniej) | **zespół krasnoludów**: lider animator-ta + W1 modelarz, W2 animator ruchu, W3 technical artist | **runda 1 zrobiona** (12 wariantów × 4 role × 11 ujęć; finaliści d06 „Kontur” 79,0, d04 „Wycinanka” 77,2, d11 „Kowadło+” 75,3 jako dawca proporcji; rekomendacja skali 1,4 przy 95 px w Grodzie — **czeka na decyzję właściciela**); **turniej ścieżek (decyzja właściciela 2026-11-29): proceduralne 3D vs ilustrowana wycinanka z karty właściciela (Gemini) vs rysunek kodem (SVG) — prototyp górnika, profil**; runda 2: własne LOD1 finalistów, rozdzielenie hajer–kowal, skok jakości detalu w Izbie, maszyna stanów na symulacji, strojenie tonu stroju | `docs/variants/04-dwarf.md`, plansze `r1_owner.jpg`, `r1_scale_d06.jpg` |
+| F3-1 | Krasnolud: model i ruch | **zespół krasnoludów** (lider animator-ta + W1, W2, W3) | **ścieżka wybrana: ilustrowana wycinanka modułowa** (właściciel, 2026-12-05). Dalej: potok produkcji — szablony promptów dla 4 ról i części modułowych, automatyczne cięcie kart na purpurowym tle (komponenty spójne + mapa nazw), kontrola spójności (skala, grubość kreski, paleta), stabilność kart przy zamachu, test kopania W2; **czeka na kartę części górnika od właściciela** | `docs/variants/04-dwarf.md` §9, `docs/art/prompts/` |
 | F3-2 | Efekty: kopanie, iskry, zawał, Pieśń (turniej) | vfx-artist | kolejka (czeka na M1) |
 | F3-3 | Ikony surowców (turniej stylu) | artist-2d | kolejka (czeka na biblię sztuki) |
 | F3-4 | Dźwięki kopania per materiał (turniej) | sound-designer | kolejka |

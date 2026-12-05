@@ -32,6 +32,9 @@ Projekt: **Underhearth** — przeglądarkowa gra o krasnoludzkiej kolonii w prze
 - **Skala: świat skaluje się do modeli, nie modele do świata** (decyzja właściciela 2026-11-28): krasnoludy (główne postacie,
   wyraźne, bogate w detal) → ekwipunek i budowle proporcjonalne do nich → sale, biomy, rozmiar świata (więcej kafli jest OK).
   Wymiary w kaflach są robocze do „Weryfikacji skali” po ukończeniu wszystkich modeli — nie zaszywaj ich w kodzie.
+- **Krasnoludy = ilustrowana wycinanka modułowa** (decyzja właściciela 2026-12-05): części (ciało, hełmy, narzędzia,
+  plecy, stroje) z kart części generowanych przez właściciela w Gemini wg promptów w `docs/art/prompts/`; zespół tnie
+  i animuje (szkielet i ruch z `src/render/anim/`). Reszta grafiki nadal kodem.
 - **Dystrybucja** (decyzja właściciela 2026-11-28): gra do pobrania — instalator Windows i macOS oraz aplikacja Android;
   GitHub Pages tylko z samouczkiem (demo w przeglądarce). Na końcu projektu: instalator, menu główne, lokalne zapisy.
 

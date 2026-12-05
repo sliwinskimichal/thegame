@@ -12,6 +12,13 @@
  *    crafting or a simulation event) - no stand-alone minigames;
  *  - every player-facing string is a TextId resolved in the text tables (PL now, EN later).
  *
+ * Dialogue style (owner's guideline 2026-12-05, binding for every text): a family of style inspired by the
+ * dialogues of a well-known Polish dark-fantasy RPG - adult conversation, dry and earthy humour, irony and
+ * banter even in grave scenes, vivid Polish with a miners' and Slavic folk colouring, swearing sparingly and in
+ * character, every character in their own register (class, faction), short lines and retorts with subtext,
+ * moral grey. Never quotes, names, characters or catchphrases from that game. Details and model exchanges:
+ * docs/team/writers-team/BRIEFS.md section 2.
+ *
  * Ids are stable snake_case (they end up in save files). Text ids are dotted: `<namespace>.<path>`.
  * Numbers here are design proposals; the systems-designer owns final values.
  */

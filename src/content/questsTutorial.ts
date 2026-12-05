@@ -38,7 +38,7 @@ export const TUTORIAL: Quest = {
     evidence: [
       {
         id: 'ev_cut_prop', object: 'cut_prop', area: HALL, examine: 'tut.ev.cut_prop', chronicle: 'tut.chr.cut_prop',
-        provesPl: 'Pień stempla nr 4 ma równe cięcie piły na 3/4 grubości i grudkę popiołu w nacięciu, choć w sali nic nie płonęło: ktoś podciął stempel przed zejściem wyprawy (otwiera KM1).',
+        provesPl: 'Pień stempla nr 4 ma równe cięcie piły na 3/4 grubości i grudkę popiołu w nacięciu, choć w sali nic nie płonęło: ktoś podciął stempel przed zejściem wyprawy, a odłamek 1 Krążka pokaże szarą dłoń, która dopchnęła go w chwili zawału (otwiera KM1).',
       },
     ],
   },
@@ -83,7 +83,7 @@ export const TUTORIAL: Quest = {
         { t: 'have', item: 'stone', n: 20 },
       ] },
       beats: [
-        { on: 'start', lines: ['tut.s03.l1', 'tut.s03.l2'] },
+        { on: 'start', lines: ['tut.s03.l1', 'tut.s03.l2', 'tut.s03.l2b'] },
         { on: { t: 'event', event: 'songEnded', match: { song: 'listening' } }, lines: ['tut.s03.l3'] },
         { on: 'complete', lines: ['tut.s03.l4'] },
       ],

@@ -121,3 +121,8 @@ automatycznie co 5 h. Każda sesja zaczyna od pierwszego niezaznaczonego punktu.
   jako gra do pobrania** (Windows, macOS, Android), GitHub Pages tylko z samouczkiem; instalator, menu główne i lokalne
   zapisy na końcu projektu (M7). Zespół krasnoludów (lider + 3 pracowników) pracuje po kontrakcie i briefach lidera;
   rdzeń symulacji etap 2 zakończony (bezgłowa kolonia, determinizm, 200 krasnoludów 1,65 ms p95).
+- **2026-11-29 → 2026-12-05** — Turniej ścieżek produkcji krasnoludów (proceduralne 3D vs ilustrowana wycinanka
+  z karty właściciela z Gemini vs rysunek kodem) rozpoczęty: skrypt cięcia części, karty z teksturą, kolumna SVG.
+  Właściciel przyjął styl wygenerowanej postaci „jak jest”. 29.11 ok. 14:50 UTC zespół wyczerpał **tygodniowy limit
+  użycia** — przestój do 5.12, 00:00 UTC. Wniosek: limit tygodniowy też trzeba planować; zespół kończy tylko planszę
+  porównawczą (3 agentów zamiast 4), potem decyzja właściciela.

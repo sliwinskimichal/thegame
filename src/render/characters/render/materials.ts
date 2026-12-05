@@ -133,12 +133,14 @@ attribute float aEmissive;
 /** Per-instance data of the welded (bone texture) path. */
 const WELDED_INSTANCE = /* glsl */ `
 attribute vec4 aInst; // x: bone-texture row, y: mirror sign (+1 / -1), z: lamp on (0/1), w: seed 0..1
+#ifndef ART
 attribute vec3 aPal1; // TUNIC
 attribute vec3 aPal2; // TUNIC2
 attribute vec3 aPal3; // BEARD
 attribute vec3 aPal4; // SKIN
 attribute vec3 aPal5; // CLOTH
 attribute vec3 aPal6; // ACCENT
+#endif
 attribute vec3 aLamp; // world position of this dwarf's own lamp (far away when it has none)
 uniform sampler2D uBoneTex;
 void boneRows(float row, float bone, out vec4 r0, out vec4 r1, out vec4 r2) {
@@ -163,6 +165,7 @@ void skin(vec3 p, vec3 n, out vec3 wp, out vec3 wn) {
   wp = vec3(dot(a0, p4), dot(a1, p4), dot(a2, p4));
   wn = vec3(dot(a0.xyz, n), dot(a1.xyz, n), dot(a2.xyz, n));
 }
+#ifndef ART
 vec3 slotColor() {
   int s = int(aSlot + 0.5);
   if (s == 1) return aPal1 * color;
@@ -173,6 +176,7 @@ vec3 slotColor() {
   if (s == 6) return aPal6 * color;
   return color;
 }
+#endif
 `;
 
 /** Per-instance data of the instanced-parts path (InstancedMesh: instanceMatrix = placement * bones[part.bone]). */
@@ -211,11 +215,23 @@ void main() {
 #ifdef ART
   vUv = aUv;
   vRest = position;
+  // cut-out: every card of a dwarf lies on the plane of its root (z of the root's skin matrix), so the cards are
+  // layered by draw order (index order = the manifest's layer, order; depth test LEQUAL) and twists of a limb
+  // never push a near card behind the body
+  vec4 q0;
+  vec4 q1;
+  vec4 q2;
+  boneRows(aInst.x, 0.0, q0, q1, q2);
+  wp.z = q2.w;
 #endif
   float nl = length(wn);
   vNormal = nl > 1e-6 ? wn / nl : vec3(0.0, 0.0, 1.0);
   vPos = wp;
+#ifdef ART
+  vColor = vec3(1.0); // the drawing carries the colour: palette attributes stay inactive (attribute budget 16)
+#else
   vColor = slotColor();
+#endif
   vEmi = aEmissive;
   vInst = aInst.yzw;
   gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);

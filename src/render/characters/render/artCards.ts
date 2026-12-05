@@ -61,7 +61,9 @@ export function artCardsGeometry(m: ArtManifest): THREE.BufferGeometry {
   const idx: number[] = [];
   const AW = m.atlas.width;
   const AH = m.atlas.height;
-  m.parts.forEach((p, k) => {
+  // draw order = layer, then order (the station's art material layers the cards by index order, see materials.ts)
+  const sorted = [...m.parts].sort((a, b) => a.layer - b.layer || a.order - b.order);
+  sorted.forEach((p, k) => {
     const [ax, ay] = p.anchorModel;
     const [sw, sh] = p.sizeModel;
     const z = p.layer * LAYER_Z + p.order * ORDER_Z;

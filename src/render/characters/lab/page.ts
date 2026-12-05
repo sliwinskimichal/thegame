@@ -23,8 +23,10 @@ import { WorldTex } from '../../worldTex';
 import { LightField } from '../../../world/lightfield';
 import { createIllustratedWith, I08_DRAWING, illParams, LIGHT_VARIANTS, STYLE_ILLUSTRATED_V1, type IllParams } from '../../../lab/styles/illustrated';
 import type { StyleContext, StyleInstance } from '../../../lab/style';
-import { CHARACTER_SCALE, LAB_FRAME, refHeightTiles, ZOOMS } from '../direction';
+import { CHARACTER_SCALE, LAB_FRAME, PROPORTIONS_A, refHeightTiles, ZOOMS } from '../direction';
+import * as ModelIndex from '../model/index';
 import { canonicalSpec, DWARF_VARIANTS, makeSpec } from '../model/index';
+import { buildArtCards, type ArtManifest } from '../render/artCards';
 import {
   cameraDistance,
   ROLE,
@@ -33,6 +35,7 @@ import {
   type CostMetrics,
   type DwarfLabApi,
   type DwarfModel,
+  type DwarfSpec,
   type DwarfVariant,
   type MakeSpec,
   type RoleId,
@@ -106,7 +109,7 @@ function slotStats(color: MX.Rgba, slots: MX.Rgba, fill: MX.BinMask): SlotL {
  */
 export const STAND_LIGHT_GAIN = 0.5;
 /** Tone of the station (tuned on the fixture against the figure/ground and accent metrics; see the report). */
-export const DWARF_TONE: ToneParams = { ...DEFAULT_TONE, ambK: 0.65, lightK: 1.1, lightCap: 1.8, figDesat: 0.65, selfLight: 0.1, knee: 0.85, faceKnee: 1.1, faceLift: 0.6, baseDesat: 0.3 };
+export const DWARF_TONE: ToneParams = { ...DEFAULT_TONE, ambK: 0.65, lightK: 1.1, lightCap: 1.8, figDesat: 0.65, selfLight: 0.1, knee: 0.85, faceKnee: 1.1, faceLift: 0.6, baseDesat: 0.3, artAmb: 1.6, artLight: 1.05, artKnee: 2.5 };
 const SHOT_TIME = 1.5; // fixed uTime of every shot (deterministic flicker, grain, dust)
 const LAYER_WORLD = 0;
 const LAYER_CROWD = 1;
@@ -134,7 +137,27 @@ export function startDwarfLab(): void {
     if (!(s > 0.2 && s < 5)) fail(`nieprawidłowa skala "${params.get('scale')}" (0,2–5)`);
     CHARACTER_SCALE.worldPerModel = s;
   }
-  const VARIANTS: readonly DwarfVariant[] = [...DWARF_VARIANTS, ...FIXTURE_VARIANTS];
+  // ---- illustrated cut-out (owner's art prototype, contract v3.2): manifest + atlas from `?art=` (default art/), never
+  // in the repo. The model team's buildArtDwarf (model/index.ts) is used when it exists, the station's reader otherwise.
+  const artBase = params.get('art') ?? 'art/';
+  const artDir = `${artBase.endsWith('/') ? artBase : `${artBase}/`}gornik/`;
+  let artManifest: ArtManifest | null = null;
+  const w1Art = (ModelIndex as unknown as { buildArtDwarf?: (m: ArtManifest, spec: DwarfSpec) => DwarfModel }).buildArtDwarf;
+  const ART_VARIANT: DwarfVariant = {
+    id: 'art-gornik',
+    namePl: 'Ilustrowana wycinanka: górnik (prototyp)',
+    descPl: 'Części z karty postaci właściciela na kartach techniki wycinanki, ruch zespołu bez zmian; tylko rola górnika.',
+    technique: 'papercut',
+    proportions: PROPORTIONS_A,
+    viewYawDeg: 0,
+    build: (spec: DwarfSpec) => {
+      if (!artManifest) throw new Error('[dwarves] art-gornik: manifest nie wczytany');
+      const atlasUrl = `${artDir}${artManifest.atlas.file}`;
+      const m = w1Art ? w1Art(artManifest, spec) : buildArtCards(artManifest, spec, atlasUrl);
+      return m.atlas ? m : { ...m, atlas: { url: atlasUrl, width: artManifest.atlas.width, height: artManifest.atlas.height } };
+    },
+  };
+  const VARIANTS: readonly DwarfVariant[] = [...DWARF_VARIANTS, ART_VARIANT, ...FIXTURE_VARIANTS];
   const variantIds = VARIANTS.map((v) => v.id);
   const wantVariant = params.get('variant') ?? variantIds[0]!;
   if (!variantIds.includes(wantVariant)) fail(`nieznany wariant "${wantVariant}" (znane: ${variantIds.join(', ')})`);
@@ -260,12 +283,22 @@ export function startDwarfLab(): void {
     if (!v) throw new Error(`[dwarves] nieznany wariant "${id}"`);
     variant = v;
     const spec = specOf(v);
-    // one geometry per (variant, role, LOD), built from the model team's canonical spec (contract v2 §5)
+    if (v === ART_VARIANT && !artManifest) {
+      const res = await fetch(`${artDir}manifest.json`);
+      if (!res.ok) throw new Error(`[dwarves] art-gornik: brak ${artDir}manifest.json (HTTP ${res.status}); podaj ?art=<katalog z gornik/>`);
+      artManifest = (await res.json()) as ArtManifest;
+    }
+    // one geometry per (variant, role, LOD), built from the model team's canonical spec (contract v2 §5);
+    // the illustrated prototype shows the miner in every role (one drawn character)
     const fixture = FIXTURE_VARIANTS.includes(v);
-    templates = [ROLE.MINER, ROLE.CARPENTER, ROLE.PORTER, ROLE.SMITH].map((r) => v.build(fixture ? spec(11 + r, r, SOCIAL.FREE_MINER, v.proportions) : canonicalSpec(r, v.proportions)));
+    const art = v === ART_VARIANT;
+    templates = [ROLE.MINER, ROLE.CARPENTER, ROLE.PORTER, ROLE.SMITH].map((r) =>
+      v.build(fixture ? spec(11 + r, r, SOCIAL.FREE_MINER, v.proportions) : canonicalSpec(art ? ROLE.MINER : r, v.proportions)),
+    );
     crowd.dispose();
     scene.remove(crowd.group);
     crowd = makeCrowd();
+    for (const t of templates) if (t.atlas) await crowd.loadAtlas(t.atlas.url);
     current = null;
   }
 

@@ -84,20 +84,15 @@ def lab_lc(rgb):
     """CIE L* and C* of an sRGB uint8 array (..., 3)."""
     c = rgb.astype(np.float64) / 255.0
     lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
-    x = (lin @ np.array([0.4124564, 0.2126729, 0.0193339])) / 0.95047
-    y = lin @ np.array([0.3575761, 0.7151522, 0.119192])
-    z = (lin @ np.array([0.1804375, 0.072175, 0.9503041])) / 1.08883
-    # note: the matrix above is applied column-wise (rows of the sRGB->XYZ matrix transposed)
+    x = (lin @ np.array([0.4124564, 0.3575761, 0.1804375])) / 0.95047
+    y = lin @ np.array([0.2126729, 0.7151522, 0.072175])
+    z = (lin @ np.array([0.0193339, 0.119192, 0.9503041])) / 1.08883
     f = lambda t: np.where(t > 216 / 24389, np.cbrt(t), (24389 / 27 * t + 16) / 116)
     fx, fy, fz = f(x), f(y), f(z)
     L = 116 * fy - 16
     a = 500 * (fx - fy)
     b = 200 * (fy - fz)
     return L, np.hypot(a, b)
-
-
-def srgb_to_xyz_cols():
-    return None
 
 
 def background(rgb):

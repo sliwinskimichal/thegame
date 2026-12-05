@@ -134,21 +134,20 @@ describe('dig in the state machine', () => {
     }
   });
 
-  it('digDone finishes the last strike and the recovery, then idles; digStart begins with the windup', () => {
+  it('digDone during a strike: the hit lands, the recovery finishes, then idle; digStart begins with the windup', () => {
     const a = new Animator(makeRig('ciesla'), { viewYawDeg: 40 });
     const inp = baseInput();
     inp.sim = SIM.WORK;
     inp.work = WORK.DIG;
-    for (let f = 0; f < 20; f++) a.update(inp, 1 / 60);
-    expect(a.state).toBe(AS.DIG);
-    // carpenter puts the beam down while working
-    expect(a.out.scale[BONE.BACK]).toBe(0);
+    // into the strike (after the hold): the blow is on its way
+    while (a.phase < SWING.holdEnd + 0.02 || a.state !== AS.DIG) a.update(inp, 1 / 60);
+    expect(a.out.scale[BONE.BACK]).toBe(0); // carpenter puts the beam down while working
     const notes: AnimNotify[] = [];
     a.drainNotifies(notes);
     a.update(inp, 1 / 60, [{ type: 'digDone' }]);
     inp.sim = SIM.IDLE;
     inp.work = WORK.NONE;
-    let hits = 0;
+    let hits = notes.slice(0, a.drainNotifies(notes)).filter((x) => x.kind === NOTIFY.DIG_HIT).length;
     let frames = 0;
     while (a.state === AS.DIG && frames < 200) {
       a.update(inp, 1 / 60);
@@ -165,6 +164,33 @@ describe('dig in the state machine', () => {
     a.update(inp, 1 / 60, [{ type: 'digStart', x: 1, y: 0 }]);
     expect(a.state).toBe(AS.DIG);
     expect(a.phase).toBeLessThan(0.05);
+  });
+
+  it('digDone during an early windup: no blow into the air, a smooth return to rest', () => {
+    const a = new Animator(makeRig('hajer'), { viewYawDeg: 40 });
+    const inp = baseInput();
+    inp.sim = SIM.WORK;
+    inp.work = WORK.DIG;
+    while (a.phase < 0.4 * SWING.windupEnd || a.state !== AS.DIG) a.update(inp, 1 / 60);
+    const notes: AnimNotify[] = [];
+    a.drainNotifies(notes);
+    a.update(inp, 1 / 60, [{ type: 'digDone' }]);
+    inp.sim = SIM.IDLE;
+    inp.work = WORK.NONE;
+    let hits = 0;
+    const prev = Array.from(a.bones);
+    let maxStep = 0;
+    for (let f = 0; f < 30; f++) {
+      const before = Array.from(a.bones);
+      a.update(inp, 1 / 60);
+      hits += notes.slice(0, a.drainNotifies(notes)).filter((x) => x.kind === NOTIFY.DIG_HIT).length;
+      for (let b = 0; b < 26; b++) maxStep = Math.max(maxStep, Math.hypot(a.bones[b * 16 + 12]! - before[b * 16 + 12]!, a.bones[b * 16 + 13]! - before[b * 16 + 13]!));
+    }
+    void prev;
+    expect(hits).toBe(0);
+    expect(a.state).toBe(AS.IDLE);
+    // blended, not snapped (the tool hand moves less than 6 cm per frame)
+    expect(maxStep).toBeLessThan(0.06);
   });
 
   it('build: one TOOL_HIT per cycle with the role tool (smith: hammer, one hand)', () => {

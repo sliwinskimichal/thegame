@@ -248,8 +248,9 @@ def main():
                 'gripL': round(0.34 * (gyy - pd['headSrc'][1]) * u, 4),
                 'strike': [round((pd['strikeSrc'][0] - gx) * u, 4), round((gyy - pd['strikeSrc'][1]) * u, 4), 0],
             }
+            # the image is already resampled to the figure scale: one atlas px = upp model units
             piece = dict(name=p['name'], bone=p['bone'], layer=p['layer'], order=p['order'], img=img, pivot=pivot,
-                         anchor=anchor, scale=u, ident=p.get('ident'), tool=tool,
+                         anchor=anchor, scale=upp, ident=p.get('ident'), tool=tool,
                          note=f'from KILOF (DETAL), upscaled x{factor:.2f} to the PRZOD pick length')
             notes.append(piece['note'])
         elif 'copyOf' in p:

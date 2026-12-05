@@ -17,10 +17,10 @@
 import * as THREE from 'three';
 import { BONE, type DwarfAnimator } from '../../anim/types';
 import { refHeightTiles, ZOOMS } from '../direction';
-import { VAR_SLOTS, type CrowdMember, type DwarfCrowdRenderer, type DwarfMesh, type DwarfPalette, type LodLevel } from '../types';
+import { VAR_SLOTS, type CrowdMember, type DwarfModel, type DwarfCrowdRenderer, type DwarfMesh, type DwarfPalette, type LodLevel } from '../types';
 import { BoneTexture, writeSkinRow } from './boneTexture';
 import { lodWithHysteresis, refDwarfPxAtDepth, viewDepth } from './lod';
-import { CROWD_RENDER_ORDER, dwarfFillMaterial, dwarfHullMaterial, dwarfUniforms, MODE, type CrowdMode, type DwarfUniforms, type ToneParams, type Uniforms } from './materials';
+import { CROWD_RENDER_ORDER, dwarfArtMaterial, dwarfFillMaterial, dwarfHullMaterial, dwarfUniforms, MODE, type CrowdMode, type DwarfUniforms, type ToneParams, type Uniforms } from './materials';
 
 /** Floats per instance of the welded path: aInst (4) + 6 palette slots (18) + own lamp position (3). */
 export const INSTANCE_STRIDE = 25;
@@ -141,6 +141,8 @@ class Bucket {
 
   constructor(
     readonly mesh: DwarfMesh,
+    /** First member's model (the illustrated path reads its atlas and lamp). */
+    readonly model: DwarfModel,
     readonly facing: 0 | 1 | -1,
   ) {}
 }
@@ -276,7 +278,32 @@ export class CrowdRenderer implements DwarfCrowdRenderer {
   }
 
   // ------------------------------------------------------------------------------------------------ buckets
-  private bucketFor(mesh: DwarfMesh, facing: 1 | -1): Bucket {
+  // ------------------------------------------------------------------------------------------------ atlases (v3.2)
+  private readonly atlases = new Map<string, { tex: THREE.Texture; mat: THREE.ShaderMaterial | null }>();
+
+  /** Load an illustrated model's atlas before the first sync that draws it (the station awaits it). */
+  async loadAtlas(url: string): Promise<void> {
+    if (this.atlases.has(url)) return;
+    const tex = await new THREE.TextureLoader().loadAsync(url);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    this.atlases.set(url, { tex, mat: null });
+  }
+
+  private artMaterial(model: DwarfModel): THREE.ShaderMaterial {
+    const url = model.atlas?.url ?? '';
+    let a = this.atlases.get(url);
+    if (!a) {
+      const tex = new THREE.TextureLoader().load(url); // not preloaded: appears when the image arrives
+      tex.colorSpace = THREE.SRGBColorSpace;
+      a = { tex, mat: null };
+      this.atlases.set(url, a);
+    }
+    if (!a.mat) a.mat = dwarfArtMaterial(this.opts.style, this.uniforms, a.tex, model.rig.lamp.offset);
+    return a.mat;
+  }
+
+  private bucketFor(mesh: DwarfMesh, facing: 1 | -1, model: DwarfModel): Bucket {
     let list = this.buckets.get(mesh);
     if (!list) {
       list = [];
@@ -285,7 +312,7 @@ export class CrowdRenderer implements DwarfCrowdRenderer {
     const f: 0 | 1 | -1 = this.opts.mirror === 'split' ? facing : 0;
     let b = list.find((x) => x.facing === f);
     if (!b) {
-      b = new Bucket(mesh, f);
+      b = new Bucket(mesh, model, f);
       list.push(b);
       this.order.push(b);
     }
@@ -321,7 +348,7 @@ export class CrowdRenderer implements DwarfCrowdRenderer {
       }
       b.fillGeo = new THREE.InstancedBufferGeometry();
       attach(b.fillGeo, m.geometry);
-      b.fill = new THREE.Mesh(b.fillGeo, this.fillMats[side]!);
+      b.fill = new THREE.Mesh(b.fillGeo, m.textured ? this.artMaterial(b.model) : this.fillMats[side]!);
       b.fill.frustumCulled = false;
       b.fill.renderOrder = CROWD_RENDER_ORDER;
       b.fill.layers.set(this.opts.layer);
@@ -431,7 +458,7 @@ export class CrowdRenderer implements DwarfCrowdRenderer {
       const model = mem.model;
       const mesh = model.lods[lod];
       const facing = mirrorSign(pl);
-      const b = this.bucketFor(mesh, facing);
+      const b = this.bucketFor(mesh, facing, model);
       if (b.cap === 0) this.allocate(b, this.maxMembers);
       const pal = paletteLinear(model.spec.palette);
       const lampOn = mem.lampOn !== false;
@@ -611,6 +638,11 @@ export class CrowdRenderer implements DwarfCrowdRenderer {
       }
     }
     for (const m of [...this.fillMats, ...this.partsFill, ...this.hullMats.flat(), ...this.partsHull.flat()]) m.dispose();
+    for (const a of this.atlases.values()) {
+      a.mat?.dispose();
+      a.tex.dispose();
+    }
+    this.atlases.clear();
     this.sprites.geometry.dispose();
     (this.sprites.material as THREE.Material).dispose();
     this.bones.dispose();

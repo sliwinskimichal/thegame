@@ -159,6 +159,8 @@ export const LOD_BUDGET_HARD: readonly [boolean, boolean, boolean] = [false, tru
  * Hull geometry (v3) may carry `aInk` float: outline width factor per vertex (PartDef.ink; absent = 1).
  * Fill geometry (v3.1) may carry `aFlow` vec3: hair / fibre direction in rest model space (PartDef.flow), skinned
  * like the normal; the renderer draws ink strokes along it (zero = none).
+ * Textured cut-out cards (v3.2, illustrated path `art-gornik`) carry `aUv` vec2 (atlas UV, v up) with color white and
+ * aSlot FIXED; such a mesh sets `DwarfMesh.textured` and the model names its atlas in `DwarfModel.atlas`.
  */
 export const MESH_ATTRIBUTES = ['position', 'normal', 'color', 'aSlot', 'aBones', 'aWeight', 'aEmissive', 'aLayer'] as const;
 
@@ -182,6 +184,8 @@ export interface DwarfMesh {
   hull: THREE.BufferGeometry | null;
   parts: PartMesh[] | null;
   triangles: number;
+  /** v3.2: cards sample the model's atlas through `aUv` (illustrated path); no ink hull is drawn (the drawing has its own line). */
+  textured?: boolean;
 }
 
 export interface DwarfModel {
@@ -194,6 +198,8 @@ export interface DwarfModel {
   viewYawDeg: number;
   /** The parts the meshes were built from (debugging, papercut layers, metrics). */
   parts: readonly PartDef[];
+  /** v3.2 illustrated path: atlas image (URL relative to the page, e.g. `art/gornik/atlas.png`, never in the repo). */
+  atlas?: { url: string; width: number; height: number };
 }
 
 /** Construction technique of a tournament variant (one axis of the tournament). */

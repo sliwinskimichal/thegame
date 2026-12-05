@@ -74,6 +74,11 @@ export interface ToneParams {
   /** Desaturation of the figure's own colours except the social accent and the lamp (0..1): beards, skin, wood and
    *  leather stay under C* 30 on screen, so the accent is the one saturated spot (concept card §2, 70/20/10). */
   baseDesat: number;
+  /** Illustrated cards (v3.2): ambient and light gains of the multiplier, its soft knee, glow of the drawn flame. */
+  artAmb: number;
+  artLight: number;
+  artKnee: number;
+  artGlow: number;
 }
 
 export const DEFAULT_TONE: ToneParams = {
@@ -95,6 +100,10 @@ export const DEFAULT_TONE: ToneParams = {
   knee: 0,
   faceKnee: 0,
   baseDesat: 0,
+  artAmb: 1,
+  artLight: 1,
+  artKnee: 1.2,
+  artGlow: 2,
 };
 
 /** Parse tone overrides from URL-like pairs: tone.shadeDL=-12&tone.ambK=0.6 (numbers; key/core as a,b[,c]). */
@@ -188,12 +197,21 @@ varying float vEmi;
 varying vec3 vInst; // mirror sign, lamp on, seed
 varying vec3 vLamp;
 flat varying float vSlot;
+#ifdef ART
+attribute vec2 aUv;
+varying vec2 vUv;
+varying vec3 vRest;
+#endif
 void main() {
   vec3 wp;
   vec3 wn;
   skin(position, normal, wp, wn);
   vLamp = aLamp;
   vSlot = aSlot;
+#ifdef ART
+  vUv = aUv;
+  vRest = position;
+#endif
   float nl = length(wn);
   vNormal = nl > 1e-6 ? wn / nl : vec3(0.0, 0.0, 1.0);
   vPos = wp;
@@ -231,6 +249,13 @@ uniform vec4 uFig; // ambient gain, light gain, light cap, light-hue desaturatio
 uniform float uFaceLift; // face, hands and the accent keep this share of the props' light ("the bright eye")
 uniform vec2 uKnee; // soft knee of the light on garments / on face, hands and accent
 uniform float uBaseDesat; // desaturation of the figure's colours except the accent and the lamp
+#ifdef ART
+uniform sampler2D uAtlas;
+uniform vec4 uArt; // ambient gain, light gain, knee, flame glow (illustrated cards, v3.2)
+uniform vec4 uArtLamp; // the flame in rest model space (xyz) and the radius of its glow (w)
+varying vec2 vUv;
+varying vec3 vRest;
+#endif
 varying vec3 vLamp;
 flat varying float vSlot;
 varying vec3 vColor;
@@ -292,12 +317,21 @@ vec3 ownLamp(vec3 p, vec3 n) {
 }
 void main() {
   bool mirrored = vInst.x < 0.0;
-#ifndef MIRROR_SPLIT
+#ifdef ART
+  // illustrated card: cut-out of the drawing (straight alpha, colour bled under the edge), both sides drawn
+  vec4 tx = texture(uAtlas, vUv);
+  if (tx.a < 0.5) discard;
+  float flame = (1.0 - smoothstep(uArtLamp.w * 0.5, uArtLamp.w, distance(vRest, uArtLamp.xyz))) * smoothstep(0.5, 0.8, dot(tx.rgb, Y709));
+#elif !defined(MIRROR_SPLIT)
   if (gl_FrontFacing == mirrored) discard; // true back face (winding flips with the mirror)
 #endif
   if (uMode == 2) { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }
   if (uMode == 1) { gl_FragColor = vec4(1.0); return; }
+#ifdef ART
+  if (uMode == 3) { gl_FragColor = vec4((flame > 0.5 ? 8.0 : 1.0) * 32.0 / 255.0, 0.0, 0.0, 1.0); return; }
+#else
   if (uMode == 3) { gl_FragColor = vec4(((vEmi > 0.5 ? 7.0 : floor(vSlot + 0.5)) + 1.0) * 32.0 / 255.0, 0.0, 0.0, 1.0); return; }
+#endif
   if (fogAt(vPos.xy).x < 0.5) discard; // never leak shapes into unexplored rock
   vec3 N = normalize(vNormal);
   vec3 V = normalize(uCamPos - vPos);
@@ -306,6 +340,17 @@ void main() {
   L = max(L - ownLamp(vPos, N) * (1.0 - uSelfLight), vec3(0.0));
   float l = max(max(L.r, L.g), L.b);
   vec3 hue = desatC(L / max(l, 1e-3), max(uLightDesat, uFig.w));
+#ifdef ART
+  // the drawing keeps its own colours, values and line: the light of the figures is only a multiplier
+  vec3 Ea = uAmbCool * uDwarfAmb * uArt.x + hue * lightBands(min(l, 1.8), uBands, uBandSoft) * uPropLight * uArt.y;
+  if (uArt.z > 0.0) Ea = uArt.z * (vec3(1.0) - exp(-Ea / uArt.z));
+  vec3 colA = tx.rgb * Ea;
+  float flickA = 1.0 + uFlicker * sin(uTime * 11.0 + vInst.z * 40.0);
+  colA += tx.rgb * flame * uArt.w * vInst.y * flickA;
+  float inkA = 1.0 - smoothstep(0.03, 0.12, dot(tx.rgb, Y709)); // the drawing's dark line: ink coverage for L12
+  gl_FragColor = vec4(colA, 1.0 - 0.5 * inkA);
+  return;
+#endif
   int slot = int(vSlot + 0.5);
   vec3 base = desatC(vColor, (slot == 6 || vEmi > 0.5) ? uDesat : max(uDesat, uBaseDesat));
   float lift = (slot == 4 || slot == 6) ? uFaceLift : 0.0; // SLOT.SKIN, SLOT.ACCENT
@@ -395,6 +440,7 @@ export interface DwarfUniforms {
   uFaceLift: THREE.IUniform<number>;
   uKnee: THREE.IUniform<THREE.Vector2>;
   uBaseDesat: THREE.IUniform<number>;
+  uArt: THREE.IUniform<THREE.Vector4>;
 }
 
 export function dwarfUniforms(style: Uniforms, tone: ToneParams = DEFAULT_TONE): DwarfUniforms {
@@ -414,6 +460,7 @@ export function dwarfUniforms(style: Uniforms, tone: ToneParams = DEFAULT_TONE):
     uFaceLift: { value: tone.faceLift },
     uKnee: { value: new THREE.Vector2(tone.knee, tone.faceKnee) },
     uBaseDesat: { value: tone.baseDesat },
+    uArt: { value: new THREE.Vector4(tone.artAmb, tone.artLight, tone.artKnee, tone.artGlow) },
   };
 }
 
@@ -429,6 +476,7 @@ export function setTone(d: DwarfUniforms, t: ToneParams): void {
   d.uFaceLift.value = t.faceLift;
   d.uKnee.value.set(t.knee, t.faceKnee);
   d.uBaseDesat.value = t.baseDesat;
+  d.uArt.value.set(t.artAmb, t.artLight, t.artKnee, t.artGlow);
 }
 
 /** Fill material; `side` only matters with MIRROR_SPLIT (FrontSide for facing +1, BackSide for −1). */
@@ -441,6 +489,22 @@ export function dwarfFillMaterial(style: Uniforms, d: DwarfUniforms, opts: { par
     uniforms: { ...style, ...(d as unknown as Uniforms) },
     defines,
     side: opts.split ? (opts.side ?? THREE.FrontSide) : THREE.DoubleSide,
+    transparent: true,
+    blending: THREE.NoBlending,
+  });
+}
+
+/**
+ * Illustrated cut-out cards (contract v3.2): the drawing from the atlas, the figures' light as a multiplier, the
+ * drawn flame glows (bloom), no hull, both sides of a card drawn. `lampRest` = flame in rest model space.
+ */
+export function dwarfArtMaterial(style: Uniforms, d: DwarfUniforms, atlas: THREE.Texture, lampRest: readonly [number, number, number], glowR = 0.07): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    vertexShader: FILL_VERT(false),
+    fragmentShader: FILL_FRAG,
+    uniforms: { ...style, ...(d as unknown as Uniforms), uAtlas: { value: atlas }, uArtLamp: { value: new THREE.Vector4(lampRest[0], lampRest[1], lampRest[2], glowR) } },
+    defines: { ART: 1 },
+    side: THREE.DoubleSide,
     transparent: true,
     blending: THREE.NoBlending,
   });

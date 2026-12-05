@@ -20,3 +20,7 @@ export const CANONICAL_SEED = 1;
 export function canonicalSpec(role: RoleId, proportions: Proportions, social: SocialId = SOCIAL.FREE_MINER): DwarfSpec {
   return { ...makeSpec(CANONICAL_SEED, role, social, proportions), beardShape: 0.5 };
 }
+
+// v3.2 illustrated cut-out path (`art-gornik`): built from a manifest loaded at run time (never in DWARF_VARIANTS)
+export { buildArtDwarf, artRig, ART_VARIANT_ID, ART_LAYER_Z } from '../art/build';
+export { validateArtManifest, type ArtManifest, type ArtPart, type ArtToolInfo } from '../art/manifest';

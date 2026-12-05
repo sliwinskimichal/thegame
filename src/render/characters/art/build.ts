@@ -28,7 +28,9 @@ function lampColor(): [number, number, number] {
   return [c.r, c.g, c.b];
 }
 
-function cardGeometry(m: ArtManifest): { geometry: THREE.BufferGeometry; parts: PartDef[] } {
+function cardGeometry(manifest: ArtManifest): { geometry: THREE.BufferGeometry; parts: PartDef[] } {
+  // alternative cards (e.g. the open glove of the side view) stay in the atlas but are not built
+  const m: ArtManifest = { ...manifest, parts: manifest.parts.filter((p) => !p.alt) };
   const W = m.atlas.width;
   const H = m.atlas.height;
   const pos: number[] = [];
@@ -118,7 +120,7 @@ export function artRig(m: ArtManifest, seed: number): RigInput {
     rest[b * 3 + 1] = j[1];
     rest[b * 3 + 2] = j[2];
   });
-  const toolPart = m.parts.find((p) => p.tool && artBone(p.bone) === artBone('TOOL_R'));
+  const toolPart = m.parts.find((p) => !p.alt && p.tool && artBone(p.bone) === artBone('TOOL_R'));
   const toolR: ToolInfo | null = toolPart?.tool
     ? { kind: toolPart.tool.kind, length: toolPart.tool.length, gripL: toolPart.tool.gripL, head: toolPart.tool.head, strike: toolPart.tool.strike }
     : null;

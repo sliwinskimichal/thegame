@@ -41,13 +41,17 @@ export interface ArtPart {
   copyOf?: string;
   inpaintedPx?: number;
   note?: string;
+  /** Alternative card (e.g. the open hanging glove of the side view): kept in the atlas, not built by default. */
+  alt?: boolean;
 }
 
 export interface ArtManifest {
   format: 'underhearth-art-cutout/1';
   comment?: string;
   source: { file: string; view: string; mirrored: boolean };
-  atlas: { file: string; width: number; height: number; alpha?: string; colourBleed?: boolean };
+  /** alpha 'premultiplied' (rgb × a where a > 0; the edge colour bled `bleedPx` px under alpha 0 for alpha-tested
+   *  sampling and mipmaps) or 'straight' (round-1 atlases). */
+  atlas: { file: string; width: number; height: number; alpha?: 'straight' | 'premultiplied'; colourBleed?: boolean; bleedPx?: number; edges?: Record<string, unknown> };
   units: { modelPerPx: number; heightModel: number; note?: string };
   /** Bone names in BONE order (upper case, as the keys of BONE). */
   bones: ArtBoneName[];
@@ -57,6 +61,8 @@ export interface ArtManifest {
   layers?: Record<string, string>;
   parts: ArtPart[];
   notes?: string[];
+  /** Edge check of the slicer at the Izba and Gród heights (light pixels on the silhouette rim). */
+  edgeCheck?: Record<string, { bandPx: number; brightPx: number; ringPx?: number; lightRingPx?: number; lightRingShare?: number }>;
 }
 
 /** Bone id of a manifest bone name (throws on an unknown name: no bone outside BONE). */

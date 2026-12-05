@@ -95,6 +95,67 @@ def lab_lc(rgb):
     return L, np.hypot(a, b)
 
 
+def rgb_to_lab(rgb):
+    c = rgb.astype(np.float64) / 255.0
+    lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    x = (lin @ np.array([0.4124564, 0.3575761, 0.1804375])) / 0.95047
+    y = lin @ np.array([0.2126729, 0.7151522, 0.072175])
+    z = (lin @ np.array([0.0193339, 0.119192, 0.9503041])) / 1.08883
+    f = lambda t: np.where(t > 216 / 24389, np.cbrt(t), (24389 / 27 * t + 16) / 116)
+    fx, fy, fz = f(x), f(y), f(z)
+    return np.dstack([116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)])
+
+
+def lab_to_rgb(lab):
+    L, a, b = lab[..., 0], lab[..., 1], lab[..., 2]
+    fy = (L + 16) / 116
+    fx = fy + a / 500
+    fz = fy - b / 200
+    inv = lambda t: np.where(t ** 3 > 216 / 24389, t ** 3, (116 * t - 16) / (24389 / 27))
+    x, y, z = inv(fx) * 0.95047, inv(fy), inv(fz) * 1.08883
+    r = 3.2404542 * x - 1.5371385 * y - 0.4985314 * z
+    g = -0.969266 * x + 1.8760108 * y + 0.041556 * z
+    bb = 0.0556434 * x - 0.2040259 * y + 1.0572252 * z
+    lin = np.clip(np.dstack([r, g, bb]), 0, 1)
+    srgb = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * lin ** (1 / 2.4) - 0.055)
+    return (srgb * 255 + 0.5).clip(0, 255).astype(np.uint8)
+
+
+def darken_l(rgba, dl):
+    out = rgba.copy()
+    lab = rgb_to_lab(rgba[..., :3])
+    lab[..., 0] = np.maximum(0, lab[..., 0] - dl)
+    out[..., :3] = lab_to_rgb(lab)
+    return out
+
+
+def erode(mask, px):
+    m = mask.copy()
+    for _ in range(px):
+        e = m.copy()
+        e[1:, :] &= m[:-1, :]
+        e[:-1, :] &= m[1:, :]
+        e[:, 1:] &= m[:, :-1]
+        e[:, :-1] &= m[:, 1:]
+        m = e
+    return m
+
+
+def dilate(mask, px):
+    m = mask.copy()
+    for _ in range(px):
+        d = m.copy()
+        d[1:, :] |= m[:-1, :]
+        d[:-1, :] |= m[1:, :]
+        d[:, 1:] |= m[:, :-1]
+        d[:, :-1] |= m[:, 1:]
+        m = d
+    return m
+
+
+EDGES = {'erodePx': 1, 'decontaminatePx': 2, 'bleedPx': 4, 'alpha': 'premultiplied', 'inkRGB': [34, 26, 20], 'legacy': False}
+
+
 def background(rgb):
     """Paper and guide lines connected to the border of the crop (flood fill of light pixels)."""
     L, C = lab_lc(rgb)
@@ -168,6 +229,23 @@ def bleed(rgba, passes=6):
     return out
 
 
+def add_outline(rgba, px):
+    """Draw a px-wide ink ring around the alpha shape (limbs over the torso read as separate drawn shapes)."""
+    a = rgba[..., 3] > 127
+    pad = px + 1
+    img = np.zeros((rgba.shape[0] + 2 * pad, rgba.shape[1] + 2 * pad, 4), np.uint8)
+    img[pad:-pad, pad:-pad] = rgba
+    a = np.pad(a, pad)
+    ring = dilate(a, px) & ~a
+    soft = np.asarray(Image.fromarray((dilate(a, px) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.5)))
+    ink = EDGES['inkRGB']
+    for k in range(3):
+        ch = img[..., k]
+        ch[ring] = ink[k]
+    img[..., 3] = np.maximum(img[..., 3], np.where(ring, soft, 0)).astype(np.uint8)
+    return img, pad
+
+
 # ------------------------------------------------------------------------------------------------ slicing
 def cut(card, poly, holes=(), margin=3, flip=True):
     xs = [p[0] for p in poly]
@@ -175,21 +253,86 @@ def cut(card, poly, holes=(), margin=3, flip=True):
     x0, y0 = int(math.floor(min(xs))) - margin, int(math.floor(min(ys))) - margin
     x1, y1 = int(math.ceil(max(xs))) + margin, int(math.ceil(max(ys))) + margin
     w, h = x1 - x0, y1 - y0
-    rgb = card[y0:y1, x0:x1, :3]
+    rgb = card[y0:y1, x0:x1, :3].copy()
     fig = ~background(rgb)
     pm = poly_mask([poly], x0, y0, w, h)
     hm = poly_mask(holes, x0, y0, w, h) > 0.5 if holes else np.zeros((h, w), bool)
     hm &= pm > 0.5
-    soft = np.asarray(Image.fromarray((fig * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6)), dtype=np.float64) / 255.0
+    if EDGES['legacy']:
+        core = fig
+    else:
+        # 1) erode the figure mask: the outermost px of the drawing mix ink with paper (the white rim)
+        core = erode(fig, EDGES['erodePx'])
+        # 2) decontaminate: a rim pixel takes the colour of the DARKEST figure pixel within r px — the drawn ink line
+        #    next to the edge (never the lighter cloth or metal further in, never the paper outside)
+        r = EDGES['decontaminatePx']
+        band = core & ~erode(core, r)
+        if band.any():
+            L = rgb_to_lab(rgb)[..., 0]
+            L = np.where(core, L, 1e9)
+            best_l = np.full(L.shape, 1e9)
+            best = rgb.copy()
+            for dy in range(-r, r + 1):
+                for dx in range(-r, r + 1):
+                    if dx * dx + dy * dy > r * r:
+                        continue
+                    sl = np.roll(np.roll(L, dy, 0), dx, 1)
+                    sc = np.roll(np.roll(rgb, dy, 0), dx, 1)
+                    take = sl < best_l
+                    best_l = np.where(take, sl, best_l)
+                    best = np.where(take[..., None], sc, best)
+            rgb = np.where(band[..., None], best, rgb).astype(np.uint8)
+    soft = np.asarray(Image.fromarray((core * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.5 if not EDGES['legacy'] else 0.6)), dtype=np.float64) / 255.0
     alpha = pm * np.where(hm, 1.0, soft)
     inpainted = 0
     if hm.any():
-        rgb, _ = inpaint(rgb, (fig & (pm > 0.5)), hm)
+        rgb, _ = inpaint(rgb, (core & (pm > 0.5)), hm)
         inpainted = int(hm.sum())
     rgba = np.dstack([rgb, (alpha * 255).clip(0, 255).astype(np.uint8)])
     if flip:
         rgba = rgba[:, ::-1]
     return rgba, (x0, y0, x1, y1), inpainted
+
+
+def edge_check(pieces, upp, dwarf_px, ref_height=1.294):
+    """Rest-pose composite at a dwarf height of dwarf_px: cards minified (box filter ~ mip level), alpha-tested at 0.5,
+    rgb used as stored (like the stand's shader), over a dark cave background. Counts bright pixels (L* > 85) in the
+    2 px band inside the silhouette edge."""
+    ppu = dwarf_px / ref_height
+    k = upp * ppu
+    cw, ch = int(1.4 * ppu) + 8, int(1.75 * ppu) + 8
+    rgb = np.zeros((ch, cw, 3), np.float64)
+    rgb[:] = (52, 46, 40)
+    sil = np.zeros((ch, cw), bool)
+    ox, oy = cw * 0.55, ch - 0.05 * ppu
+    for q in sorted(pieces, key=lambda r: (r['layer'], r['order'])):
+        if q.get('alt'):
+            continue
+        im = Image.fromarray(q['img'], 'RGBA')
+        kk = k * q['scale'] / upp
+        w, h = max(1, round(im.width * kk)), max(1, round(im.height * kk))
+        a = np.asarray(im.resize((w, h), Image.BOX), dtype=np.float64)
+        px = int(round(ox + q['anchor'][0] * ppu))
+        py = int(round(oy - q['anchor'][1] * ppu))
+        x0, y0 = max(0, px), max(0, py)
+        x1, y1 = min(cw, px + w), min(ch, py + h)
+        if x1 <= x0 or y1 <= y0:
+            continue
+        sub = a[y0 - py:y1 - py, x0 - px:x1 - px]
+        m = sub[..., 3] >= 127.5
+        region = rgb[y0:y1, x0:x1]
+        region[m] = sub[..., :3][m]
+        sil[y0:y1, x0:x1] |= m
+    band = sil & ~erode(sil, 2)
+    ring = sil & ~erode(sil, 1)
+    lab = rgb_to_lab(rgb.clip(0, 255).astype(np.uint8))
+    L = lab[..., 0]
+    C = np.hypot(lab[..., 1], lab[..., 2])
+    bright = int((band & (L > 85)).sum())
+    paper = int((band & (L > 65) & (C < 22)).sum())  # light unsaturated pixels in the 2 px band (also helmet metal)
+    rim = int((ring & (L > 50)).sum())  # outermost 1 px ring lighter than the ink: the owner's "white outline"
+    Image.fromarray(rgb.clip(0, 255).astype(np.uint8)).save(f'/tmp/underhearth-dwarf/art/edge_{dwarf_px}{"_legacy" if EDGES["legacy"] else ""}.png') if os.path.isdir('/tmp/underhearth-dwarf/art') else None
+    return {'bandPx': int(band.sum()), 'brightPx': bright, 'brightShare': round(bright / max(1, int(band.sum())), 4), 'paperRimPx': paper, 'ringPx': int(ring.sum()), 'lightRingPx': rim, 'lightRingShare': round(rim / max(1, int(ring.sum())), 4)}
 
 
 def main():
@@ -205,10 +348,16 @@ def main():
         elif args[i] == '--copy':
             copy = args[i + 1]
             i += 2
+        elif args[i] == '--legacy-edges':
+            EDGES['legacy'] = True
+            i += 1
         else:
             parts_path = args[i]
             i += 1
     spec = json.load(open(parts_path))
+    for k, v in spec.get('edges', {}).items():
+        if k in EDGES and not EDGES['legacy']:
+            EDGES[k] = v
     card_img = Image.open(os.path.join(ART, spec['source'])).convert('RGB')
     card = np.asarray(card_img)
     gy, ty, rx = spec['groundY'], spec['helmetTopY'], spec['rootX']
@@ -253,6 +402,21 @@ def main():
                          anchor=anchor, scale=upp, ident=p.get('ident'), tool=tool,
                          note=f'from KILOF (DETAL), upscaled x{factor:.2f} to the PRZOD pick length')
             notes.append(piece['note'])
+        elif p.get('source') == 'gripFront':
+            gf = spec['gripFront']
+            src = np.asarray(Image.open(os.path.join(ART, gf['file'])).convert('RGB'))
+            img, box, _ = cut(src, gf['poly'])
+            fx, fy = gf['fistSrc']
+            fist_px = [box[2] - fx, fy - box[1]]  # mirrored image
+            tool = joints_drawn[BONES.index('TOOL_R')]
+            hand = joints_drawn[BONES.index(p['bone'])]
+            anchor = [tool[0] - fist_px[0] * upp, tool[1] + fist_px[1] * upp]
+            pivot = [(hand[0] - anchor[0]) / upp, (anchor[1] - hand[1]) / upp]
+            piece = dict(name=p['name'], bone=p['bone'], layer=p['layer'], order=p['order'], img=img, pivot=pivot,
+                         anchor=anchor, scale=upp, note=p.get('note'))
+            notes.append(f"{p['name']}: {p.get('note')}")
+        elif 'compose' in p:
+            continue
         elif 'copyOf' in p:
             continue
         else:
@@ -262,12 +426,41 @@ def main():
             anchor = model_xy(box[2], box[1])
             piece = dict(name=p['name'], bone=p['bone'], layer=p['layer'], order=p['order'], img=img, pivot=pivot,
                          anchor=anchor, scale=upp, ident=p.get('ident'), flow=p.get('flow'), ink=p.get('ink'),
-                         inpaintedPx=inp)
+                         inpaintedPx=inp, alt=p.get('alt'))
             if inp:
                 notes.append(f"{p['name']}: {inp} px inpainted (covered by another part in the drawing)")
         pieces.append(piece)
         by_name[piece['name']] = piece
-    # synthetic thighs: the shin stretched under the skirt (hidden in the drawing)
+    # thigh composed from the drawing: the skirt hem strip over the top of the shin (hidden in the drawing)
+    for p in spec['parts']:
+        if 'compose' not in p:
+            continue
+        c = p['compose']
+        tw, th = c['size']
+
+        def strip(rect):
+            x0, y0, x1, y1 = rect
+            im, _, _ = cut(card, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], margin=0)
+            return Image.fromarray(im, 'RGBA')
+
+        top = strip(c['top']['src'])
+        bot = strip(c['bottom']['src'])
+        ht = round(th * 0.45)
+        hb = th - ht + c['overlap']
+        canvas = Image.new('RGBA', (tw, th + c['overlap']), (0, 0, 0, 0))
+        canvas.alpha_composite(bot.resize((tw, hb), Image.LANCZOS), (0, th + c['overlap'] - hb))
+        canvas.alpha_composite(top.resize((tw, ht + c['overlap']), Image.LANCZOS), (0, 0))
+        jx, jy, _ = spec['joints'][p['bone']]
+        hip = joints_drawn[BONES.index(p['bone'])]
+        # the image's top edge sits 6 px above the hip joint, centred on it
+        anchor = [hip[0] - (tw / 2) * upp, hip[1] + 6 * upp]
+        pivot = [tw / 2, 6]
+        piece = dict(name=p['name'], bone=p['bone'], layer=p['layer'], order=p['order'], img=np.asarray(canvas), pivot=pivot,
+                     anchor=anchor, scale=upp, synthetic=p['synthetic'])
+        notes.append(f"{p['name']}: {p['synthetic']}")
+        pieces.append(piece)
+        by_name[piece['name']] = piece
+    # legacy synthetic thighs (old json): the shin stretched under the skirt
     for p in spec['parts']:
         if 'copyOf' not in p:
             continue
@@ -280,17 +473,27 @@ def main():
         notes.append(f"{p['name']}: synthetic ({p['synthetic']})")
         pieces.append(piece)
         by_name[piece['name']] = piece
-    # far limbs: darkened copies on the left bones, layer -1
+    # ink outline around the limb cards (they cross the torso in most poses)
+    for p in spec['parts']:
+        q = by_name.get(p['name'])
+        if q is None or not p.get('outlinePx'):
+            continue
+        img, pad = add_outline(q['img'], p['outlinePx'])
+        q['img'] = img
+        q['pivot'] = [q['pivot'][0] + pad, q['pivot'][1] + pad]
+        q['anchor'] = [q['anchor'][0] - pad * q['scale'], q['anchor'][1] + pad * q['scale']]
+    # far limbs: copies on the left bones, layer -1, darker by darkenL in CIE L*
     far = spec['far']
     for near, name in far['map'].items():
         src = by_name[near]
-        img = src['img'].copy()
-        img[..., :3] = (img[..., :3].astype(np.float64) * far['darken']).astype(np.uint8)
+        img = darken_l(src['img'], far['darkenL']) if 'darkenL' in far else src['img'].copy()
+        if 'darkenL' not in far:
+            img[..., :3] = (img[..., :3].astype(np.float64) * far['darken']).astype(np.uint8)
         dx = -far['shiftSrc'][0] * upp
         piece = dict(name=name, bone=far['bones'][near], layer=-1, order=src['order'], img=img, pivot=src['pivot'],
                      anchor=[src['anchor'][0] + dx, src['anchor'][1]], scale=src['scale'], copyOf=near)
         pieces.append(piece)
-    notes.append('far arm and leg: darkened copies of the near ones (layer -1)')
+    notes.append(f"far arm and leg: copies of the near ones darkened by {far.get('darkenL', 'x' + str(far.get('darken')))} L* (layer -1)")
 
     # ---------------------------------------------------------------- atlas (shelf packing, 4 px padding, colour bleed)
     pad = 4
@@ -311,7 +514,12 @@ def main():
     for q in pieces:
         x0, y0, w, h = q['rect']
         atlas[y0:y0 + h, x0:x0 + w] = q['img']
-    atlas = bleed(atlas)
+    atlas = bleed(atlas, EDGES['bleedPx'] if not EDGES['legacy'] else 6)
+    if not EDGES['legacy'] and EDGES['alpha'] == 'premultiplied':
+        a = atlas[..., 3:4].astype(np.float64) / 255.0
+        rgb = atlas[..., :3].astype(np.float64)
+        # premultiply where there is coverage; the bled edge colour stays under alpha 0 (alpha-tested sampling, mipmaps)
+        atlas[..., :3] = np.where(a > 0, rgb * a, rgb).clip(0, 255).astype(np.uint8)
     Image.fromarray(atlas, 'RGBA').save(os.path.join(out, 'atlas.png'))
 
     # ---------------------------------------------------------------- manifest
@@ -320,7 +528,10 @@ def main():
         'format': 'underhearth-art-cutout/1',
         'comment': 'Derived from the owner\'s local card (git-ignored). Never commit this file or the atlas.',
         'source': {'file': spec['source'], 'view': spec['view'], 'mirrored': True},
-        'atlas': {'file': 'atlas.png', 'width': W, 'height': H, 'alpha': 'straight', 'colourBleed': True},
+        'atlas': {'file': 'atlas.png', 'width': W, 'height': H,
+                  'alpha': 'straight' if EDGES['legacy'] else EDGES['alpha'],
+                  'colourBleed': True, 'bleedPx': EDGES['bleedPx'],
+                  'edges': {k: v for k, v in EDGES.items() if k != 'inkRGB'}},
         'units': {'modelPerPx': upp, 'heightModel': spec['heightModel'], 'note': 'model units per source px of the figure (contract v2 model units)'},
         'bones': BONES,
         'rest': {'drawn': joints_drawn, 'reference': [[round(v, 5) for v in jj] for jj in reference_joints(PRESET_A)],
@@ -345,7 +556,7 @@ def main():
             'sizeModel': [round(w * s, 5), round(h * s, 5)],
             'modelPerPx': s,
         }
-        for k in ('ident', 'flow', 'ink', 'tool', 'synthetic', 'copyOf', 'inpaintedPx', 'note'):
+        for k in ('ident', 'flow', 'ink', 'tool', 'synthetic', 'copyOf', 'inpaintedPx', 'note', 'alt'):
             if q.get(k) is not None:
                 entry[k] = q[k]
         manifest['parts'].append(entry)
@@ -366,6 +577,8 @@ def main():
     canvas = Image.new('RGBA', (cw, ch), (236, 230, 218, 255))
     ox, oy = cw * 0.55, ch - 0.05 * ppu
     for q in sorted(pieces, key=lambda r: (r['layer'], r['order'])):
+        if q.get('alt'):
+            continue
         im = Image.fromarray(q['img'], 'RGBA')
         k = q['scale'] / upp
         if abs(k - 1) > 1e-6:
@@ -377,11 +590,13 @@ def main():
     ex = Image.new('RGBA', (W, H), (236, 230, 218, 255))
     ex.alpha_composite(Image.fromarray(atlas, 'RGBA'))
     ex.save(os.path.join(out, 'exploded.png'))
+    manifest['edgeCheck'] = {str(px): edge_check(pieces, upp, px) for px in (218, 95)}
+    json.dump(manifest, open(os.path.join(out, 'manifest.json'), 'w'), indent=1)
     if copy:
         os.makedirs(copy, exist_ok=True)
         for f in ('atlas.png', 'manifest.json', 'overlay.png', 'assembled.png', 'exploded.png'):
             shutil.copy(os.path.join(out, f), os.path.join(copy, f))
-    print(json.dumps({'out': out, 'copy': copy, 'parts': len(pieces), 'atlas': [W, H], 'modelPerPx': upp, 'notes': notes}, indent=1))
+    print(json.dumps({'out': out, 'copy': copy, 'parts': len(pieces), 'atlas': [W, H], 'modelPerPx': upp, 'edgeCheck': manifest['edgeCheck'], 'notes': notes}, indent=1))
 
 
 if __name__ == '__main__':

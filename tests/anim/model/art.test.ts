@@ -115,6 +115,12 @@ describe('art-gornik: textured cut-out cards from a manifest (contract v3.2)', (
     expect(model.parts.filter((p) => p.identity).map((p) => p.ident).sort()).toEqual(['headgear', 'tool']);
   });
 
+  it('skips alternative cards (kept in the atlas for other poses)', () => {
+    const m = fixture();
+    const withAlt = { ...m, parts: [...m.parts, { ...m.parts[5]!, name: 'hand.R.open', alt: true }] };
+    expect(buildArtDwarf(withAlt, spec).lods[0].triangles).toBe(m.parts.length * 2);
+  });
+
   it('is deterministic and builds the miner for every role (prototype limit)', () => {
     const m = fixture();
     const a = buildArtDwarf(m, spec).lods[0].geometry!;

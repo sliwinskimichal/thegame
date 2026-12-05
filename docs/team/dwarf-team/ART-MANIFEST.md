@@ -13,12 +13,17 @@ Regeneracja: `python3 scripts/art-slice.py [--out DIR] [--copy DIR]` (≈1 s).
 ## Pliki
 | plik | zawartość |
 |---|---|
-| `atlas.png` | RGBA, 512 × 1024, **alfa prosta** (nie premultiplied), kolor przelany w przezroczyste piksele (bez ciemnych obwódek przy filtrowaniu i mipmapach) |
+| `atlas.png` | RGBA, 512 × 1024, **alfa premnożona** od 2026-12-05 (`atlas.alpha = "premultiplied"`: rgb × a tam, gdzie a > 0); pod alfą 0 kolor krawędzi (tusz) przelany o `bleedPx` = 4 px — pod próbkowanie z progiem alfy i mipmapy, nie do mieszania addytywnego. Stare atlasy: `"straight"` |
 | `manifest.json` | opis części (niżej) |
 | `assembled.png`, `overlay.png`, `exploded.png` | kontrola: złożenie w pozie spoczynkowej, wielokąty na karcie, atlas na tle |
 
 ## Pola `manifest.json` (`format: "underhearth-art-cutout/1"`)
-- `atlas: { file, width, height, alpha: "straight", colourBleed: true }`.
+- `atlas: { file, width, height, alpha: "premultiplied" | "straight", colourBleed, bleedPx, edges }` — `edges`: erozja maski
+  figury 1 px w rozdzielczości źródła, dekontaminacja 2 px (piksel brzegowy przejmuje kolor NAJCIEMNIEJSZEGO piksela
+  figury w promieniu 2 px — kreski rysunku, nigdy papieru ani jaśniejszego wnętrza).
+- `edgeCheck["218" | "95"]` — kontrola skryptu: złożenie w pozie spoczynkowej przy tej wysokości (karty zmniejszone
+  filtrem pudełkowym, próg alfy 0,5, ciemne tło): `lightRingPx` = piksele skrajnego pierścienia 1 px sylwetki jaśniejsze
+  niż L\* 50 („biała obwódka”), `brightPx` = L\* > 85 w pasie 2 px (głównie płomień kaganka — celowo jasny).
 - `units.modelPerPx` — jednostki modelu na piksel postaci (krasnolud 1,294 do szczytu hełmu; kontrakt v2).
 - `bones` — 26 nazw w kolejności `BONE` (wielkimi literami, klucze `BONE`).
 - `rest.drawn` — stawy **zmierzone na rysunku** (`[x, y, z]` na kość, jednostki modelu). Wyjątek od kontraktu
@@ -35,7 +40,7 @@ Regeneracja: `python3 scripts/art-slice.py [--out DIR] [--copy DIR]` (≈1 s).
   | `pivotPx: [u, v]` | staw kości w obrazie części (px od lewego górnego rogu) |
   | `anchorModel: [x, y]` | pozycja **lewego górnego rogu** karty w przestrzeni modelu (spoczynek) |
   | `sizeModel: [w, h]` | rozmiar karty w jednostkach modelu |
-  | opcjonalnie | `ident` (headgear / tool), `flow`, `ink`, `tool` (ToolInfo kilofa), `synthetic`, `copyOf`, `inpaintedPx`, `note` |
+  | opcjonalnie | `ident` (headgear / tool), `flow`, `ink`, `tool` (ToolInfo kilofa), `synthetic`, `copyOf`, `inpaintedPx`, `note`, `alt` (karta alternatywna — w atlasie, `buildArtDwarf` jej nie buduje) |
 
 ## Siatka z `buildArtDwarf` (v3.2)
 - Atrybuty: `MESH_ATTRIBUTES` + **`aUv` vec2 (v w górę: v = 1 − y / H)** + `aFlow` (zero poza brodą), `color` biały,
@@ -51,7 +56,11 @@ Regeneracja: `python3 scripts/art-slice.py [--out DIR] [--copy DIR]` (≈1 s).
   (218 px) atlas jest zmniejszany (dobrze), w Grodzie 95 px potrzebne mipmapy.
 - Inpainting (dyfuzja) tam, gdzie jedna część zasłaniała drugą na rysunku: tułów pod ręką i brodą (6378 px),
   spódnica i pas pod dłonią (1485 + 1100 px) — widoczne dopiero przy dużym wychyleniu ręki/brody.
-- Udo syntetyczne (rozciągnięta goleń, w rysunku zakryte spódnicą); daleka ręka i noga = przyciemnione kopie bliskich.
+- Udo złożone z rysunku: pas brzegu spódnicy nad górą goleni (w rysunku udo jest zakryte spódnicą).
+- Daleka ręka i noga = kopie bliskich przyciemnione o 15 L\* (warstwa −1).
+- Dłoń bliska = rękawica zaciśnięta na trzonku z widoku „PRZÓD” karty B (oś chwytu wzdłuż +Y narzędzia, mankiet ku −X
+  ramy dłoni — od strony przedramienia w pozie „kilof na barku”); wisząca rękawica z widoku „BOK” zostaje jako
+  `hand.R.open` (`alt`). Ramię, przedramię, dłoń i udo mają syntetyczny obrys tuszem 2 px (nie zlewają się z tułowiem).
 - Kilof z „KILOF (DETAL)” (rysunek w innej skali) powiększony ×2,07 do długości kilofa z widoku „PRZÓD” — lekko
   rozmyty w Izbie.
 - Tylnik z rysunku to okrągła tarcza na plecach (`BACK`, `RigInput.back = "none"`: sztywno z tułowiem).

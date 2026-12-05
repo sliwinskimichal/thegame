@@ -348,3 +348,42 @@ wypadły na kolejnych `DIG_HIT` — wymaga od gameplay odczytu postępu (`dig.pr
 **Integracja z silnikiem** (lista otwarta, uzupełniana raportem W3): materiał postaci i obrys skórowany jako
 część stylu w `src/render/` (dziś kopia w `src/render/characters/render/`), lampki krasnoludów w polu światła
 (dziś światła dynamiczne ≤ 12), obrys W1 postaci a kreska terenu (2,6 px w laboratorium vs 4 px w biblii).
+
+## 9. Turniej ścieżek produkcji postaci (prototyp, 2026-12-05)
+
+**Pytanie (właściciel)**: czy krasnoludy powstają proceduralnie w 3D (dotychczasowy turniej), jako **ilustrowana
+wycinanka** z karty postaci właściciela (obrazy z generatora, części na kartach animowanych tym samym rigiem), czy jako
+**rysunek kodem** (SVG pisany ręcznie w kodzie). Plan zatwierdzony przez właściciela; właściciel świadomie przyjmuje
+podobieństwo stylu karty do referencji detalu (ślepy test oryginalności tylko informacyjnie).
+
+**Zasada repozytorium**: obrazy właściciela, atlas i manifest wycinanki oraz plansza z ich pochodnymi leżą tylko
+lokalnie (`.reference/owner-art/`, `/tmp/underhearth-dwarf/paths/`) — trafią do repo dopiero, jeśli ścieżka wygra.
+
+**Trzy kolumny, te same ujęcia L12 (skala 1,4, Izba 218 / Gród 95 / Okolica 24 px), górnik:**
+| Kolumna | Jak powstaje | Ruch | Koszt |
+|---|---|---|---|
+| Proceduralne 3D (`r2-karta-ap`) | anatomia jako dane + prymitywy z detalem rundy 2 (twarz, broda, pasy, łaty, nity) | rig + IK W2, wszystkie cykle | 6488 / 468 / 60 tr. (LOD0/1/2), 8 wywołań na 200 krasnoludów |
+| Ilustrowana wycinanka (`art-gornik`) | `scripts/art-slice.py` tnie widok „BOK” karty na 20 części → atlas 512 × 1024 + manifest; `buildArtDwarf` (W1) stawia karty-quady na kościach, materiał z atlasem i światłem L12 (W3) | ten sam rig W2 (stawy zmierzone na rysunku) | 40 tr. na krasnoluda |
+| Rysunek kodem (`scripts/dwarf-svg-miner.py`) | ścieżki SVG, pociągnięcia z seeda, filtry plamistości i nierówności kreski | brak (1 poza) | — |
+
+**Gęstość tuszu wewnątrz sylwetki** (metryka z §8; tylko liczby):
+| Źródło | 218 px | 95 px |
+|---|---|---|
+| referencje poziomu detalu (inne studio) | 0,14–0,25 | 0,15–0,19 |
+| karta właściciela (wycinanka złożona w spoczynku) | 0,12 | 0,105 |
+| proceduralne `r2-karta-ap` (przybliżenie z kadru izby) | 0,105 | 0,087 |
+| rysunek kodem (SVG) | 0,10 | 0,06 |
+Wniosek: ilość kreski wewnątrz sylwetki jest u trzech ścieżek podobna (0,10–0,12); różnica widoczna gołym okiem to
+**jakość i charakter linii** (rysunek ręczny z fakturą vs geometria vs wektor), nie ich liczba.
+
+**Metryki stanowiska (przebieg porównawczy, zamrożony build c5d4d87, L12, skala 1,4):**
+| Metryka | Proceduralne `r2-karta-ap` | Wycinanka `art-gornik` | Uwagi |
+|---|---|---|---|
+| trójkąty na krasnoluda (LOD0/1/2) | 6488 / 468 / 60 | 40 / 40 / 40 | wycinanka = 20 kart |
+| wywołania rysowania, 200 krasnoludów | 8 | 4 | wycinanka bez skorupy obrysu |
+| klatka 0 → 200 krasnoludów (SwiftShader, względnie) | 212 → 279 ms | 210 → 277 ms | równe |
+| kontrast figury do tła, górnik w plamie / na skraju | −16,9 / −11,6 L\* | −12,2 / −6,4 L\* | rysunek jaśniejszy od stroju proceduralnego |
+| akcent C\* > 30 (maks.) | 3% | 8% | barwy rysunku nie są odbarwiane |
+| stabilność kolejnych klatek (min. IoU) | 0,84 | 0,57 | karty jednego rysunku przy zamachu |
+| wzrost (z kagankiem) | 1,28 | 1,62 | kaganek na rysunku stoi nad hełmem |
+| rozróżnialność ról | 1 − IoU 0,27, trafność 84% | — | w prototypie wszystkie role = górnik (nieporównywalne) |

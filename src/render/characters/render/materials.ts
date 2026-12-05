@@ -79,6 +79,9 @@ export interface ToneParams {
   artLight: number;
   artKnee: number;
   artGlow: number;
+  /** Cut-out: alpha cut-off at 1:1 and at strong minification, and the value the last edge band is pulled to (1 = off). */
+  artCut: [number, number];
+  artEdge: number;
 }
 
 export const DEFAULT_TONE: ToneParams = {
@@ -104,11 +107,13 @@ export const DEFAULT_TONE: ToneParams = {
   artLight: 1,
   artKnee: 1.2,
   artGlow: 2,
+  artCut: [0.5, 0.72],
+  artEdge: 0.35,
 };
 
 /** Parse tone overrides from URL-like pairs: tone.shadeDL=-12&tone.ambK=0.6 (numbers; key/core as a,b[,c]). */
 export function toneFromParams(params: URLSearchParams, base: ToneParams = DEFAULT_TONE): ToneParams {
-  const t: ToneParams = { ...base, key: [...base.key], core: [...base.core] };
+  const t: ToneParams = { ...base, key: [...base.key], core: [...base.core], artCut: [...base.artCut] };
   for (const [k, v] of params) {
     if (!k.startsWith('tone.')) continue;
     const name = k.slice(5) as keyof ToneParams;
@@ -117,6 +122,7 @@ export function toneFromParams(params: URLSearchParams, base: ToneParams = DEFAU
     if (nums.some((x) => !Number.isFinite(x))) throw new Error(`parametr tonu "${name}": "${v}" nie jest liczbą`);
     if (name === 'key') t.key = [nums[0]!, nums[1]!, nums[2]!];
     else if (name === 'core') t.core = [nums[0]!, nums[1]!];
+    else if (name === 'artCut') t.artCut = [nums[0]!, nums[1] ?? nums[0]!];
     else (t[name] as number) = nums[0]!;
   }
   return t;
@@ -215,14 +221,14 @@ void main() {
 #ifdef ART
   vUv = aUv;
   vRest = position;
-  // cut-out: every card of a dwarf lies on the plane of its root (z of the root's skin matrix), so the cards are
-  // layered by draw order (index order = the manifest's layer, order; depth test LEQUAL) and twists of a limb
-  // never push a near card behind the body
+  // cut-out: every card of a dwarf lies on the plane of its root (z of the root's skin matrix) at its authored depth
+  // (layer, order), so twists of a limb never push a near card behind the body
   vec4 q0;
   vec4 q1;
   vec4 q2;
   boneRows(aInst.x, 0.0, q0, q1, q2);
-  wp.z = q2.w;
+  // root plane + the card's authored depth (layer, order) at the dwarf's scale: bone twists never reorder cards
+  wp.z = q2.w + position.z * length(vec3(q0.y, q1.y, q2.y));
 #endif
   float nl = length(wn);
   vNormal = nl > 1e-6 ? wn / nl : vec3(0.0, 0.0, 1.0);
@@ -269,6 +275,8 @@ uniform float uBaseDesat; // desaturation of the figure's colours except the acc
 uniform sampler2D uAtlas;
 uniform vec4 uArt; // ambient gain, light gain, knee, flame glow (illustrated cards, v3.2)
 uniform vec4 uArtLamp; // the flame in rest model space (xyz) and the radius of its glow (w)
+uniform vec2 uAtlasSize; // texels
+uniform vec3 uArtCut; // cut-off at 1:1, cut-off when minified, value of the last edge band
 varying vec2 vUv;
 varying vec3 vRest;
 #endif
@@ -334,9 +342,19 @@ vec3 ownLamp(vec3 p, vec3 n) {
 void main() {
   bool mirrored = vInst.x < 0.0;
 #ifdef ART
-  // illustrated card: cut-out of the drawing (straight alpha, colour bled under the edge), both sides drawn
+  // illustrated card: cut-out of the drawing, both sides drawn
   vec4 tx = texture(uAtlas, vUv);
-  if (tx.a < 0.5) discard;
+#ifdef ART_PREMUL
+  tx.rgb /= max(tx.a, 1e-3); // premultiplied atlas: filtered correctly, colour recovered after the filter
+#endif
+  // the cut-off rises with minification (Gród, Okolica): the mip-blended rim of half-transparent texels is cut away
+  vec2 dt = vec2(length(dFdx(vUv) * uAtlasSize), length(dFdy(vUv) * uAtlasSize));
+  float mipLod = log2(max(max(dt.x, dt.y), 1e-3));
+  float cut = mix(uArtCut.x, uArtCut.y, smoothstep(0.5, 3.0, mipLod));
+  if (tx.a < cut) discard;
+  // the drawing's silhouette is its dark contour: the last band of the cut-out is pulled toward it, so a fringe of
+  // paper colour left in the edge texels never reads as a light outline
+  tx.rgb *= mix(uArtCut.z, 1.0, smoothstep(cut, cut + 0.18, tx.a));
   float flame = (1.0 - smoothstep(uArtLamp.w * 0.5, uArtLamp.w, distance(vRest, uArtLamp.xyz))) * smoothstep(0.5, 0.8, dot(tx.rgb, Y709));
 #elif !defined(MIRROR_SPLIT)
   if (gl_FrontFacing == mirrored) discard; // true back face (winding flips with the mirror)
@@ -457,6 +475,7 @@ export interface DwarfUniforms {
   uKnee: THREE.IUniform<THREE.Vector2>;
   uBaseDesat: THREE.IUniform<number>;
   uArt: THREE.IUniform<THREE.Vector4>;
+  uArtCut: THREE.IUniform<THREE.Vector3>;
 }
 
 export function dwarfUniforms(style: Uniforms, tone: ToneParams = DEFAULT_TONE): DwarfUniforms {
@@ -477,6 +496,7 @@ export function dwarfUniforms(style: Uniforms, tone: ToneParams = DEFAULT_TONE):
     uKnee: { value: new THREE.Vector2(tone.knee, tone.faceKnee) },
     uBaseDesat: { value: tone.baseDesat },
     uArt: { value: new THREE.Vector4(tone.artAmb, tone.artLight, tone.artKnee, tone.artGlow) },
+    uArtCut: { value: new THREE.Vector3(tone.artCut[0], tone.artCut[1], tone.artEdge) },
   };
 }
 
@@ -493,6 +513,7 @@ export function setTone(d: DwarfUniforms, t: ToneParams): void {
   d.uKnee.value.set(t.knee, t.faceKnee);
   d.uBaseDesat.value = t.baseDesat;
   d.uArt.value.set(t.artAmb, t.artLight, t.artKnee, t.artGlow);
+  d.uArtCut.value.set(t.artCut[0], t.artCut[1], t.artEdge);
 }
 
 /** Fill material; `side` only matters with MIRROR_SPLIT (FrontSide for facing +1, BackSide for −1). */
@@ -514,12 +535,27 @@ export function dwarfFillMaterial(style: Uniforms, d: DwarfUniforms, opts: { par
  * Illustrated cut-out cards (contract v3.2): the drawing from the atlas, the figures' light as a multiplier, the
  * drawn flame glows (bloom), no hull, both sides of a card drawn. `lampRest` = flame in rest model space.
  */
-export function dwarfArtMaterial(style: Uniforms, d: DwarfUniforms, atlas: THREE.Texture, lampRest: readonly [number, number, number], glowR = 0.07): THREE.ShaderMaterial {
+export function dwarfArtMaterial(
+  style: Uniforms,
+  d: DwarfUniforms,
+  atlas: THREE.Texture,
+  lampRest: readonly [number, number, number],
+  opts: { premultiplied?: boolean; glowR?: number } = {},
+): THREE.ShaderMaterial {
+  const img = atlas.image as { width?: number; height?: number } | undefined;
+  const defines: Record<string, number> = { ART: 1 };
+  if (opts.premultiplied) defines.ART_PREMUL = 1;
   return new THREE.ShaderMaterial({
     vertexShader: FILL_VERT(false),
     fragmentShader: FILL_FRAG,
-    uniforms: { ...style, ...(d as unknown as Uniforms), uAtlas: { value: atlas }, uArtLamp: { value: new THREE.Vector4(lampRest[0], lampRest[1], lampRest[2], glowR) } },
-    defines: { ART: 1 },
+    uniforms: {
+      ...style,
+      ...(d as unknown as Uniforms),
+      uAtlas: { value: atlas },
+      uAtlasSize: { value: new THREE.Vector2(img?.width ?? 512, img?.height ?? 1024) },
+      uArtLamp: { value: new THREE.Vector4(lampRest[0], lampRest[1], lampRest[2], opts.glowR ?? 0.07) },
+    },
+    defines,
     side: THREE.DoubleSide,
     transparent: true,
     blending: THREE.NoBlending,

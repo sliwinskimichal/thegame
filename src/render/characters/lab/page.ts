@@ -54,7 +54,7 @@ import { buildShots } from './shots';
 import { buildStandWorld, TUNNEL_Z } from './world';
 
 type Box = { role: RoleId; x0: number; y0: number; x1: number; y1: number };
-type ContrastEx = NonNullable<ShotMetrics['contrast']>[number] & { light: number; fillPx: number; ringPx: number } & SlotL;
+type ContrastEx = NonNullable<ShotMetrics['contrast']>[number] & { light: number; fillPx: number; ringPx: number; rim: ReturnType<typeof MX.brightRim> } & SlotL;
 /** Mean L* on screen per colour group of one dwarf (garments = TUNIC + TUNIC2, skin, beard, accent, lamp = emissive). */
 interface SlotL {
   garmentL: number;
@@ -142,7 +142,7 @@ export function startDwarfLab(): void {
   const artBase = params.get('art') ?? 'art/';
   const artDir = `${artBase.endsWith('/') ? artBase : `${artBase}/`}gornik/`;
   let artManifest: ArtManifest | null = null;
-  const w1Art = (ModelIndex as unknown as { buildArtDwarf?: (m: ArtManifest, spec: DwarfSpec) => DwarfModel }).buildArtDwarf;
+  const w1Art = (ModelIndex as unknown as { buildArtDwarf?: (m: ArtManifest, spec: DwarfSpec, opts?: { atlasUrl?: string }) => DwarfModel }).buildArtDwarf;
   const ART_VARIANT: DwarfVariant = {
     id: 'art-gornik',
     namePl: 'Ilustrowana wycinanka: górnik (prototyp)',
@@ -153,7 +153,7 @@ export function startDwarfLab(): void {
     build: (spec: DwarfSpec) => {
       if (!artManifest) throw new Error('[dwarves] art-gornik: manifest nie wczytany');
       const atlasUrl = `${artDir}${artManifest.atlas.file}`;
-      const m = w1Art ? w1Art(artManifest, spec) : buildArtCards(artManifest, spec, atlasUrl);
+      const m = w1Art ? w1Art(artManifest, spec, { atlasUrl }) : buildArtCards(artManifest, spec, atlasUrl);
       return m.atlas ? m : { ...m, atlas: { url: atlasUrl, width: artManifest.atlas.width, height: artManifest.atlas.height } };
     },
   };
@@ -298,7 +298,8 @@ export function startDwarfLab(): void {
     crowd.dispose();
     scene.remove(crowd.group);
     crowd = makeCrowd();
-    for (const t of templates) if (t.atlas) await crowd.loadAtlas(t.atlas.url);
+    const premul = (artManifest as { atlas?: { alpha?: string } } | null)?.atlas?.alpha === 'premultiplied';
+    for (const t of templates) if (t.atlas) await crowd.loadAtlas(t.atlas.url, { premultiplied: art && premul });
     current = null;
   }
 
@@ -667,7 +668,8 @@ export function startDwarfLab(): void {
         const lightLvl = lightAtChest(s.shot.dwarves[i]!);
         const slotImg = renderMask(s, i, true);
         const parts = slotStats(color, slotImg, fill);
-        contrast.push({ role: m.model.spec.role, fillL: c.fillL, ringL: c.ringL, dL: c.dL, lit: lightLvl >= lightGain, light: lightLvl, fillPx: c.fillPx, ringPx: c.ringPx, ...parts });
+        const rim = MX.brightRim(color, fill, others);
+        contrast.push({ role: m.model.spec.role, fillL: c.fillL, ringL: c.ringL, dL: c.dL, lit: lightLvl >= lightGain, light: lightLvl, fillPx: c.fillPx, ringPx: c.ringPx, rim, ...parts });
         accent.push({ role: m.model.spec.role, share: MX.accentShare(color, fill), shareRel: MX.accentShare(color, fill, 30, 85, [c.ringA, c.ringB]) });
       });
       renderColor(s); // the canvas shows the colour frame again

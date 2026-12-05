@@ -276,3 +276,32 @@ export function median(xs: readonly number[]): number {
   const k = s.length >> 1;
   return s.length % 2 ? s[k]! : (s[k - 1]! + s[k]!) / 2;
 }
+
+/**
+ * Bright fringe of a figure (cut-out prototype, owner 2026-12): pixels with L* > lMin within `band` px of the
+ * silhouette edge, inside (fill pixels near the background) and outside (background pixels near the fill;
+ * `exclude` = other figures). Target ~0 on the izba and grod shots.
+ */
+export function brightRim(img: Rgba, fill: BinMask, exclude: BinMask | null, band = 2, lMin = 85): { inside: number; outside: number; insidePx: number; outsidePx: number } {
+  const out = distanceTo(fill);
+  const bg: BinMask = { w: fill.w, h: fill.h, data: fill.data.map((v) => (v ? 0 : 1)) };
+  const inn = distanceTo(bg);
+  const d = img.data;
+  let inside = 0;
+  let outside = 0;
+  let inPx = 0;
+  let outPx = 0;
+  for (let i = 0; i < fill.data.length; i++) {
+    const L = (): number => lStar(d[i * 4]!, d[i * 4 + 1]!, d[i * 4 + 2]!);
+    if (fill.data[i]) {
+      if (inn[i]! <= band) {
+        inPx++;
+        if (L() > lMin) inside++;
+      }
+    } else if (!(exclude && exclude.data[i]) && out[i]! <= band) {
+      outPx++;
+      if (L() > lMin) outside++;
+    }
+  }
+  return { inside, outside, insidePx: inPx, outsidePx: outPx };
+}

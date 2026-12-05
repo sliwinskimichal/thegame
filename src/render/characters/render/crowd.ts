@@ -279,15 +279,16 @@ export class CrowdRenderer implements DwarfCrowdRenderer {
 
   // ------------------------------------------------------------------------------------------------ buckets
   // ------------------------------------------------------------------------------------------------ atlases (v3.2)
-  private readonly atlases = new Map<string, { tex: THREE.Texture; mat: THREE.ShaderMaterial | null }>();
+  private readonly atlases = new Map<string, { tex: THREE.Texture; mat: THREE.ShaderMaterial | null; premultiplied: boolean }>();
 
-  /** Load an illustrated model's atlas before the first sync that draws it (the station awaits it). */
-  async loadAtlas(url: string): Promise<void> {
+  /** Load an illustrated model's atlas before the first sync that draws it (the station awaits it).
+   *  `premultiplied`: the atlas stores colour premultiplied by alpha (filtered correctly, divided in the shader). */
+  async loadAtlas(url: string, opts: { premultiplied?: boolean } = {}): Promise<void> {
     if (this.atlases.has(url)) return;
     const tex = await new THREE.TextureLoader().loadAsync(url);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 4;
-    this.atlases.set(url, { tex, mat: null });
+    this.atlases.set(url, { tex, mat: null, premultiplied: !!opts.premultiplied });
   }
 
   private artMaterial(model: DwarfModel): THREE.ShaderMaterial {
@@ -296,10 +297,10 @@ export class CrowdRenderer implements DwarfCrowdRenderer {
     if (!a) {
       const tex = new THREE.TextureLoader().load(url); // not preloaded: appears when the image arrives
       tex.colorSpace = THREE.SRGBColorSpace;
-      a = { tex, mat: null };
+      a = { tex, mat: null, premultiplied: false };
       this.atlases.set(url, a);
     }
-    if (!a.mat) a.mat = dwarfArtMaterial(this.opts.style, this.uniforms, a.tex, model.rig.lamp.offset);
+    if (!a.mat) a.mat = dwarfArtMaterial(this.opts.style, this.uniforms, a.tex, model.rig.lamp.offset, { premultiplied: a.premultiplied });
     return a.mat;
   }
 

@@ -1,7 +1,7 @@
 # G1-portrety — Portrety do dialogów
 
 > Grupa **G1 — Pionowy wycinek M4 / samouczek** (kamień milowy M4). Katalog, zasady i checklista: [`KATALOG.md`](KATALOG.md).
-> Autor: concept-artist · 2026-12-05 · obrazów w pliku: **7**. Prompty po angielsku — wklejaj cały blok tekstu.
+> Autor: concept-artist · 2026-12-05 · obrazów w pliku: **6**. Prompty po angielsku — wklejaj cały blok tekstu.
 > Każdy prompt zawiera już blok stylu i reguły arkusza; dopisz tylko załączniki z linii **Załącz**.
 
 ### G1-R01 · Gostomir — portrety 1/2 (spokój, ciepło, śmiech, zmęczenie)
@@ -11,7 +11,7 @@
 - **Uwagi:** Gracz gra Gostomirem — te portrety są w każdej jego kwestii samouczka.
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 DWARF PROPORTIONS: about 3.4 heads tall without headgear (about 1.3 m); very broad shoulders; barrel-shaped torso; short sturdy legs (about a quarter of the height); oversized hands (a hand is about a third of the head height) and big heavy boots; large expressive nose; heavy brows.
@@ -38,7 +38,7 @@ EXPRESSIONS (left to right, top to bottom):
 - **Załącz:** G1-P01 + G1-R01
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 DWARF PROPORTIONS: about 3.4 heads tall without headgear (about 1.3 m); very broad shoulders; barrel-shaped torso; short sturdy legs (about a quarter of the height); oversized hands (a hand is about a third of the head height) and big heavy boots; large expressive nose; heavy brows.
@@ -65,7 +65,7 @@ EXPRESSIONS (left to right, top to bottom):
 - **Załącz:** G1-W01
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 DWARF PROPORTIONS: about 3.4 heads tall without headgear (about 1.3 m); very broad shoulders; barrel-shaped torso; short sturdy legs (about a quarter of the height); oversized hands (a hand is about a third of the head height) and big heavy boots; large expressive nose; heavy brows.
@@ -92,7 +92,7 @@ EXPRESSIONS (left to right, top to bottom):
 - **Załącz:** G1-W04
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 DWARF PROPORTIONS: about 3.4 heads tall without headgear (about 1.3 m); very broad shoulders; barrel-shaped torso; short sturdy legs (about a quarter of the height); oversized hands (a hand is about a third of the head height) and big heavy boots; large expressive nose; heavy brows.
@@ -119,7 +119,7 @@ EXPRESSIONS (left to right, top to bottom):
 - **Załącz:** G1-W07
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 DWARF PROPORTIONS: about 3.4 heads tall without headgear (about 1.3 m); very broad shoulders; barrel-shaped torso; short sturdy legs (about a quarter of the height); oversized hands (a hand is about a third of the head height) and big heavy boots; large expressive nose; heavy brows.
@@ -140,33 +140,6 @@ EXPRESSIONS (left to right, top to bottom):
 4. sorrow
 ```
 
-### G1-R06 · Świętosława — portrety 1/2
-
-- **Format:** portrety (4) · **Obrazy:** 1 · **Priorytet:** P1
-- **Załącz:** G1-W09
-
-```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
-REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
-
-DWARF PROPORTIONS: about 3.4 heads tall without headgear (about 1.3 m); very broad shoulders; barrel-shaped torso; short sturdy legs (about a quarter of the height); oversized hands (a hand is about a third of the head height) and big heavy boots; large expressive nose; heavy brows.
-
-SUBJECT: CHARACTER (exactly as in the attached identity sheet): the old king's granddaughter, a dwarf woman of 96, with the straightest posture in the colony; sharp, cool, intelligent face, high cheekbones, no beard, dark chestnut hair in two tight braids coiled around the head under a thin silver substitute diadem with one small six-petal rosette. CLOTHES: floor-length cherry-wine cloak (#6A3436) with embroidered rosettes along its edge, fastened with a silver clasp; fitted dark grey-blue kaftan with a row of small silver buttons; soft dark leather boots. GEAR: a slim dagger in a silver-tipped sheath at the belt (no axe).
-
-SHEET RULES (dialogue portraits):
-- 4 head-and-shoulders portraits of the SAME character in a 2 x 2 grid, all the same size and framing (from the top of the headgear to mid-chest), 3/4 view turned to the RIGHT, eye level, generous space between them.
-- Only the facial expression and a slight head tilt change; clothing, headgear, hair, beard, scars and colours stay IDENTICAL.
-- Background: solid flat magenta #FF00FF, perfectly flat; no frames, no borders, no vignette.
-- Gentle illustrated light from the upper left, soft warm lamp tone on the face; no rim light, no glow on the background.
-- High resolution (at least 2048 px on the long edge), crisp clean edges. No text, no letters, no numbers, no labels, no arrows, no grid, no guide lines, no frames, no watermark, no signature.
-
-EXPRESSIONS (left to right, top to bottom):
-1. cool and composed, the default face
-2. faint ironic smile
-3. cold anger
-4. hidden grief
-```
-
 ### G1-R07 · Załoga — 4 anonimowe portrety do szczeknięć
 
 - **Format:** portrety (4) · **Obrazy:** 1 · **Priorytet:** P2
@@ -174,7 +147,7 @@ EXPRESSIONS (left to right, top to bottom):
 - **Uwagi:** Ostrzeżenie w szablonie portretu (ta sama postać) jest tu celowo złamane.
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 DWARF PROPORTIONS: about 3.4 heads tall without headgear (about 1.3 m); very broad shoulders; barrel-shaped torso; short sturdy legs (about a quarter of the height); oversized hands (a hand is about a third of the head height) and big heavy boots; large expressive nose; heavy brows.

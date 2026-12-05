@@ -24,5 +24,5 @@ export const NPCS: readonly Npc[] = [
   { id: 'bogna', namePl: 'Bogna Hajerówna', faction: 'none', rolePl: 'wolna hajerka; kandydatka na Ucznia Lampy' },
   { id: 'radosz', namePl: 'Radosz z Ósmej', faction: 'eighth_shift', rolePl: 'zastawny z Ósmej Szychty; kandydat na Ucznia Lampy' },
   { id: 'wszebor', namePl: 'Wszebor, nowicjusz Chóru', faction: 'wardens', rolePl: 'nowicjusz Strażników z darem Nasłuchu; kandydat na Ucznia Lampy' },
-  { id: 'warzyk', namePl: 'stary Warzyk', faction: 'none', rolePl: 'piwowar i kucharz wyprawy, rówieśnik króla z wygnania (komizm)' },
+  { id: 'warzyk', namePl: 'stary Warzyk', faction: 'none', rolePl: 'piwowar i kucharz wyprawy, urodzony na wygnaniu (ok. 268 lat), najstarszy przyjaciel króla; góry nie pamięta (komizm)' },
 ];

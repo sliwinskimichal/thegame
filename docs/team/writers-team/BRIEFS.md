@@ -34,7 +34,8 @@
    - `speaker` jest wymagany dla kwestii (`line`, `bark`, `order`, `disc`) i musi istnieć: towarzysz, NPC z
      `questsNpcs.ts`, `player`, `narrator`, `crowd`. Rozkazy (`order`) mówi zawsze `player` (aktualna persona).
    - `dir` to wskazówka dla aktora, animacji i sceny (po polsku, gracz jej nie widzi).
-   - Zmienne: `{successor}` (imię następcy), `{steward}` (Namiestnik/Namiestniczka), `{colony}`; formy rodzajowe
+   - Zmienne: `{successor}` (imię następcy), `{steward}` (Namiestnik/Namiestniczka), `{colony}`, z przypadkami
+     `{steward.gen}`, `{steward.voc}` itd. (nom, gen, dat, acc, ins, loc, voc; bez sufiksu = mianownik); formy rodzajowe
      zależne od następcy: `[[zrobiłeś|zrobiłaś]]` (męska|żeńska). Inne zmienne walidator odrzuci.
    - Limity znaków (walidator): cel 80, wybór 110, bark 140, rozkaz 90, tytuł 48, epitafium 90.
    - **Żadnych osieroconych tekstów**: każdy wpis musi być użyty przez zadanie, Krążek, Kronikę albo głos rozkazów.
@@ -73,6 +74,18 @@
 | Głos rozkazów | `OrderVoice` | `persona`, `order`, `when`, `lines` (≥ 3) | „rozkazy jako głos króla” |
 
 Wzorzec: `src/content/questsTutorial.ts` (pełny samouczek jako dane) i `questsTextTutorial.ts` (szkic lidera).
+
+## 1a. Ustalenia kanonu (2026-12-05, po KANON.md W4; wiążące)
+- **Źródło kanonu postaci i nazw**: `docs/narrative/texts/KANON.md` i `GLOSARIUSZ.md` (W4). Czytać przed pisaniem.
+- Do króla: „Najjaśniejszy” + forma „wy”, nigdy „Pan”. Ludmir mówi „Wasza Wysokość”. Gostomir mówi „trzysta lat”,
+  nie podaje daty −312; dokładną liczbę zna Ludmir.
+- Imię **Raróg** nie pada przed Aktem IV, także w Krążkach i Kronice.
+- Odłamek 1 nie zdradza warstwy IV (w słowach nic o szarej skórze; szara dłoń tylko w obrazie projekcji).
+- Warzyk urodził się na wygnaniu: Gostomir pozostaje jedynym, który pamięta górę.
+- Po śmierci króla milknie **Kołysanka**, nie wszystkie Pieśni: Cichosław śpiewa Odczyt w KM1, Wszebor ma Nasłuch.
+- Tytuł w przypadkach: `{steward.gen}`, `{steward.voc}` itd. (kontrakt v1.1).
+- **Wola króla dla Świętosławy jest na odłamku 2**, nie 1 (W2: „Wola Króla” opcja (c) niszczy odłamek 2; odłamek 1
+  zostaje w Młocie jako dowód KM1 i zapis do „Król przemawia”). W3 uwzględnia to w planie spowiedzi.
 
 ## 2. Przewodnik głosu
 
@@ -139,7 +152,7 @@ Nie są kanonem samouczka. To kamerton: tak ma brzmieć rozmowa w Underhearth.
 | **Dzierżko** | mało słów, rozkazy, „moi ludzie”; po trzecim zdaniu milknie | nie przeprasza wprost | czarny, jednozdaniowy |
 | **Ludmir** | uprzejmy, liczby, klauzule, „Wasza Wysokość” przez zęby; nigdy nie klnie | nie kłamie wprost (przemilcza) | suchy, księgowy |
 | **brat Cichosław** | podniośle, cytuje Prawo Głębi, ucina dyskusję | nie mówi o Popielnych | prawie żaden; gdy żartuje, wszyscy milkną |
-| **Warzyk** | rubaszny, przekleństwa, rówieśnik króla z wygnania, mówi mu po imieniu w cztery oczy | nie mówi „Najjaśniejszy” bez drwiny | jedzenie, piwo, starość |
+| **Warzyk** | rubaszny, przekleństwa, urodzony na wygnaniu (ok. 268 lat), najstarszy przyjaciel króla, mówi mu po imieniu w cztery oczy; góry nie pamięta | nie mówi „Najjaśniejszy” bez drwiny | jedzenie, piwo, starość |
 | **Bogna / Radosz / Wszebor** (kandydaci na Ucznia) | Bogna: konkret hajerki; Radosz: gorzki żart zastawnego o długu; Wszebor: słucha skały, mówi cicho, cytuje Chór | — | Bogna sucho, Radosz gorzko, Wszebor nieświadomie |
 
 ## 3. Briefy

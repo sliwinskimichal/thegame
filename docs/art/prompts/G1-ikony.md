@@ -11,7 +11,7 @@
 - **Uwagi:** Pierwszy arkusz ustala styl ikon: wielkość obiektu w komórce, kierunek światła, grubość konturu. Zaakceptuj go zanim wygenerujesz resztę.
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SHEET RULES (inventory icons):
@@ -40,7 +40,7 @@ OBJECTS (in this order):
 - **Załącz:** wzorzec stylu + pierwszy zaakceptowany arkusz ikon (od G1-I02 wzwyż: dołączaj G1-I01, żeby trzymać skalę i światło)
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SHEET RULES (inventory icons):
@@ -72,7 +72,7 @@ OBJECTS (in this order):
 - **Załącz:** wzorzec stylu + pierwszy zaakceptowany arkusz ikon (od G1-I02 wzwyż: dołączaj G1-I01, żeby trzymać skalę i światło)
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SHEET RULES (inventory icons):
@@ -100,7 +100,7 @@ OBJECTS (in this order):
 - **Załącz:** wzorzec stylu + pierwszy zaakceptowany arkusz ikon (od G1-I02 wzwyż: dołączaj G1-I01, żeby trzymać skalę i światło)
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SHEET RULES (inventory icons):
@@ -128,7 +128,7 @@ OBJECTS (in this order):
 - **Załącz:** wzorzec stylu + pierwszy zaakceptowany arkusz ikon (od G1-I02 wzwyż: dołączaj G1-I01, żeby trzymać skalę i światło)
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SHEET RULES (inventory icons):
@@ -156,7 +156,7 @@ OBJECTS (in this order):
 - **Załącz:** wzorzec stylu + pierwszy zaakceptowany arkusz ikon (od G1-I02 wzwyż: dołączaj G1-I01, żeby trzymać skalę i światło)
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SHEET RULES (inventory icons):
@@ -188,7 +188,7 @@ OBJECTS (in this order):
 - **Załącz:** wzorzec stylu + pierwszy zaakceptowany arkusz ikon (od G1-I02 wzwyż: dołączaj G1-I01, żeby trzymać skalę i światło)
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SHEET RULES (inventory icons):
@@ -220,7 +220,7 @@ OBJECTS (in this order):
 - **Załącz:** wzorzec stylu + pierwszy zaakceptowany arkusz ikon (od G1-I02 wzwyż: dołączaj G1-I01, żeby trzymać skalę i światło)
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SHEET RULES (inventory icons):
@@ -244,15 +244,15 @@ OBJECTS (in this order):
 
 ### G1-I09 · Przedmioty fabularne samouczka
 
-- **Format:** arkusz ikon (8) · **Obrazy:** 1 · **Priorytet:** P0
+- **Format:** arkusz ikon (9) · **Obrazy:** 1 · **Priorytet:** P0
 - **Załącz:** wzorzec stylu + pierwszy zaakceptowany arkusz ikon (od G1-I02 wzwyż: dołączaj G1-I01, żeby trzymać skalę i światło)
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SHEET RULES (inventory icons):
-- Exactly 8 separate objects arranged in a 4 x 2 grid of equal invisible square cells (no frames, no cell borders, no dividing lines); each object centred in its own cell, filling about 75% of the cell, with clear empty margin around it.
+- Exactly 9 separate objects arranged in a 3 x 3 grid of equal invisible square cells (no frames, no cell borders, no dividing lines); each object centred in its own cell, filling about 75% of the cell, with clear empty margin around it.
 - Background: solid flat magenta #FF00FF, perfectly flat.
 - Every object in a clear readable view (3/4 view from slightly above; long tools and weapons placed diagonally, handle lower-left, head upper-right); chunky readable silhouette that still reads at 64 px; one dominant colour per object; thick closed ink outline.
 - Soft painted shading inside the ink, light from the upper left; no cast shadow and no glow on the background.
@@ -268,4 +268,5 @@ OBJECTS (in this order):
 6. short section of a timber pit prop with a perfectly straight saw cut and a pinch of grey ash in the cut
 7. thick leather-bound chronicle with brass corners
 8. battered dark-iron royal miner's helmet with crown band and crimson plume, lying on its side
+9. folded letter sealed with crimson wax stamped with a six-petal rosette (no letters visible)
 ```

@@ -9,7 +9,7 @@ import { RES } from './resources';
 import { CREATURES, OBJECTS } from './sources';
 import { TECH_BY_ID } from './tech';
 import {
-  COLONY_CONDS, COMPANION_IDS, DISC_QUOTA, FACTION_IDS, PLANNED_EVENT_FIELDS, TEXT_ID_RE, TEXT_LIMITS, TEXT_TOKENS, GENDER_FORM_RE, isCost,
+  COLONY_CONDS, COMPANION_IDS, DISC_QUOTA, FACTION_IDS, PLANNED_EVENT_FIELDS, TEXT_ID_RE, TEXT_LIMITS, TEXT_TOKENS, TEXT_CASES, GENDER_FORM_RE, isCost,
 } from './questsSchema';
 import type {
   ChronicleEntry, Cond, Effect, MemoryDisc, Npc, OrderVoice, Quest, TextEntry, TextKind, TextTable,
@@ -127,6 +127,7 @@ export function checkQuests(b: QuestBundle): string[] {
         if (typeof bt.on === 'object') cond(`${S} beat`, bt.on);
         if (bt.lines.length === 0) p.push(`${S}: empty beat`);
         for (const l of bt.lines) text(`${S} beat`, l);
+        effects(`${S} beat`, bt.effects);
       }
       if (walk(s.done).some((c) => COLONY_CONDS.includes(c.t))) colony = true;
     }
@@ -303,7 +304,10 @@ function checkText(id: string, t: TextEntry, p: string[], isSpeaker: (s: string)
   if (t.status === 'final' && !t.en) p.push(`text ${id}: final text needs en`);
   if (t.status !== 'stub' && /^TODO/i.test(t.pl)) p.push(`text ${id}: placeholder in a ${t.status} text`);
   for (const m of `${t.pl} ${t.en ?? ''}`.matchAll(/\{([^}]*)\}/g)) {
-    if (!TEXT_TOKENS.includes(m[1]!)) p.push(`text ${id}: unknown token {${m[1]}}`);
+    const [tok, cas, extra] = m[1]!.split('.');
+    if (!TEXT_TOKENS.includes(tok!) || extra !== undefined || (cas !== undefined && !TEXT_CASES.includes(cas))) {
+      p.push(`text ${id}: unknown token {${m[1]}}`);
+    }
   }
   if (/\[\[|\]\]/.test(t.pl.replace(GENDER_FORM_RE, ''))) p.push(`text ${id}: malformed [[m|f]] form`);
   const lim = TEXT_LIMITS[t.kind];

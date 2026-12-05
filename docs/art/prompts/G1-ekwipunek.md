@@ -11,7 +11,7 @@
 - **Uwagi:** Narzędzia trzymane przez kość TOOL_R; otwór w dłoni z G1-P09 obejmuje trzonek.
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SUBJECT: Held TOOLS for dwarves, each lying HORIZONTALLY with the handle to the left and the working head to the right, side view, the same scale as the attached dwarf (a pickaxe haft is about 0.75 m, roughly the dwarf's shoulder height). Worn, used, hand-made.
@@ -46,7 +46,7 @@ PARTS (each drawn separately):
 - **Załącz:** G1-E01 (wybrana karta)
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SUBJECT: Held TOOLS for dwarves, lying HORIZONTALLY, handle left, working end right, side view, the same scale as the attached dwarf.
@@ -81,7 +81,7 @@ PARTS (each drawn separately):
 - **Załącz:** G1-E01 + `.reference/owner-art/karta-czesci-m.jpg` (tarcza z różami)
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SUBJECT: Starting WEAPONS and SHIELDS for dwarves, side view, weapons lying HORIZONTALLY with the handle to the left; same scale as the attached dwarf.
@@ -114,7 +114,7 @@ PARTS (each drawn separately):
 - **Załącz:** wybrana karta stroju tragarza G1-P20 (skala)
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SUBJECT: BACK ITEMS and CARRIED LOADS for dwarves (bones BACK and LOAD), side view facing right, the same scale as the attached dwarf.
@@ -150,7 +150,7 @@ PARTS (each drawn separately):
 - **Uwagi:** Barwy płomieni z biblii sztuki: kaganek #FFC878, pochodnia #FFB45A.
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SUBJECT: Hand-held and helmet LIGHTS, side view, same scale as the attached dwarf; EVERY flame drawn as a separate solid shape next to its lamp, no glow.
@@ -175,4 +175,6 @@ PARTS (each drawn separately):
 6. large torch flame alone
 7. bundle of burning pine splinters (unlit) in an iron holder
 8. small flickering splinter flame alone
+9. the old king's ornate brass hand lantern with six-petal rosette cut-outs and a carrying ring, no flame (carried by his apprentice)
+10. its warm flame alone
 ```

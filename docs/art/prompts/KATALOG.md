@@ -31,7 +31,7 @@
 Ten blok otwiera każdy prompt (jest już w środku każdego bloku w plikach grup). Do własnych promptów kopiuj go w całości:
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 DWARF PROPORTIONS: about 3.4 heads tall without headgear (about 1.3 m); very broad shoulders; barrel-shaped torso; short sturdy legs (about a quarter of the height); oversized hands (a hand is about a third of the head height) and big heavy boots; large expressive nose; heavy brows.
@@ -42,7 +42,7 @@ Nawiasy `[...]` wypełnij; reszta bez zmian. Gotowe prompty w plikach grup są z
 
 ### 4.1 Karta tożsamości postaci (zawsze pierwsza)
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 DWARF PROPORTIONS: about 3.4 heads tall without headgear (about 1.3 m); very broad shoulders; barrel-shaped torso; short sturdy legs (about a quarter of the height); oversized hands (a hand is about a third of the head height) and big heavy boots; large expressive nose; heavy brows.
@@ -60,7 +60,7 @@ SHEET RULES (character identity sheet, the master reference for all later sheets
 Karta A = głowa, nakrycie, broda, tułów, biodra, poły przód/tył, ramię, przedramię (+ elementy pleców). Karta B = dłonie (otwarta, chwyt z otworem,
 luźna), udo, łydka, but, narzędzia i rekwizyty postaci. Maks. ~16 części na obraz — przy większej liczbie generator zaczyna łączyć części.
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 DWARF PROPORTIONS: about 3.4 heads tall without headgear (about 1.3 m); very broad shoulders; barrel-shaped torso; short sturdy legs (about a quarter of the height); oversized hands (a hand is about a third of the head height) and big heavy boots; large expressive nose; heavy brows.
@@ -92,7 +92,7 @@ PARTS (each drawn separately):
 
 ### 4.3 Karta stroju roli (modułowa: bez głowy i dłoni)
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 DWARF PROPORTIONS: about 3.4 heads tall without headgear (about 1.3 m); very broad shoulders; barrel-shaped torso; short sturdy legs (about a quarter of the height); oversized hands (a hand is about a third of the head height) and big heavy boots; large expressive nose; heavy brows.
@@ -124,7 +124,7 @@ PARTS (each drawn separately):
 
 ### 4.4 Karta wzorcowa i karta części stworzenia
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SUBJECT: CREATURE: [stały opis stworzenia: rozmiar względem krasnoluda, budowa, sierść/łuska, kolory HEX, oczy, znaki szczególne]
@@ -141,7 +141,7 @@ SHEET RULES (creature reference sheet, the master reference for its part sheet):
 ```
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SUBJECT: CREATURE (exactly as in the attached reference sheet): [stały opis]
@@ -172,7 +172,7 @@ Dla stworzeń bez czterech nóg (nietoperz, pająk, węgorz, śluzowiec, golem) 
 
 ### 4.5 Arkusz ikon w siatce (6–12 obiektów na obraz)
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SHEET RULES (inventory icons):
@@ -197,7 +197,7 @@ OBJECTS (in this order):
 
 ### 4.6 Portrety do dialogów (4 miny na obraz)
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 DWARF PROPORTIONS: about 3.4 heads tall without headgear (about 1.3 m); very broad shoulders; barrel-shaped torso; short sturdy legs (about a quarter of the height); oversized hands (a hand is about a third of the head height) and big heavy boots; large expressive nose; heavy brows.
@@ -220,7 +220,7 @@ EXPRESSIONS (left to right, top to bottom):
 
 ### 4.7 Budowla / rekwizyt (DO DECYZJI: kod czy obraz)
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SUBJECT: BUILDING: [nazwa funkcjonalna, wymiar w kaflach, bryła, materiały, detale pracy]
@@ -239,7 +239,7 @@ SEPARATE ANIMATION PIECES (drawn on the right side):
 
 ### 4.8 Symbole interfejsu (DO DECYZJI) i ilustracja pełna
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SHEET RULES (game interface symbols):
@@ -258,7 +258,7 @@ SYMBOLS (in this order):
 ```
 
 ```text
-STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
+STYLE: hand-inked 2D game illustration for a cosy-but-grim underground dwarf colony seen in cross-section. Bold, slightly uneven warm-black ink outline (#201812) that fully closes around every shape; fine inner ink lines for folds, wood grain, rivets, stitches and wear; flat muted colours with subtle painterly mottling and fine grain; earthy, slightly dark palette (ochre, rust, oxidised iron, moss green, wine red, soot grey, undyed wool); Slavic mountain-miner folk details on man-made things only (embroidered six-petal rosettes, brass buttons, leather straps, patched wool). Grounded and hand-made, a little weathered, never cute, never glossy, no 3D-render look, no anime look.
 REFERENCE IMAGES: if images are attached, copy their drawing style, line weight, colouring and character design exactly, but NOT their background, NOT their paper texture, NOT any white tabs or white borders, and NOT any text.
 
 SUBJECT: [scena: kto, gdzie, co się dzieje, światło, nastrój; przekrój góry, ciepłe lampy na zimnej skale]
@@ -291,8 +291,29 @@ SHEET RULES (full illustration):
 | dzierzko | G1-W01 | najszersze barki, przygarbiony, blizna od oparzenia na prawym policzku, szare płótno bez akcentu, tarcza z wypaloną „8” |
 | ludmir | G1-W04 | okulary, broda-łopata z mosiężnym koralikiem, płaszcz `#344A40` z kieszonkami na wagi, laska z ołowianą gałką |
 | cichoslaw | G1-W07 | łysina z wiankiem siwych włosów, cienka broda za pasem, szara szata z białym kołnierzem, kamerton |
-| swietoslawa | G1-W09 | najprostsza postawa, warkocze wokół głowy pod srebrnym diademem, płaszcz `#6A3436` do ziemi, sztylet |
+| swietoslawa | G3-S01 | najprostsza postawa, warkocze wokół głowy pod srebrnym diademem, płaszcz `#6A3436` do ziemi, sztylet |
 | wolf | G1-S01 | szaro-bura sierść z ciemnym siodłem, kryza na szyi, bursztynowe oczy, blizny na pysku |
+| bogna | G1-U01 | kandydatka na Ucznia Lampy: piegi, zadarty nos, rudy warkocz z brązowym pierścieniem, strój hajerki `#7E6446`, kitka ochrowa |
+| radosz | G1-U06 | kandydat na Ucznia Lampy: zapadnięte policzki, czarna broda z jednym warkoczykiem, szare płótno zastawnego, łuczywo |
+| wszebor | G1-U11 | kandydat na Ucznia Lampy: bardzo młody, duże uszy, meszek brody, szata nowicjusza do kolan z białym sznurkiem |
+| warzyk | G1-U16 | okrągły jak beczka, łysy, ogromne siwe wąsy i rozwidlona broda, czerwony nos, fartuch, warząchew, baryłka |
+| wilga | G3-T01 | wysoka i smukła (1,55 m), boso, warkocze z korzeniami i bursztynem `#E0A030`, kij z porożem 1,7 m, mech `#4E5636` |
+| bolko | G3-T06 | najwęższy (1,2 m), czapka na bakier, jedyny czerwony szal `#B0302A`, torba na dokumenty na ukos |
+| mirosz | G3-T11 | najszerszy i najokrąglejszy, łysy, broda w węzeł, ślad po oderwanym naszyciu, atrament `#2A3A6A`, dwa toporki na plecach |
+| iskra | G3-T16 | gnomka 0,95 m, gogle z PIĘCIOMA soczewkami, rude włosy związane drutem, patyna `#3E6A62`, fioletowa bańka (tło zielone) |
+| drahomira | G3-T21 | sylwetka-kolumna 1,45 m, krótkie siwe włosy, szata do ziemi z pierścieniami fal, pięć kamertonów |
+| zarko | G3-T26 | szara skóra `#8A8580`, oczy-żar `#FF7A2A`, nagi tors w bliznach, rozbita obroża, młot z obsydianu — wzorzec Popielnych |
+| magda | G3-N01 | mała, zgarbiona, mleczne oczy, warstwy chust, pęk kluczy, laska |
+| popielni / Popielica / Popiela | G4-F01, F05, F08 | cechy ludu z karty Żarka; Popielica: łysa, korona z odłamków obsydianu; Popiela: kaptur zwiadowcy, blizny od piły na dłoniach |
+| odźwierny | G4-B07 | 3 m, czarny łupek bez spoin, żyły lśnitu `#6FF0FF`, twarz bez rysów, klucz-pierścień |
+| raróg | G4-R01 | czarny płomień z purpurowo-karmazynową obwódką, szkielet z czarnego złota z kajdanami, płachty popiołu w górę, ~20× wzrost krasnoluda (tło zielone) |
+
+## 5a. Najkrótsza ścieżka do M4 (kolejność na start)
+1. **G1-P01** Gostomir — tożsamość → **G1-P02, P03, P04** (części i twarze) → **G1-R01, R02** (portrety).
+2. **G1-P05, P06, P07, P09** (głowy, brody, dłonie) → **G1-P10** (nakrycia) → **G1-P12, P13** (hajer ♂/♀) i **G1-P28** (zastawny ♂).
+3. **G1-U01…U14** (trzej kandydaci na Ucznia Lampy: tożsamość, części, portrety 1/2) → **G1-W01…W03** (Dzierżko, świadek zawału) → **G1-S01, S02** (wilk) → **G1-E01, E04, E05** (narzędzia, ładunki, światła).
+4. **G1-I01** jako wzorzec ikon → pozostałe arkusze G1-I.
+5. Reszta G1 (P1) przed startem M4; G1-D… dopiero po decyzji „kod czy obraz”.
 
 ## 6. Checklista jakości obrazu (przed zapisaniem)
 - [ ] tło jednolite magenta (lub zielone, gdy prompt tak mówi), bez faktury, winiety i cieni; brak białych zakładek i obwódek
@@ -309,7 +330,7 @@ Priorytety: **P0** blokuje kamień milowy · **P1** potrzebne w kamieniu milowym
 Kolumna „obrazy” liczy obrazy zaakceptowane. Wiersze **DO DECYZJI** dotyczą rzeczy, które dziś robi kod (budowle, rekwizyty, UI, tła) —
 liczone osobno; generować dopiero po decyzji właściciela (albo jako koncept dla zespołu).
 
-### G1 — Pionowy wycinek M4 / samouczek (M4)
+### G1 — Pionowy wycinek M4 / samouczek · M4
 Gostomir jako postać gracza, role startowe ♂/♀, świadkowie zawału, wilki, narzędzia startowe, ikony wszystkiego z poziomów 0–1 (Podgórze, Wapienne Progi — produkcja do brązu).
 
 | id | co | format | obrazy | priorytet | plik |
@@ -352,15 +373,29 @@ Gostomir jako postać gracza, role startowe ♂/♀, świadkowie zawału, wilki,
 | G1-W06 | Ludmir — karta części B | karta części | 1 | P1 | [`G1-swiadkowie.md`](G1-swiadkowie.md) |
 | G1-W07 | Brat Cichosław (Strażnik) — karta tożsamości | karta tożsamości | 1 | P1 | [`G1-swiadkowie.md`](G1-swiadkowie.md) |
 | G1-W08 | Cichosław — karta części (jedna karta) | karta części | 1 | P1 | [`G1-swiadkowie.md`](G1-swiadkowie.md) |
-| G1-W09 | Świętosława Gostomirówna — karta tożsamości | karta tożsamości | 1 | P1 | [`G1-swiadkowie.md`](G1-swiadkowie.md) |
-| G1-W10 | Świętosława — karta części A | karta części | 1 | P1 | [`G1-swiadkowie.md`](G1-swiadkowie.md) |
-| G1-W11 | Świętosława — karta części B | karta części | 1 | P1 | [`G1-swiadkowie.md`](G1-swiadkowie.md) |
+| G1-U01 | Bogna Hajerówna (kandydatka na Ucznia Lampy) — karta tożsamości | karta tożsamości | 1 | P0 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U02 | Bogna Hajerówna (kandydatka na Ucznia Lampy) — karta części A | karta części | 1 | P0 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U03 | Bogna Hajerówna (kandydatka na Ucznia Lampy) — karta części B | karta części | 1 | P0 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U04 | Bogna Hajerówna (kandydatka na Ucznia Lampy) — portrety 1/2 | portrety (4) | 1 | P0 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U05 | Bogna Hajerówna (kandydatka na Ucznia Lampy) — portrety 2/2 | portrety (4) | 1 | P1 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U06 | Radosz z Ósmej (kandydat na Ucznia Lampy) — karta tożsamości | karta tożsamości | 1 | P0 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U07 | Radosz z Ósmej (kandydat na Ucznia Lampy) — karta części A | karta części | 1 | P0 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U08 | Radosz z Ósmej (kandydat na Ucznia Lampy) — karta części B | karta części | 1 | P0 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U09 | Radosz z Ósmej (kandydat na Ucznia Lampy) — portrety 1/2 | portrety (4) | 1 | P0 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U10 | Radosz z Ósmej (kandydat na Ucznia Lampy) — portrety 2/2 | portrety (4) | 1 | P1 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U11 | Wszebor, nowicjusz Chóru (kandydat na Ucznia Lampy) — karta tożsamości | karta tożsamości | 1 | P0 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U12 | Wszebor, nowicjusz Chóru (kandydat na Ucznia Lampy) — karta części A | karta części | 1 | P0 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U13 | Wszebor, nowicjusz Chóru (kandydat na Ucznia Lampy) — karta części B | karta części | 1 | P0 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U14 | Wszebor, nowicjusz Chóru (kandydat na Ucznia Lampy) — portrety 1/2 | portrety (4) | 1 | P0 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U15 | Wszebor, nowicjusz Chóru (kandydat na Ucznia Lampy) — portrety 2/2 | portrety (4) | 1 | P1 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U16 | Stary Warzyk (piwowar i kucharz wyprawy) — karta tożsamości | karta tożsamości | 1 | P1 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U17 | Warzyk — karta części (jedna karta) | karta części | 1 | P1 | [`G1-zaloga.md`](G1-zaloga.md) |
+| G1-U18 | Warzyk — portrety (4) | portrety (4) | 1 | P1 | [`G1-zaloga.md`](G1-zaloga.md) |
 | G1-R01 | Gostomir — portrety 1/2 (spokój, ciepło, śmiech, zmęczenie) | portrety (4) | 1 | P0 | [`G1-portrety.md`](G1-portrety.md) |
 | G1-R02 | Gostomir — portrety 2/2 (troska, rozkaz, wina, pożegnanie) | portrety (4) | 1 | P0 | [`G1-portrety.md`](G1-portrety.md) |
 | G1-R03 | Dzierżko — portrety 1/2 | portrety (4) | 1 | P0 | [`G1-portrety.md`](G1-portrety.md) |
 | G1-R04 | Ludmir — portrety 1/2 | portrety (4) | 1 | P1 | [`G1-portrety.md`](G1-portrety.md) |
 | G1-R05 | Cichosław — portrety (4) | portrety (4) | 1 | P1 | [`G1-portrety.md`](G1-portrety.md) |
-| G1-R06 | Świętosława — portrety 1/2 | portrety (4) | 1 | P1 | [`G1-portrety.md`](G1-portrety.md) |
 | G1-R07 | Załoga — 4 anonimowe portrety do szczeknięć | portrety (4) | 1 | P2 | [`G1-portrety.md`](G1-portrety.md) |
 | G1-E01 | Narzędzia robocze 1 (kilofy, siekiery, młoty, dłuto, szczypce) | karta części (narzędzia) | 1 | P0 | [`G1-ekwipunek.md`](G1-ekwipunek.md) |
 | G1-E02 | Narzędzia robocze 2 (kuchnia, pole, nauka, poszukiwanie) | karta części (narzędzia) | 1 | P1 | [`G1-ekwipunek.md`](G1-ekwipunek.md) |
@@ -378,7 +413,7 @@ Gostomir jako postać gracza, role startowe ♂/♀, świadkowie zawału, wilki,
 | G1-I06 | Przedmioty: narzędzia i światła | arkusz ikon (12) | 1 | P0 | [`G1-ikony.md`](G1-ikony.md) |
 | G1-I07 | Przedmioty: broń i ubiór | arkusz ikon (12) | 1 | P0 | [`G1-ikony.md`](G1-ikony.md) |
 | G1-I08 | Przedmioty: jedzenie, napoje, opatrunki | arkusz ikon (8) | 1 | P0 | [`G1-ikony.md`](G1-ikony.md) |
-| G1-I09 | Przedmioty fabularne samouczka | arkusz ikon (8) | 1 | P0 | [`G1-ikony.md`](G1-ikony.md) |
+| G1-I09 | Przedmioty fabularne samouczka | arkusz ikon (9) | 1 | P0 | [`G1-ikony.md`](G1-ikony.md) |
 | G1-D01 | Ognisko obozowe (Palenisko L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P2 | [`G1-decyzja.md`](G1-decyzja.md) |
 | G1-D02 | Skład skrzyń (Magazyn L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P2 | [`G1-decyzja.md`](G1-decyzja.md) |
 | G1-D03 | Legowiska (Kwatery L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P2 | [`G1-decyzja.md`](G1-decyzja.md) |
@@ -399,13 +434,365 @@ Gostomir jako postać gracza, role startowe ♂/♀, świadkowie zawału, wilki,
 | G1-D18 | Tło powierzchni: równina Nadrzecza i góra Kuźnica **(DO DECYZJI)** | tło (do decyzji) | 1 | P2 | [`G1-decyzja.md`](G1-decyzja.md) |
 | G1-K01 | Klucz nastroju: Podgórze i Wapienne Progi (referencja, nie do gry) *(referencja)* | ilustracja-referencja | 1 | P2 | [`G1-decyzja.md`](G1-decyzja.md) |
 
-**Licznik G1:** 65 obrazów do produkcji + 18 do decyzji (kod czy obraz) + 1 referencyjnych = **84**.
+**Licznik G1:** 79 obrazów do produkcji + 18 do decyzji (kod czy obraz) + 1 referencyjne = **98**.
+
+### G2 — Akty I–II i ich biomy · M5 (część 1)
+Reszta Podgórza i Progów (zwierzyna, nietoperze, gobliny, bossowie Aktu I), Granitowe Korzenie i Grzybowe Groty (stworzenia, bossowie Aktu II), frakcje w tłumie (Korzenni, Waga, Chór, gnomy), sprzęt i ikony poziomów 2–3.
+
+| id | co | format | obrazy | priorytet | plik |
+|---|---|---|---|---|---|
+| G2-F01 | Korzenni ♂ (myśliwy) — karta tożsamości | karta tożsamości | 1 | P1 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F02 | Korzenni ♂ — karta części | karta części | 1 | P1 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F03 | Korzenni ♀ (zielarka) — karta tożsamości | karta tożsamości | 1 | P1 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F04 | Korzenni ♀ — karta części | karta części | 1 | P1 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F05 | Korzenni — głowy (6) i druid w tłumie | karta części (głowy + strój) | 1 | P2 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F06 | Bractwo Wagi: kupiec ♂ — strój | karta części (strój) | 1 | P1 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F07 | Bractwo Wagi: kupcowa ♀ — strój | karta części (strój) | 1 | P2 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F08 | Bractwo Wagi: najemnik / windykator ♂ — strój | karta części (strój) | 1 | P1 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F09 | Bractwo Wagi: najemniczka ♀ — strój | karta części (strój) | 1 | P2 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F10 | Bractwo Wagi: sztygar (nadzorca) — strój | karta części (strój) | 1 | P2 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F11 | Nakrycia głowy 2 (Waga, pompiarz, hełmy poziomów 1–2, maska z filtrem) | karta części (nakrycia) | 1 | P1 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F12 | Chór Głębi: śpiewak ♂ — strój | karta części (strój) | 1 | P1 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F13 | Chór Głębi: śpiewaczka ♀ — strój | karta części (strój) | 1 | P2 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F14 | Pompiarz ♂ — strój (Granitowe Korzenie) | karta części (strój) | 1 | P1 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F15 | Pompiarka ♀ — strój | karta części (strój) | 1 | P2 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F16 | Gnomy: gnom ♂ — karta tożsamości | karta tożsamości | 1 | P1 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F17 | Gnomy: gnom ♂ — karta części | karta części | 1 | P1 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F18 | Gnomy: gnomka ♀ — karta tożsamości i części | karta części | 1 | P2 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F19 | Gnomy: głowy (8) | karta części (głowy) | 1 | P2 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F20 | Gnomy: narzędzia i plecaki | karta części (narzędzia) | 1 | P2 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F21 | Gobliny: rabuś — karta tożsamości | karta tożsamości | 1 | P1 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F22 | Gobliny: rabuś — karta części | karta części | 1 | P1 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-F23 | Gobliny: kopacz — karta części (wariant) | karta części | 1 | P2 | [`G2-frakcje.md`](G2-frakcje.md) |
+| G2-N01 | Gniewko Zastaw (nadsztygar Wagi) — karta tożsamości | karta tożsamości | 1 | P1 | [`G2-npc.md`](G2-npc.md) |
+| G2-N02 | Gniewko — karta części | karta części | 1 | P1 | [`G2-npc.md`](G2-npc.md) |
+| G2-N03 | Gniewko — portrety (4) | portrety (4) | 1 | P1 | [`G2-npc.md`](G2-npc.md) |
+| G2-S01 | Dzik — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S02 | Dzik — karta części | karta części stworzenia | 1 | P1 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S03 | Jeleń — karta wzorcowa | karta wzorcowa stworzenia | 1 | P2 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S04 | Jeleń — karta części | karta części stworzenia | 1 | P2 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S05 | Nietoperz jaskiniowy — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S06 | Nietoperz jaskiniowy — karta części | karta części stworzenia | 1 | P1 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S07 | Szczur skalny — karta wzorcowa | karta wzorcowa stworzenia | 1 | P2 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S08 | Szczur skalny — karta części | karta części stworzenia | 1 | P2 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S09 | Pełzacz jaskiniowy — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S10 | Pełzacz jaskiniowy — karta części | karta części stworzenia | 1 | P1 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S11 | Olbrzymi kret — karta wzorcowa | karta wzorcowa stworzenia | 1 | P2 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S12 | Olbrzymi kret — karta części | karta części stworzenia | 1 | P2 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S13 | Ślepiec — karta wzorcowa | karta wzorcowa stworzenia | 1 | P2 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S14 | Ślepiec — karta części | karta części stworzenia | 1 | P2 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S15 | Olbrzymi pająk — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S16 | Olbrzymi pająk — karta części | karta części stworzenia | 1 | P1 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S17 | Grzybnik — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S18 | Grzybnik — karta części | karta części stworzenia | 1 | P1 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S19 | Śluzowiec — karta wzorcowa | karta wzorcowa stworzenia | 1 | P2 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-S20 | Śluzowiec — karta części | karta części stworzenia | 1 | P2 | [`G2-stworzenia.md`](G2-stworzenia.md) |
+| G2-B01 | Wilczy Herszt (boss Podgórza) — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G2-bossowie.md`](G2-bossowie.md) |
+| G2-B02 | Wilczy Herszt (boss Podgórza) — karta części | karta części stworzenia | 1 | P1 | [`G2-bossowie.md`](G2-bossowie.md) |
+| G2-B03 | Królowa Nietoperzy (boss Progów) — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G2-bossowie.md`](G2-bossowie.md) |
+| G2-B04 | Królowa Nietoperzy (boss Progów) — karta części | karta części stworzenia | 1 | P1 | [`G2-bossowie.md`](G2-bossowie.md) |
+| G2-B05 | Matka Pełzaczy (boss Korzeni) — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G2-bossowie.md`](G2-bossowie.md) |
+| G2-B06 | Matka Pełzaczy (boss Korzeni) — karta części | karta części stworzenia | 1 | P1 | [`G2-bossowie.md`](G2-bossowie.md) |
+| G2-B07 | Królowa Pajęczyn (boss Grot) — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G2-bossowie.md`](G2-bossowie.md) |
+| G2-B08 | Królowa Pajęczyn (boss Grot) — karta części | karta części stworzenia | 1 | P1 | [`G2-bossowie.md`](G2-bossowie.md) |
+| G2-E01 | Narzędzia poziomów 2–3 | karta części (narzędzia) | 1 | P1 | [`G2-ekwipunek.md`](G2-ekwipunek.md) |
+| G2-E02 | Broń poziomów 2–3 | karta części (broń) | 1 | P1 | [`G2-ekwipunek.md`](G2-ekwipunek.md) |
+| G2-E03 | Kamizela chitynowa — strój | karta części (strój) | 1 | P2 | [`G2-ekwipunek.md`](G2-ekwipunek.md) |
+| G2-E04 | Kolczuga — strój | karta części (strój) | 1 | P1 | [`G2-ekwipunek.md`](G2-ekwipunek.md) |
+| G2-E05 | Dodatki: buty okute, raki, rękawice kowalskie, plecak z ramą, futrzany płaszcz | karta części | 1 | P2 | [`G2-ekwipunek.md`](G2-ekwipunek.md) |
+| G2-I01 | Surowce i dropy Korzeni i Grot 1/2 | arkusz ikon (9) | 1 | P1 | [`G2-ikony.md`](G2-ikony.md) |
+| G2-I02 | Dropy Grot 2/2 i trofea bossów Aktów I–II | arkusz ikon (10) | 1 | P1 | [`G2-ikony.md`](G2-ikony.md) |
+| G2-I03 | Materiały poziomu 2 (1/2) | arkusz ikon (9) | 1 | P1 | [`G2-ikony.md`](G2-ikony.md) |
+| G2-I04 | Materiały poziomu 2 (2/2) | arkusz ikon (8) | 1 | P1 | [`G2-ikony.md`](G2-ikony.md) |
+| G2-I05 | Materiały poziomu 3 | arkusz ikon (8) | 1 | P1 | [`G2-ikony.md`](G2-ikony.md) |
+| G2-I06 | Przedmioty poziomów 2–3: narzędzia i sprzęt | arkusz ikon (9) | 1 | P1 | [`G2-ikony.md`](G2-ikony.md) |
+| G2-I07 | Przedmioty poziomów 2–3: broń i pancerz | arkusz ikon (8) | 1 | P1 | [`G2-ikony.md`](G2-ikony.md) |
+| G2-I08 | Przedmioty poziomów 2–3: odzież, pierścień, jedzenie, mikstury | arkusz ikon (8) | 1 | P1 | [`G2-ikony.md`](G2-ikony.md) |
+| G2-D01 | Ława kamieniarska (masonry L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D02 | Kowadło (forge L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D03 | Warsztat rzemieślnika (workshop L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D04 | Zielarnia (alchemy L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D05 | Ćwiczebnia (barracks L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D06 | Balista (defense_tower L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D07 | Pompa ręczna (pump_station L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D08 | Koło wodne (power_plant L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D09 | Kołowrót linowy (lift L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D10 | Zajezdnia (rail_depot L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D11 | Posłanie zielarza (infirmary L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D12 | Szynk (tavern L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D13 | Szlifiernia (jeweler L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D14 | Kołowrót wiertniczy (drill_rig L1) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D15 | Kamienne Palenisko (hearth L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D16 | Kamienny skład (storehouse L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D17 | Izby (quarters L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D18 | Kuchnia (kitchen L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D19 | Browar (brewery L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D20 | Grzybnia (farm L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D21 | Stolarnia (carpentry L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D22 | Kamieniarnia (masonry L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D23 | Wapiennik (kiln L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D24 | Wielki piec (smelter L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D25 | Kuźnia (forge L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D26 | Pracownia mechanizmów (workshop L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D27 | Laboratorium (alchemy L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D28 | Biblioteka (lore_hall L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D29 | Koszary (barracks L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D30 | Balista powtarzalna (defense_tower L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D31 | Pompa tłokowa (pump_station L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D32 | Maszyna parowa (power_plant L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D33 | Winda zębata (lift L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D34 | Stacja z dźwigiem (rail_depot L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D35 | Lecznica (infirmary L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D36 | Karczma (tavern L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D37 | Pracownia jubilerska (jeweler L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D38 | Wiertło parowe (drill_rig L2) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D39 | Infrastruktura poziomów 1–3 (1/2) **(DO DECYZJI)** | rekwizyty (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-D40 | Infrastruktura poziomów 1–3 (2/2) **(DO DECYZJI)** | rekwizyty (do decyzji) | 1 | P3 | [`G2-decyzja.md`](G2-decyzja.md) |
+| G2-K01 | Klucz nastroju: Granitowe Korzenie i Grzybowe Groty (referencja) *(referencja)* | ilustracja-referencja | 1 | P2 | [`G2-decyzja.md`](G2-decyzja.md) |
+
+**Licznik G2:** 67 obrazów do produkcji + 40 do decyzji (kod czy obraz) + 1 referencyjne = **108**.
+
+### G3 — Towarzysze i drużyna · M6
+Pozostali towarzysze (pełne karty), drugie zestawy portretów, formy druidzkie Wilgi, postacie drugoplanowe misji lojalnościowych.
+
+| id | co | format | obrazy | priorytet | plik |
+|---|---|---|---|---|---|
+| G3-S01 | Świętosława Gostomirówna — karta tożsamości | karta tożsamości | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-S02 | Świętosława — karta części A | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-S03 | Świętosława — karta części B | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-S04 | Świętosława — portrety 1/2 | portrety (4) | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T01 | Wilga z Kręgu Korzeni — karta tożsamości | karta tożsamości | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T02 | Wilga z Kręgu Korzeni — karta części A | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T03 | Wilga z Kręgu Korzeni — karta części B | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T04 | Wilga z Kręgu Korzeni — portrety 1/2 | portrety (4) | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T05 | Wilga z Kręgu Korzeni — portrety 2/2 | portrety (4) | 1 | P1 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T06 | Bolko Ćwik — karta tożsamości | karta tożsamości | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T07 | Bolko Ćwik — karta części A | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T08 | Bolko Ćwik — karta części B | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T09 | Bolko Ćwik — portrety 1/2 | portrety (4) | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T10 | Bolko Ćwik — portrety 2/2 | portrety (4) | 1 | P1 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T11 | Mirosz zwany Kaligrafem — karta tożsamości | karta tożsamości | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T12 | Mirosz zwany Kaligrafem — karta części A | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T13 | Mirosz zwany Kaligrafem — karta części B | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T14 | Mirosz zwany Kaligrafem — portrety 1/2 | portrety (4) | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T15 | Mirosz zwany Kaligrafem — portrety 2/2 | portrety (4) | 1 | P1 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T16 | Iskra Zębatka — karta tożsamości | karta tożsamości | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T17 | Iskra Zębatka — karta części A | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T18 | Iskra Zębatka — karta części B | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T19 | Iskra Zębatka — portrety 1/2 | portrety (4) | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T20 | Iskra Zębatka — portrety 2/2 | portrety (4) | 1 | P1 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T21 | Drahomira z Chóru Głębi — karta tożsamości | karta tożsamości | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T22 | Drahomira z Chóru Głębi — karta części A | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T23 | Drahomira z Chóru Głębi — karta części B | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T24 | Drahomira z Chóru Głębi — portrety 1/2 | portrety (4) | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T25 | Drahomira z Chóru Głębi — portrety 2/2 | portrety (4) | 1 | P1 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T26 | Żarko z Popielnych — karta tożsamości | karta tożsamości | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T27 | Żarko z Popielnych — karta części A | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T28 | Żarko z Popielnych — karta części B | karta części | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T29 | Żarko z Popielnych — portrety 1/2 | portrety (4) | 1 | P0 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T30 | Żarko z Popielnych — portrety 2/2 | portrety (4) | 1 | P1 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T31 | Dzierżko Tarczownik — portrety 2/2 | portrety (4) | 1 | P1 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T32 | Ludmir Kruszec — portrety 2/2 | portrety (4) | 1 | P1 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-T33 | Świętosława Gostomirówna — portrety 2/2 | portrety (4) | 1 | P1 | [`G3-druzyna.md`](G3-druzyna.md) |
+| G3-W01 | Wilga: forma — Niedźwiedź (karta wzorcowa) | karta wzorcowa stworzenia | 1 | P1 | [`G3-formy.md`](G3-formy.md) |
+| G3-W02 | Wilga: forma — Niedźwiedź (karta części) | karta części stworzenia | 1 | P1 | [`G3-formy.md`](G3-formy.md) |
+| G3-W03 | Wilga: forma — Kret (karta wzorcowa) | karta wzorcowa stworzenia | 1 | P1 | [`G3-formy.md`](G3-formy.md) |
+| G3-W04 | Wilga: forma — Kret (karta części) | karta części stworzenia | 1 | P1 | [`G3-formy.md`](G3-formy.md) |
+| G3-W05 | Wilga: forma — Nietoperz (karta wzorcowa) | karta wzorcowa stworzenia | 1 | P1 | [`G3-formy.md`](G3-formy.md) |
+| G3-W06 | Wilga: forma — Nietoperz (karta części) | karta części stworzenia | 1 | P1 | [`G3-formy.md`](G3-formy.md) |
+| G3-W07 | Wilga: forma — Salamandra (karta wzorcowa) | karta wzorcowa stworzenia | 1 | P1 | [`G3-formy.md`](G3-formy.md) |
+| G3-W08 | Wilga: forma — Salamandra (karta części) | karta części stworzenia | 1 | P1 | [`G3-formy.md`](G3-formy.md) |
+| G3-W09 | Przemiana druidzka — elementy efektu | karta części (efekt) | 1 | P2 | [`G3-formy.md`](G3-formy.md) |
+| G3-N01 | Ślepa Magda — karta tożsamości | karta tożsamości | 1 | P1 | [`G3-npc.md`](G3-npc.md) |
+| G3-N02 | Ślepa Magda — karta części | karta części | 1 | P1 | [`G3-npc.md`](G3-npc.md) |
+| G3-N03 | Ślepa Magda — portrety (4) | portrety (4) | 1 | P1 | [`G3-npc.md`](G3-npc.md) |
+| G3-N04 | Stary Bór w formie niedźwiedzia — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G3-npc.md`](G3-npc.md) |
+| G3-N05 | Stary Bór — karta części | karta części stworzenia | 1 | P1 | [`G3-npc.md`](G3-npc.md) |
+| G3-N06 | Stary Bór jako druid (portret z pamięci, Krążek) | portrety (4) | 1 | P2 | [`G3-npc.md`](G3-npc.md) |
+
+**Licznik G3:** 52 obrazów do produkcji + 0 do decyzji (kod czy obraz) + 0 referencyjne = **52**.
+
+### G4 — Głębokie biomy, bossowie, Raróg · M5 (część 2) + M6
+Zatopione i Kryształowe Głębie, Pas Magmy, Prastare Głębiny, Serce Góry: stworzenia, bossowie, Odźwierny, Popielni, Raróg; sprzęt i ikony poziomów 4–8.
+
+| id | co | format | obrazy | priorytet | plik |
+|---|---|---|---|---|---|
+| G4-F01 | Popielni ♂ (górnik żarytu) — karta tożsamości | karta tożsamości | 1 | P1 | [`G4-ludy.md`](G4-ludy.md) |
+| G4-F02 | Popielni ♂ — karta części | karta części | 1 | P1 | [`G4-ludy.md`](G4-ludy.md) |
+| G4-F03 | Popielni ♀ — karta tożsamości i części | karta części | 1 | P2 | [`G4-ludy.md`](G4-ludy.md) |
+| G4-F04 | Popielni — głowy (6) i kapłan Żaru | karta części (głowy + strój) | 1 | P2 | [`G4-ludy.md`](G4-ludy.md) |
+| G4-F05 | Matka Popielica — karta tożsamości | karta tożsamości | 1 | P1 | [`G4-ludy.md`](G4-ludy.md) |
+| G4-F06 | Matka Popielica — karta części i portrety | karta części | 1 | P1 | [`G4-ludy.md`](G4-ludy.md) |
+| G4-F07 | Matka Popielica — portrety (4) | portrety (4) | 1 | P1 | [`G4-ludy.md`](G4-ludy.md) |
+| G4-F08 | Popiela — karta tożsamości | karta tożsamości | 1 | P1 | [`G4-ludy.md`](G4-ludy.md) |
+| G4-F09 | Popiela — karta części | karta części | 1 | P1 | [`G4-ludy.md`](G4-ludy.md) |
+| G4-F10 | Popiela — portrety (4) | portrety (4) | 1 | P1 | [`G4-ludy.md`](G4-ludy.md) |
+| G4-F11 | Poseł księcia Nadrzecza (człowiek) — karta tożsamości | karta tożsamości | 1 | P2 | [`G4-ludy.md`](G4-ludy.md) |
+| G4-F12 | Poseł Nadrzecza — karta części i portrety | karta części | 1 | P2 | [`G4-ludy.md`](G4-ludy.md) |
+| G4-F13 | Ciszomir — echo głosu w pieczęci (portret widmowy) | portrety (4) | 1 | P2 | [`G4-ludy.md`](G4-ludy.md) |
+| G4-S01 | Węgorz głębinowy — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S02 | Węgorz głębinowy — karta części | karta części stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S03 | Topielec — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S04 | Topielec — karta części | karta części stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S05 | Krab skalny — karta wzorcowa | karta wzorcowa stworzenia | 1 | P2 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S06 | Krab skalny — karta części | karta części stworzenia | 1 | P2 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S07 | Golem kryształowy — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S08 | Golem kryształowy — karta części | karta części stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S09 | Mroźna ćma — karta wzorcowa | karta wzorcowa stworzenia | 1 | P2 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S10 | Mroźna ćma — karta części | karta części stworzenia | 1 | P2 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S11 | Troll jaskiniowy — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S12 | Troll jaskiniowy — karta części | karta części stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S13 | Salamandra — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S14 | Salamandra — karta części | karta części stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S15 | Ognisty chochlik — karta wzorcowa | karta wzorcowa stworzenia | 1 | P2 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S16 | Ognisty chochlik — karta części | karta części stworzenia | 1 | P2 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S17 | Robak magmowy — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S18 | Robak magmowy — karta części | karta części stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S19 | Upiór — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S20 | Upiór — karta części | karta części stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S21 | Prastary konstrukt — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S22 | Prastary konstrukt — karta części | karta części stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S23 | Cieniostwór — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-S24 | Cieniostwór — karta części | karta części stworzenia | 1 | P1 | [`G4-stworzenia.md`](G4-stworzenia.md) |
+| G4-B01 | Lewiatan Jeziora — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G4-bossowie.md`](G4-bossowie.md) |
+| G4-B02 | Lewiatan Jeziora — karta części | karta części stworzenia | 1 | P1 | [`G4-bossowie.md`](G4-bossowie.md) |
+| G4-B03 | Kryształowy Kolos — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G4-bossowie.md`](G4-bossowie.md) |
+| G4-B04 | Kryształowy Kolos — karta części | karta części stworzenia | 1 | P1 | [`G4-bossowie.md`](G4-bossowie.md) |
+| G4-B05 | Pradawny Robak Magmowy — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G4-bossowie.md`](G4-bossowie.md) |
+| G4-B06 | Pradawny Robak Magmowy — karta części | karta części stworzenia | 1 | P1 | [`G4-bossowie.md`](G4-bossowie.md) |
+| G4-B07 | Odźwierny (Strażnik Ruin, ostatni Ociosany) — karta wzorcowa | karta wzorcowa stworzenia | 1 | P1 | [`G4-bossowie.md`](G4-bossowie.md) |
+| G4-B08 | Odźwierny (Strażnik Ruin, ostatni Ociosany) — karta części | karta części stworzenia | 1 | P1 | [`G4-bossowie.md`](G4-bossowie.md) |
+| G4-B09 | Odźwierny — portrety (4) | portrety (4) | 1 | P1 | [`G4-bossowie.md`](G4-bossowie.md) |
+| G4-R01 | Raróg — karta wzorcowa (skala vs krasnolud) | karta wzorcowa | 1 | P0 | [`G4-rarog.md`](G4-rarog.md) |
+| G4-R02 | Raróg — karta części A (głowa, tułów, kajdany) | karta części | 1 | P0 | [`G4-rarog.md`](G4-rarog.md) |
+| G4-R03 | Raróg — karta części B (ramiona, dłonie, płachty popiołu) | karta części | 1 | P0 | [`G4-rarog.md`](G4-rarog.md) |
+| G4-R04 | Czarny płomień — elementy efektu | karta części (efekt) | 1 | P1 | [`G4-rarog.md`](G4-rarog.md) |
+| G4-R05 | Raróg — trzy fazy walki (ilustracja kluczowa) | ilustracja | 1 | P2 | [`G4-rarog.md`](G4-rarog.md) |
+| G4-E01 | Nakrycia głowy 3 (nurek, mróz, żar, adamant, kryształowy filtr) | karta części (nakrycia) | 1 | P1 | [`G4-ekwipunek.md`](G4-ekwipunek.md) |
+| G4-E02 | Zbroja płytowa — strój | karta części (strój) | 1 | P1 | [`G4-ekwipunek.md`](G4-ekwipunek.md) |
+| G4-E03 | Zbroja adamantowa — strój | karta części (strój) | 1 | P2 | [`G4-ekwipunek.md`](G4-ekwipunek.md) |
+| G4-E04 | Strój ze skóry węgorza (nurek) — strój | karta części (strój) | 1 | P1 | [`G4-ekwipunek.md`](G4-ekwipunek.md) |
+| G4-E05 | Ocieplany kubrak i pancerz z rdzeniem mrozu — stroje | karta części (strój) | 1 | P1 | [`G4-ekwipunek.md`](G4-ekwipunek.md) |
+| G4-E06 | Szata z łuski salamandry — strój | karta części (strój) | 1 | P1 | [`G4-ekwipunek.md`](G4-ekwipunek.md) |
+| G4-E07 | Narzędzia i światła poziomów 4–7 | karta części (narzędzia) | 1 | P1 | [`G4-ekwipunek.md`](G4-ekwipunek.md) |
+| G4-E08 | Broń poziomów 4–7 | karta części (broń) | 1 | P1 | [`G4-ekwipunek.md`](G4-ekwipunek.md) |
+| G4-E09 | Plecy i ozdoby: nosidło parowe, płaszcz run, amulety | karta części | 1 | P2 | [`G4-ekwipunek.md`](G4-ekwipunek.md) |
+| G4-I01 | Surowce głębin 1/2 (sól, kruszce, klejnoty) | arkusz ikon (9) | 1 | P1 | [`G4-ikony.md`](G4-ikony.md) |
+| G4-I02 | Surowce głębin 2/2 i dropy Zatopionych | arkusz ikon (8) | 1 | P1 | [`G4-ikony.md`](G4-ikony.md) |
+| G4-I03 | Dropy Kryształowych, Magmy i Prastarych | arkusz ikon (9) | 1 | P1 | [`G4-ikony.md`](G4-ikony.md) |
+| G4-I04 | Dropy prastare i trofea bossów głębin | arkusz ikon (8) | 1 | P1 | [`G4-ikony.md`](G4-ikony.md) |
+| G4-I05 | Materiały poziomu 4 | arkusz ikon (8) | 1 | P1 | [`G4-ikony.md`](G4-ikony.md) |
+| G4-I06 | Materiały poziomu 5 | arkusz ikon (9) | 1 | P1 | [`G4-ikony.md`](G4-ikony.md) |
+| G4-I07 | Materiały poziomu 6 i Klucz Serca | arkusz ikon (8) | 1 | P1 | [`G4-ikony.md`](G4-ikony.md) |
+| G4-I08 | Materiały poziomu 7 i Wielki Krążek | arkusz ikon (8) | 1 | P1 | [`G4-ikony.md`](G4-ikony.md) |
+| G4-I09 | Przedmioty poziomu 4 | arkusz ikon (8) | 1 | P1 | [`G4-ikony.md`](G4-ikony.md) |
+| G4-I10 | Przedmioty poziomu 5 | arkusz ikon (12) | 1 | P1 | [`G4-ikony.md`](G4-ikony.md) |
+| G4-I11 | Przedmioty poziomu 6 | arkusz ikon (8) | 1 | P1 | [`G4-ikony.md`](G4-ikony.md) |
+| G4-I12 | Przedmioty poziomu 7 | arkusz ikon (10) | 1 | P1 | [`G4-ikony.md`](G4-ikony.md) |
+| G4-D01 | Wielkie Palenisko (hearth L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D02 | Skarbiec (storehouse L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D03 | Komnaty (quarters L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D04 | Wielka kuchnia (kitchen L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D05 | Browar mistrzowski (brewery L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D06 | Ogród świetlny (farm L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D07 | Tartak parowy (carpentry L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D08 | Szlifiernia mistrzowska (masonry L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D09 | Huta szkła (kiln L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D10 | Kuźnia magmowa (smelter L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D11 | Kuźnia mistrzowska (forge L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D12 | Fabryka parowa (workshop L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D13 | Laboratorium eteryczne (alchemy L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D14 | Archiwum (lore_hall L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D15 | Sala bohaterów (barracks L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D16 | Działo runiczne (defense_tower L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D17 | Pompa parowa (pump_station L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D18 | Turbina magmowa (power_plant L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D19 | Winda parowa (lift L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D20 | Parowa kolejka (rail_depot L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D21 | Sanktuarium (infirmary L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D22 | Biesiadna sala (tavern L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D23 | Runiczny jubiler (jeweler L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D24 | Wiertło magmowe (drill_rig L3) **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D25 | Infrastruktura głębin (poziomy 4–7) **(DO DECYZJI)** | rekwizyty (do decyzji) | 1 | P3 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D26 | Lokacja fabularna: Gardziel — pionowa rozpadlina z czerwonym pulsem **(DO DECYZJI)** | lokacja (do decyzji) | 1 | P2 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D27 | Lokacja fabularna: Słupy Akordów **(DO DECYZJI)** | lokacja (do decyzji) | 1 | P2 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D28 | Lokacja fabularna: Pierwsza Pieczęć **(DO DECYZJI)** | lokacja (do decyzji) | 1 | P2 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D29 | Lokacja fabularna: Zatopione Archiwum **(DO DECYZJI)** | lokacja (do decyzji) | 1 | P2 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D30 | Lokacja fabularna: Kopuła Popielnych **(DO DECYZJI)** | lokacja (do decyzji) | 1 | P2 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D31 | Lokacja fabularna: Brama Popiołu **(DO DECYZJI)** | lokacja (do decyzji) | 1 | P2 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D32 | Lokacja fabularna: Kuźnia Przemiany i popielne posągi **(DO DECYZJI)** | lokacja (do decyzji) | 1 | P2 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-D33 | Lokacja fabularna: Brama Serca i Kowadło Serca **(DO DECYZJI)** | lokacja (do decyzji) | 1 | P2 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-K34 | Klucz nastroju: Zatopione Głębie (referencja) *(referencja)* | ilustracja-referencja | 1 | P2 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-K35 | Klucz nastroju: Kryształowe Głębie (referencja) *(referencja)* | ilustracja-referencja | 1 | P2 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-K36 | Klucz nastroju: Pas Magmy (referencja) *(referencja)* | ilustracja-referencja | 1 | P2 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-K37 | Klucz nastroju: Prastare Głębiny (referencja) *(referencja)* | ilustracja-referencja | 1 | P2 | [`G4-decyzja.md`](G4-decyzja.md) |
+| G4-K38 | Klucz nastroju: Serce Góry (referencja) *(referencja)* | ilustracja-referencja | 1 | P2 | [`G4-decyzja.md`](G4-decyzja.md) |
+
+**Licznik G4:** 72 obrazów do produkcji + 33 do decyzji (kod czy obraz) + 5 referencyjne = **110**.
+
+### G5 — Reszta i dekoracje · M5–M7
+Wielkie Dzieła i sale fabularne (do decyzji), pełny interfejs (do decyzji), ilustracje fabularne (wizje Krążków Pamięci, ekrany aktów, zakończenia, epilog), menu, ikona aplikacji i materiały premierowe. (Budowle L2 są w G2, L3 w G4 — przy biomach, w których się odblokowują.)
+
+| id | co | format | obrazy | priorytet | plik |
+|---|---|---|---|---|---|
+| G5-D01 | Wielkie Dzieło: Posąg Przodka **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D02 | Wielkie Dzieło: Wielka Brama **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D03 | Wielkie Dzieło: Sala Tysiąca Kufli **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D04 | Wielkie Dzieło: Most nad Otchłanią **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D05 | Wielkie Dzieło: Archiwum Wieków **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D06 | Wielkie Dzieło: Kryształowa Kopuła **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D07 | Wielkie Dzieło: Gwiezdna Kuźnia **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D08 | Wielkie Dzieło: Latarnia Głębin **(DO DECYZJI)** | budowla (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D09 | Krążnica (sala Krążków Królewskich) **(DO DECYZJI)** | lokacja / rekwizyt (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D10 | Sala Tronowa **(DO DECYZJI)** | lokacja / rekwizyt (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D11 | Pracownia Wynalazków (gnomy) **(DO DECYZJI)** | lokacja / rekwizyt (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D12 | Ściana Szychty **(DO DECYZJI)** | lokacja / rekwizyt (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D13 | Kapliczka Skarbnika i kaplica solna **(DO DECYZJI)** | lokacja / rekwizyt (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D14 | Osadnik na odpadach huty **(DO DECYZJI)** | lokacja / rekwizyt (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-D15 | Święto Lampy — dekoracje **(DO DECYZJI)** | lokacja / rekwizyt (do decyzji) | 1 | P3 | [`G5-budowle.md`](G5-budowle.md) |
+| G5-U01 | UI: Herby frakcji i ludów **(DO DECYZJI)** | UI (do decyzji) | 1 | P3 | [`G5-ui.md`](G5-ui.md) |
+| G5-U02 | UI: Mierniki fabularne **(DO DECYZJI)** | UI (do decyzji) | 1 | P3 | [`G5-ui.md`](G5-ui.md) |
+| G5-U03 | UI: Zagrożenia biomów 1/2 **(DO DECYZJI)** | UI (do decyzji) | 1 | P3 | [`G5-ui.md`](G5-ui.md) |
+| G5-U04 | UI: Zagrożenia biomów 2/2 **(DO DECYZJI)** | UI (do decyzji) | 1 | P3 | [`G5-ui.md`](G5-ui.md) |
+| G5-U05 | UI: Kategorie budowli i stany badań **(DO DECYZJI)** | UI (do decyzji) | 1 | P3 | [`G5-ui.md`](G5-ui.md) |
+| G5-U06 | UI: Statusy postaci **(DO DECYZJI)** | UI (do decyzji) | 1 | P3 | [`G5-ui.md`](G5-ui.md) |
+| G5-U07 | UI: Role finału i zakończenia **(DO DECYZJI)** | UI (do decyzji) | 1 | P3 | [`G5-ui.md`](G5-ui.md) |
+| G5-U08 | UI: Herby biomów **(DO DECYZJI)** | UI (do decyzji) | 1 | P3 | [`G5-ui.md`](G5-ui.md) |
+| G5-U09 | UI: Znaki mapy mierniczego **(DO DECYZJI)** | UI (do decyzji) | 1 | P3 | [`G5-ui.md`](G5-ui.md) |
+| G5-U10 | UI: Bóstwa Panteonu i rodzaje Krążków **(DO DECYZJI)** | UI (do decyzji) | 1 | P3 | [`G5-ui.md`](G5-ui.md) |
+| G5-U11 | UI: Kursory i wskaźniki **(DO DECYZJI)** | UI (do decyzji) | 1 | P3 | [`G5-ui.md`](G5-ui.md) |
+| G5-I01 | Ilustracja główna (key art) | ilustracja | 1 | P2 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I02 | Tło menu głównego | ilustracja | 1 | P2 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I03 | Ekran ładowania: Akt I „Powrót” | ilustracja | 1 | P3 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I04 | Ekran ładowania: Akt II „Pieczęć” | ilustracja | 1 | P3 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I05 | Ekran ładowania: Akt III „Pamięć” | ilustracja | 1 | P3 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I06 | Ekran ładowania: Akt IV „Popiół” | ilustracja | 1 | P3 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I07 | Ekran ładowania: Akt V „Serce” | ilustracja | 1 | P3 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I08 | Wizja Krążka: Noc Czarnego Płomienia | ilustracja | 1 | P2 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I09 | Wizja Krążka: Wielkie Zgaśnięcie | ilustracja | 1 | P2 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I10 | Wizja Krążka: Pierwszy Wybór | ilustracja | 1 | P2 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I11 | Wizja Krążka: budowa maszyny-góry | ilustracja | 1 | P3 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I12 | Wizja Krążka: katastrofa Szkłodołu | ilustracja | 1 | P3 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I13 | Wizja Krążka: wygnanie | ilustracja | 1 | P3 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I14 | Wizja Krążka: Krążek Gostomira — spowiedź | ilustracja | 1 | P2 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I15 | Zakończenie „Kołysanka” | ilustracja | 1 | P2 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I16 | Zakończenie „Zgaszenie” | ilustracja | 1 | P2 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I17 | Zakończenie „Korona Żaru” | ilustracja | 1 | P2 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I18 | Plansza epilogu: los towarzysza (szablon) | ilustracja | 1 | P3 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I19 | Ikona aplikacji (Windows, macOS, Android) | ilustracja | 1 | P2 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+| G5-I20 | Baner instalatora i strony demo | ilustracja | 1 | P3 | [`G5-ilustracje.md`](G5-ilustracje.md) |
+
+**Licznik G5:** 20 obrazów do produkcji + 26 do decyzji (kod czy obraz) + 0 referencyjne = **46**.
 
 ## 8. Liczniki łącznie
 | Grupa | Nazwa | Kamień milowy | pozycji | do produkcji | do decyzji | referencje | razem |
 |---|---|---|---|---|---|---|---|
-| G1 | Pionowy wycinek M4 / samouczek | M4 | 84 | 65 | 18 | 1 | 84 |
-| **Σ** | | | 84 | **65** | **18** | **1** | **84** |
+| G1 | Pionowy wycinek M4 / samouczek | M4 | 98 | 79 | 18 | 1 | 98 |
+| G2 | Akty I–II i ich biomy | M5 (część 1) | 108 | 67 | 40 | 1 | 108 |
+| G3 | Towarzysze i drużyna | M6 | 52 | 52 | 0 | 0 | 52 |
+| G4 | Głębokie biomy, bossowie, Raróg | M5 (część 2) + M6 | 110 | 72 | 33 | 5 | 110 |
+| G5 | Reszta i dekoracje | M5–M7 | 46 | 20 | 26 | 0 | 46 |
+| **Σ** | | | 414 | **290** | **117** | **7** | **414** |
 
 Pokrycie danych z `src/content/` (ikony): każdy surowiec, drop, trofeum, materiał i przedmiot ma dokładnie jedno miejsce w arkuszach ikon
 (sprawdzane skryptem generatora katalogu przy każdej zmianie); przedmioty noszone mają dodatkowo części do wycinanki.
@@ -450,15 +837,29 @@ Pokrycie danych z `src/content/` (ikony): każdy surowiec, drop, trofeum, materi
 - [ ] **G1-W06** Ludmir — karta części B — 1 obr., P1
 - [ ] **G1-W07** Brat Cichosław (Strażnik) — karta tożsamości — 1 obr., P1
 - [ ] **G1-W08** Cichosław — karta części (jedna karta) — 1 obr., P1
-- [ ] **G1-W09** Świętosława Gostomirówna — karta tożsamości — 1 obr., P1
-- [ ] **G1-W10** Świętosława — karta części A — 1 obr., P1
-- [ ] **G1-W11** Świętosława — karta części B — 1 obr., P1
+- [ ] **G1-U01** Bogna Hajerówna (kandydatka na Ucznia Lampy) — karta tożsamości — 1 obr., P0
+- [ ] **G1-U02** Bogna Hajerówna (kandydatka na Ucznia Lampy) — karta części A — 1 obr., P0
+- [ ] **G1-U03** Bogna Hajerówna (kandydatka na Ucznia Lampy) — karta części B — 1 obr., P0
+- [ ] **G1-U04** Bogna Hajerówna (kandydatka na Ucznia Lampy) — portrety 1/2 — 1 obr., P0
+- [ ] **G1-U05** Bogna Hajerówna (kandydatka na Ucznia Lampy) — portrety 2/2 — 1 obr., P1
+- [ ] **G1-U06** Radosz z Ósmej (kandydat na Ucznia Lampy) — karta tożsamości — 1 obr., P0
+- [ ] **G1-U07** Radosz z Ósmej (kandydat na Ucznia Lampy) — karta części A — 1 obr., P0
+- [ ] **G1-U08** Radosz z Ósmej (kandydat na Ucznia Lampy) — karta części B — 1 obr., P0
+- [ ] **G1-U09** Radosz z Ósmej (kandydat na Ucznia Lampy) — portrety 1/2 — 1 obr., P0
+- [ ] **G1-U10** Radosz z Ósmej (kandydat na Ucznia Lampy) — portrety 2/2 — 1 obr., P1
+- [ ] **G1-U11** Wszebor, nowicjusz Chóru (kandydat na Ucznia Lampy) — karta tożsamości — 1 obr., P0
+- [ ] **G1-U12** Wszebor, nowicjusz Chóru (kandydat na Ucznia Lampy) — karta części A — 1 obr., P0
+- [ ] **G1-U13** Wszebor, nowicjusz Chóru (kandydat na Ucznia Lampy) — karta części B — 1 obr., P0
+- [ ] **G1-U14** Wszebor, nowicjusz Chóru (kandydat na Ucznia Lampy) — portrety 1/2 — 1 obr., P0
+- [ ] **G1-U15** Wszebor, nowicjusz Chóru (kandydat na Ucznia Lampy) — portrety 2/2 — 1 obr., P1
+- [ ] **G1-U16** Stary Warzyk (piwowar i kucharz wyprawy) — karta tożsamości — 1 obr., P1
+- [ ] **G1-U17** Warzyk — karta części (jedna karta) — 1 obr., P1
+- [ ] **G1-U18** Warzyk — portrety (4) — 1 obr., P1
 - [ ] **G1-R01** Gostomir — portrety 1/2 (spokój, ciepło, śmiech, zmęczenie) — 1 obr., P0
 - [ ] **G1-R02** Gostomir — portrety 2/2 (troska, rozkaz, wina, pożegnanie) — 1 obr., P0
 - [ ] **G1-R03** Dzierżko — portrety 1/2 — 1 obr., P0
 - [ ] **G1-R04** Ludmir — portrety 1/2 — 1 obr., P1
 - [ ] **G1-R05** Cichosław — portrety (4) — 1 obr., P1
-- [ ] **G1-R06** Świętosława — portrety 1/2 — 1 obr., P1
 - [ ] **G1-R07** Załoga — 4 anonimowe portrety do szczeknięć — 1 obr., P2
 - [ ] **G1-E01** Narzędzia robocze 1 (kilofy, siekiery, młoty, dłuto, szczypce) — 1 obr., P0
 - [ ] **G1-E02** Narzędzia robocze 2 (kuchnia, pole, nauka, poszukiwanie) — 1 obr., P1
@@ -497,11 +898,335 @@ Pokrycie danych z `src/content/` (ikony): każdy surowiec, drop, trofeum, materi
 - [ ] **G1-D18** Tło powierzchni: równina Nadrzecza i góra Kuźnica (DO DECYZJI) — 1 obr., P2
 - [ ] **G1-K01** Klucz nastroju: Podgórze i Wapienne Progi (referencja, nie do gry) (referencja) — 1 obr., P2
 
+### G2 — Akty I–II i ich biomy
+- [ ] **G2-F01** Korzenni ♂ (myśliwy) — karta tożsamości — 1 obr., P1
+- [ ] **G2-F02** Korzenni ♂ — karta części — 1 obr., P1
+- [ ] **G2-F03** Korzenni ♀ (zielarka) — karta tożsamości — 1 obr., P1
+- [ ] **G2-F04** Korzenni ♀ — karta części — 1 obr., P1
+- [ ] **G2-F05** Korzenni — głowy (6) i druid w tłumie — 1 obr., P2
+- [ ] **G2-F06** Bractwo Wagi: kupiec ♂ — strój — 1 obr., P1
+- [ ] **G2-F07** Bractwo Wagi: kupcowa ♀ — strój — 1 obr., P2
+- [ ] **G2-F08** Bractwo Wagi: najemnik / windykator ♂ — strój — 1 obr., P1
+- [ ] **G2-F09** Bractwo Wagi: najemniczka ♀ — strój — 1 obr., P2
+- [ ] **G2-F10** Bractwo Wagi: sztygar (nadzorca) — strój — 1 obr., P2
+- [ ] **G2-F11** Nakrycia głowy 2 (Waga, pompiarz, hełmy poziomów 1–2, maska z filtrem) — 1 obr., P1
+- [ ] **G2-F12** Chór Głębi: śpiewak ♂ — strój — 1 obr., P1
+- [ ] **G2-F13** Chór Głębi: śpiewaczka ♀ — strój — 1 obr., P2
+- [ ] **G2-F14** Pompiarz ♂ — strój (Granitowe Korzenie) — 1 obr., P1
+- [ ] **G2-F15** Pompiarka ♀ — strój — 1 obr., P2
+- [ ] **G2-F16** Gnomy: gnom ♂ — karta tożsamości — 1 obr., P1
+- [ ] **G2-F17** Gnomy: gnom ♂ — karta części — 1 obr., P1
+- [ ] **G2-F18** Gnomy: gnomka ♀ — karta tożsamości i części — 1 obr., P2
+- [ ] **G2-F19** Gnomy: głowy (8) — 1 obr., P2
+- [ ] **G2-F20** Gnomy: narzędzia i plecaki — 1 obr., P2
+- [ ] **G2-F21** Gobliny: rabuś — karta tożsamości — 1 obr., P1
+- [ ] **G2-F22** Gobliny: rabuś — karta części — 1 obr., P1
+- [ ] **G2-F23** Gobliny: kopacz — karta części (wariant) — 1 obr., P2
+- [ ] **G2-N01** Gniewko Zastaw (nadsztygar Wagi) — karta tożsamości — 1 obr., P1
+- [ ] **G2-N02** Gniewko — karta części — 1 obr., P1
+- [ ] **G2-N03** Gniewko — portrety (4) — 1 obr., P1
+- [ ] **G2-S01** Dzik — karta wzorcowa — 1 obr., P1
+- [ ] **G2-S02** Dzik — karta części — 1 obr., P1
+- [ ] **G2-S03** Jeleń — karta wzorcowa — 1 obr., P2
+- [ ] **G2-S04** Jeleń — karta części — 1 obr., P2
+- [ ] **G2-S05** Nietoperz jaskiniowy — karta wzorcowa — 1 obr., P1
+- [ ] **G2-S06** Nietoperz jaskiniowy — karta części — 1 obr., P1
+- [ ] **G2-S07** Szczur skalny — karta wzorcowa — 1 obr., P2
+- [ ] **G2-S08** Szczur skalny — karta części — 1 obr., P2
+- [ ] **G2-S09** Pełzacz jaskiniowy — karta wzorcowa — 1 obr., P1
+- [ ] **G2-S10** Pełzacz jaskiniowy — karta części — 1 obr., P1
+- [ ] **G2-S11** Olbrzymi kret — karta wzorcowa — 1 obr., P2
+- [ ] **G2-S12** Olbrzymi kret — karta części — 1 obr., P2
+- [ ] **G2-S13** Ślepiec — karta wzorcowa — 1 obr., P2
+- [ ] **G2-S14** Ślepiec — karta części — 1 obr., P2
+- [ ] **G2-S15** Olbrzymi pająk — karta wzorcowa — 1 obr., P1
+- [ ] **G2-S16** Olbrzymi pająk — karta części — 1 obr., P1
+- [ ] **G2-S17** Grzybnik — karta wzorcowa — 1 obr., P1
+- [ ] **G2-S18** Grzybnik — karta części — 1 obr., P1
+- [ ] **G2-S19** Śluzowiec — karta wzorcowa — 1 obr., P2
+- [ ] **G2-S20** Śluzowiec — karta części — 1 obr., P2
+- [ ] **G2-B01** Wilczy Herszt (boss Podgórza) — karta wzorcowa — 1 obr., P1
+- [ ] **G2-B02** Wilczy Herszt (boss Podgórza) — karta części — 1 obr., P1
+- [ ] **G2-B03** Królowa Nietoperzy (boss Progów) — karta wzorcowa — 1 obr., P1
+- [ ] **G2-B04** Królowa Nietoperzy (boss Progów) — karta części — 1 obr., P1
+- [ ] **G2-B05** Matka Pełzaczy (boss Korzeni) — karta wzorcowa — 1 obr., P1
+- [ ] **G2-B06** Matka Pełzaczy (boss Korzeni) — karta części — 1 obr., P1
+- [ ] **G2-B07** Królowa Pajęczyn (boss Grot) — karta wzorcowa — 1 obr., P1
+- [ ] **G2-B08** Królowa Pajęczyn (boss Grot) — karta części — 1 obr., P1
+- [ ] **G2-E01** Narzędzia poziomów 2–3 — 1 obr., P1
+- [ ] **G2-E02** Broń poziomów 2–3 — 1 obr., P1
+- [ ] **G2-E03** Kamizela chitynowa — strój — 1 obr., P2
+- [ ] **G2-E04** Kolczuga — strój — 1 obr., P1
+- [ ] **G2-E05** Dodatki: buty okute, raki, rękawice kowalskie, plecak z ramą, futrzany płaszcz — 1 obr., P2
+- [ ] **G2-I01** Surowce i dropy Korzeni i Grot 1/2 — 1 obr., P1
+- [ ] **G2-I02** Dropy Grot 2/2 i trofea bossów Aktów I–II — 1 obr., P1
+- [ ] **G2-I03** Materiały poziomu 2 (1/2) — 1 obr., P1
+- [ ] **G2-I04** Materiały poziomu 2 (2/2) — 1 obr., P1
+- [ ] **G2-I05** Materiały poziomu 3 — 1 obr., P1
+- [ ] **G2-I06** Przedmioty poziomów 2–3: narzędzia i sprzęt — 1 obr., P1
+- [ ] **G2-I07** Przedmioty poziomów 2–3: broń i pancerz — 1 obr., P1
+- [ ] **G2-I08** Przedmioty poziomów 2–3: odzież, pierścień, jedzenie, mikstury — 1 obr., P1
+- [ ] **G2-D01** Ława kamieniarska (masonry L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D02** Kowadło (forge L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D03** Warsztat rzemieślnika (workshop L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D04** Zielarnia (alchemy L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D05** Ćwiczebnia (barracks L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D06** Balista (defense_tower L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D07** Pompa ręczna (pump_station L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D08** Koło wodne (power_plant L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D09** Kołowrót linowy (lift L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D10** Zajezdnia (rail_depot L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D11** Posłanie zielarza (infirmary L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D12** Szynk (tavern L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D13** Szlifiernia (jeweler L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D14** Kołowrót wiertniczy (drill_rig L1) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D15** Kamienne Palenisko (hearth L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D16** Kamienny skład (storehouse L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D17** Izby (quarters L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D18** Kuchnia (kitchen L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D19** Browar (brewery L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D20** Grzybnia (farm L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D21** Stolarnia (carpentry L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D22** Kamieniarnia (masonry L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D23** Wapiennik (kiln L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D24** Wielki piec (smelter L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D25** Kuźnia (forge L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D26** Pracownia mechanizmów (workshop L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D27** Laboratorium (alchemy L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D28** Biblioteka (lore_hall L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D29** Koszary (barracks L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D30** Balista powtarzalna (defense_tower L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D31** Pompa tłokowa (pump_station L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D32** Maszyna parowa (power_plant L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D33** Winda zębata (lift L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D34** Stacja z dźwigiem (rail_depot L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D35** Lecznica (infirmary L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D36** Karczma (tavern L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D37** Pracownia jubilerska (jeweler L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D38** Wiertło parowe (drill_rig L2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D39** Infrastruktura poziomów 1–3 (1/2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-D40** Infrastruktura poziomów 1–3 (2/2) (DO DECYZJI) — 1 obr., P3
+- [ ] **G2-K01** Klucz nastroju: Granitowe Korzenie i Grzybowe Groty (referencja) (referencja) — 1 obr., P2
+
+### G3 — Towarzysze i drużyna
+- [ ] **G3-S01** Świętosława Gostomirówna — karta tożsamości — 1 obr., P0
+- [ ] **G3-S02** Świętosława — karta części A — 1 obr., P0
+- [ ] **G3-S03** Świętosława — karta części B — 1 obr., P0
+- [ ] **G3-S04** Świętosława — portrety 1/2 — 1 obr., P0
+- [ ] **G3-T01** Wilga z Kręgu Korzeni — karta tożsamości — 1 obr., P0
+- [ ] **G3-T02** Wilga z Kręgu Korzeni — karta części A — 1 obr., P0
+- [ ] **G3-T03** Wilga z Kręgu Korzeni — karta części B — 1 obr., P0
+- [ ] **G3-T04** Wilga z Kręgu Korzeni — portrety 1/2 — 1 obr., P0
+- [ ] **G3-T05** Wilga z Kręgu Korzeni — portrety 2/2 — 1 obr., P1
+- [ ] **G3-T06** Bolko Ćwik — karta tożsamości — 1 obr., P0
+- [ ] **G3-T07** Bolko Ćwik — karta części A — 1 obr., P0
+- [ ] **G3-T08** Bolko Ćwik — karta części B — 1 obr., P0
+- [ ] **G3-T09** Bolko Ćwik — portrety 1/2 — 1 obr., P0
+- [ ] **G3-T10** Bolko Ćwik — portrety 2/2 — 1 obr., P1
+- [ ] **G3-T11** Mirosz zwany Kaligrafem — karta tożsamości — 1 obr., P0
+- [ ] **G3-T12** Mirosz zwany Kaligrafem — karta części A — 1 obr., P0
+- [ ] **G3-T13** Mirosz zwany Kaligrafem — karta części B — 1 obr., P0
+- [ ] **G3-T14** Mirosz zwany Kaligrafem — portrety 1/2 — 1 obr., P0
+- [ ] **G3-T15** Mirosz zwany Kaligrafem — portrety 2/2 — 1 obr., P1
+- [ ] **G3-T16** Iskra Zębatka — karta tożsamości — 1 obr., P0
+- [ ] **G3-T17** Iskra Zębatka — karta części A — 1 obr., P0
+- [ ] **G3-T18** Iskra Zębatka — karta części B — 1 obr., P0
+- [ ] **G3-T19** Iskra Zębatka — portrety 1/2 — 1 obr., P0
+- [ ] **G3-T20** Iskra Zębatka — portrety 2/2 — 1 obr., P1
+- [ ] **G3-T21** Drahomira z Chóru Głębi — karta tożsamości — 1 obr., P0
+- [ ] **G3-T22** Drahomira z Chóru Głębi — karta części A — 1 obr., P0
+- [ ] **G3-T23** Drahomira z Chóru Głębi — karta części B — 1 obr., P0
+- [ ] **G3-T24** Drahomira z Chóru Głębi — portrety 1/2 — 1 obr., P0
+- [ ] **G3-T25** Drahomira z Chóru Głębi — portrety 2/2 — 1 obr., P1
+- [ ] **G3-T26** Żarko z Popielnych — karta tożsamości — 1 obr., P0
+- [ ] **G3-T27** Żarko z Popielnych — karta części A — 1 obr., P0
+- [ ] **G3-T28** Żarko z Popielnych — karta części B — 1 obr., P0
+- [ ] **G3-T29** Żarko z Popielnych — portrety 1/2 — 1 obr., P0
+- [ ] **G3-T30** Żarko z Popielnych — portrety 2/2 — 1 obr., P1
+- [ ] **G3-T31** Dzierżko Tarczownik — portrety 2/2 — 1 obr., P1
+- [ ] **G3-T32** Ludmir Kruszec — portrety 2/2 — 1 obr., P1
+- [ ] **G3-T33** Świętosława Gostomirówna — portrety 2/2 — 1 obr., P1
+- [ ] **G3-W01** Wilga: forma — Niedźwiedź (karta wzorcowa) — 1 obr., P1
+- [ ] **G3-W02** Wilga: forma — Niedźwiedź (karta części) — 1 obr., P1
+- [ ] **G3-W03** Wilga: forma — Kret (karta wzorcowa) — 1 obr., P1
+- [ ] **G3-W04** Wilga: forma — Kret (karta części) — 1 obr., P1
+- [ ] **G3-W05** Wilga: forma — Nietoperz (karta wzorcowa) — 1 obr., P1
+- [ ] **G3-W06** Wilga: forma — Nietoperz (karta części) — 1 obr., P1
+- [ ] **G3-W07** Wilga: forma — Salamandra (karta wzorcowa) — 1 obr., P1
+- [ ] **G3-W08** Wilga: forma — Salamandra (karta części) — 1 obr., P1
+- [ ] **G3-W09** Przemiana druidzka — elementy efektu — 1 obr., P2
+- [ ] **G3-N01** Ślepa Magda — karta tożsamości — 1 obr., P1
+- [ ] **G3-N02** Ślepa Magda — karta części — 1 obr., P1
+- [ ] **G3-N03** Ślepa Magda — portrety (4) — 1 obr., P1
+- [ ] **G3-N04** Stary Bór w formie niedźwiedzia — karta wzorcowa — 1 obr., P1
+- [ ] **G3-N05** Stary Bór — karta części — 1 obr., P1
+- [ ] **G3-N06** Stary Bór jako druid (portret z pamięci, Krążek) — 1 obr., P2
+
+### G4 — Głębokie biomy, bossowie, Raróg
+- [ ] **G4-F01** Popielni ♂ (górnik żarytu) — karta tożsamości — 1 obr., P1
+- [ ] **G4-F02** Popielni ♂ — karta części — 1 obr., P1
+- [ ] **G4-F03** Popielni ♀ — karta tożsamości i części — 1 obr., P2
+- [ ] **G4-F04** Popielni — głowy (6) i kapłan Żaru — 1 obr., P2
+- [ ] **G4-F05** Matka Popielica — karta tożsamości — 1 obr., P1
+- [ ] **G4-F06** Matka Popielica — karta części i portrety — 1 obr., P1
+- [ ] **G4-F07** Matka Popielica — portrety (4) — 1 obr., P1
+- [ ] **G4-F08** Popiela — karta tożsamości — 1 obr., P1
+- [ ] **G4-F09** Popiela — karta części — 1 obr., P1
+- [ ] **G4-F10** Popiela — portrety (4) — 1 obr., P1
+- [ ] **G4-F11** Poseł księcia Nadrzecza (człowiek) — karta tożsamości — 1 obr., P2
+- [ ] **G4-F12** Poseł Nadrzecza — karta części i portrety — 1 obr., P2
+- [ ] **G4-F13** Ciszomir — echo głosu w pieczęci (portret widmowy) — 1 obr., P2
+- [ ] **G4-S01** Węgorz głębinowy — karta wzorcowa — 1 obr., P1
+- [ ] **G4-S02** Węgorz głębinowy — karta części — 1 obr., P1
+- [ ] **G4-S03** Topielec — karta wzorcowa — 1 obr., P1
+- [ ] **G4-S04** Topielec — karta części — 1 obr., P1
+- [ ] **G4-S05** Krab skalny — karta wzorcowa — 1 obr., P2
+- [ ] **G4-S06** Krab skalny — karta części — 1 obr., P2
+- [ ] **G4-S07** Golem kryształowy — karta wzorcowa — 1 obr., P1
+- [ ] **G4-S08** Golem kryształowy — karta części — 1 obr., P1
+- [ ] **G4-S09** Mroźna ćma — karta wzorcowa — 1 obr., P2
+- [ ] **G4-S10** Mroźna ćma — karta części — 1 obr., P2
+- [ ] **G4-S11** Troll jaskiniowy — karta wzorcowa — 1 obr., P1
+- [ ] **G4-S12** Troll jaskiniowy — karta części — 1 obr., P1
+- [ ] **G4-S13** Salamandra — karta wzorcowa — 1 obr., P1
+- [ ] **G4-S14** Salamandra — karta części — 1 obr., P1
+- [ ] **G4-S15** Ognisty chochlik — karta wzorcowa — 1 obr., P2
+- [ ] **G4-S16** Ognisty chochlik — karta części — 1 obr., P2
+- [ ] **G4-S17** Robak magmowy — karta wzorcowa — 1 obr., P1
+- [ ] **G4-S18** Robak magmowy — karta części — 1 obr., P1
+- [ ] **G4-S19** Upiór — karta wzorcowa — 1 obr., P1
+- [ ] **G4-S20** Upiór — karta części — 1 obr., P1
+- [ ] **G4-S21** Prastary konstrukt — karta wzorcowa — 1 obr., P1
+- [ ] **G4-S22** Prastary konstrukt — karta części — 1 obr., P1
+- [ ] **G4-S23** Cieniostwór — karta wzorcowa — 1 obr., P1
+- [ ] **G4-S24** Cieniostwór — karta części — 1 obr., P1
+- [ ] **G4-B01** Lewiatan Jeziora — karta wzorcowa — 1 obr., P1
+- [ ] **G4-B02** Lewiatan Jeziora — karta części — 1 obr., P1
+- [ ] **G4-B03** Kryształowy Kolos — karta wzorcowa — 1 obr., P1
+- [ ] **G4-B04** Kryształowy Kolos — karta części — 1 obr., P1
+- [ ] **G4-B05** Pradawny Robak Magmowy — karta wzorcowa — 1 obr., P1
+- [ ] **G4-B06** Pradawny Robak Magmowy — karta części — 1 obr., P1
+- [ ] **G4-B07** Odźwierny (Strażnik Ruin, ostatni Ociosany) — karta wzorcowa — 1 obr., P1
+- [ ] **G4-B08** Odźwierny (Strażnik Ruin, ostatni Ociosany) — karta części — 1 obr., P1
+- [ ] **G4-B09** Odźwierny — portrety (4) — 1 obr., P1
+- [ ] **G4-R01** Raróg — karta wzorcowa (skala vs krasnolud) — 1 obr., P0
+- [ ] **G4-R02** Raróg — karta części A (głowa, tułów, kajdany) — 1 obr., P0
+- [ ] **G4-R03** Raróg — karta części B (ramiona, dłonie, płachty popiołu) — 1 obr., P0
+- [ ] **G4-R04** Czarny płomień — elementy efektu — 1 obr., P1
+- [ ] **G4-R05** Raróg — trzy fazy walki (ilustracja kluczowa) — 1 obr., P2
+- [ ] **G4-E01** Nakrycia głowy 3 (nurek, mróz, żar, adamant, kryształowy filtr) — 1 obr., P1
+- [ ] **G4-E02** Zbroja płytowa — strój — 1 obr., P1
+- [ ] **G4-E03** Zbroja adamantowa — strój — 1 obr., P2
+- [ ] **G4-E04** Strój ze skóry węgorza (nurek) — strój — 1 obr., P1
+- [ ] **G4-E05** Ocieplany kubrak i pancerz z rdzeniem mrozu — stroje — 1 obr., P1
+- [ ] **G4-E06** Szata z łuski salamandry — strój — 1 obr., P1
+- [ ] **G4-E07** Narzędzia i światła poziomów 4–7 — 1 obr., P1
+- [ ] **G4-E08** Broń poziomów 4–7 — 1 obr., P1
+- [ ] **G4-E09** Plecy i ozdoby: nosidło parowe, płaszcz run, amulety — 1 obr., P2
+- [ ] **G4-I01** Surowce głębin 1/2 (sól, kruszce, klejnoty) — 1 obr., P1
+- [ ] **G4-I02** Surowce głębin 2/2 i dropy Zatopionych — 1 obr., P1
+- [ ] **G4-I03** Dropy Kryształowych, Magmy i Prastarych — 1 obr., P1
+- [ ] **G4-I04** Dropy prastare i trofea bossów głębin — 1 obr., P1
+- [ ] **G4-I05** Materiały poziomu 4 — 1 obr., P1
+- [ ] **G4-I06** Materiały poziomu 5 — 1 obr., P1
+- [ ] **G4-I07** Materiały poziomu 6 i Klucz Serca — 1 obr., P1
+- [ ] **G4-I08** Materiały poziomu 7 i Wielki Krążek — 1 obr., P1
+- [ ] **G4-I09** Przedmioty poziomu 4 — 1 obr., P1
+- [ ] **G4-I10** Przedmioty poziomu 5 — 1 obr., P1
+- [ ] **G4-I11** Przedmioty poziomu 6 — 1 obr., P1
+- [ ] **G4-I12** Przedmioty poziomu 7 — 1 obr., P1
+- [ ] **G4-D01** Wielkie Palenisko (hearth L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D02** Skarbiec (storehouse L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D03** Komnaty (quarters L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D04** Wielka kuchnia (kitchen L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D05** Browar mistrzowski (brewery L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D06** Ogród świetlny (farm L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D07** Tartak parowy (carpentry L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D08** Szlifiernia mistrzowska (masonry L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D09** Huta szkła (kiln L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D10** Kuźnia magmowa (smelter L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D11** Kuźnia mistrzowska (forge L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D12** Fabryka parowa (workshop L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D13** Laboratorium eteryczne (alchemy L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D14** Archiwum (lore_hall L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D15** Sala bohaterów (barracks L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D16** Działo runiczne (defense_tower L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D17** Pompa parowa (pump_station L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D18** Turbina magmowa (power_plant L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D19** Winda parowa (lift L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D20** Parowa kolejka (rail_depot L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D21** Sanktuarium (infirmary L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D22** Biesiadna sala (tavern L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D23** Runiczny jubiler (jeweler L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D24** Wiertło magmowe (drill_rig L3) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D25** Infrastruktura głębin (poziomy 4–7) (DO DECYZJI) — 1 obr., P3
+- [ ] **G4-D26** Lokacja fabularna: Gardziel — pionowa rozpadlina z czerwonym pulsem (DO DECYZJI) — 1 obr., P2
+- [ ] **G4-D27** Lokacja fabularna: Słupy Akordów (DO DECYZJI) — 1 obr., P2
+- [ ] **G4-D28** Lokacja fabularna: Pierwsza Pieczęć (DO DECYZJI) — 1 obr., P2
+- [ ] **G4-D29** Lokacja fabularna: Zatopione Archiwum (DO DECYZJI) — 1 obr., P2
+- [ ] **G4-D30** Lokacja fabularna: Kopuła Popielnych (DO DECYZJI) — 1 obr., P2
+- [ ] **G4-D31** Lokacja fabularna: Brama Popiołu (DO DECYZJI) — 1 obr., P2
+- [ ] **G4-D32** Lokacja fabularna: Kuźnia Przemiany i popielne posągi (DO DECYZJI) — 1 obr., P2
+- [ ] **G4-D33** Lokacja fabularna: Brama Serca i Kowadło Serca (DO DECYZJI) — 1 obr., P2
+- [ ] **G4-K34** Klucz nastroju: Zatopione Głębie (referencja) (referencja) — 1 obr., P2
+- [ ] **G4-K35** Klucz nastroju: Kryształowe Głębie (referencja) (referencja) — 1 obr., P2
+- [ ] **G4-K36** Klucz nastroju: Pas Magmy (referencja) (referencja) — 1 obr., P2
+- [ ] **G4-K37** Klucz nastroju: Prastare Głębiny (referencja) (referencja) — 1 obr., P2
+- [ ] **G4-K38** Klucz nastroju: Serce Góry (referencja) (referencja) — 1 obr., P2
+
+### G5 — Reszta i dekoracje
+- [ ] **G5-D01** Wielkie Dzieło: Posąg Przodka (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D02** Wielkie Dzieło: Wielka Brama (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D03** Wielkie Dzieło: Sala Tysiąca Kufli (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D04** Wielkie Dzieło: Most nad Otchłanią (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D05** Wielkie Dzieło: Archiwum Wieków (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D06** Wielkie Dzieło: Kryształowa Kopuła (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D07** Wielkie Dzieło: Gwiezdna Kuźnia (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D08** Wielkie Dzieło: Latarnia Głębin (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D09** Krążnica (sala Krążków Królewskich) (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D10** Sala Tronowa (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D11** Pracownia Wynalazków (gnomy) (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D12** Ściana Szychty (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D13** Kapliczka Skarbnika i kaplica solna (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D14** Osadnik na odpadach huty (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-D15** Święto Lampy — dekoracje (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-U01** UI: Herby frakcji i ludów (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-U02** UI: Mierniki fabularne (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-U03** UI: Zagrożenia biomów 1/2 (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-U04** UI: Zagrożenia biomów 2/2 (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-U05** UI: Kategorie budowli i stany badań (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-U06** UI: Statusy postaci (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-U07** UI: Role finału i zakończenia (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-U08** UI: Herby biomów (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-U09** UI: Znaki mapy mierniczego (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-U10** UI: Bóstwa Panteonu i rodzaje Krążków (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-U11** UI: Kursory i wskaźniki (DO DECYZJI) — 1 obr., P3
+- [ ] **G5-I01** Ilustracja główna (key art) — 1 obr., P2
+- [ ] **G5-I02** Tło menu głównego — 1 obr., P2
+- [ ] **G5-I03** Ekran ładowania: Akt I „Powrót” — 1 obr., P3
+- [ ] **G5-I04** Ekran ładowania: Akt II „Pieczęć” — 1 obr., P3
+- [ ] **G5-I05** Ekran ładowania: Akt III „Pamięć” — 1 obr., P3
+- [ ] **G5-I06** Ekran ładowania: Akt IV „Popiół” — 1 obr., P3
+- [ ] **G5-I07** Ekran ładowania: Akt V „Serce” — 1 obr., P3
+- [ ] **G5-I08** Wizja Krążka: Noc Czarnego Płomienia — 1 obr., P2
+- [ ] **G5-I09** Wizja Krążka: Wielkie Zgaśnięcie — 1 obr., P2
+- [ ] **G5-I10** Wizja Krążka: Pierwszy Wybór — 1 obr., P2
+- [ ] **G5-I11** Wizja Krążka: budowa maszyny-góry — 1 obr., P3
+- [ ] **G5-I12** Wizja Krążka: katastrofa Szkłodołu — 1 obr., P3
+- [ ] **G5-I13** Wizja Krążka: wygnanie — 1 obr., P3
+- [ ] **G5-I14** Wizja Krążka: Krążek Gostomira — spowiedź — 1 obr., P2
+- [ ] **G5-I15** Zakończenie „Kołysanka” — 1 obr., P2
+- [ ] **G5-I16** Zakończenie „Zgaszenie” — 1 obr., P2
+- [ ] **G5-I17** Zakończenie „Korona Żaru” — 1 obr., P2
+- [ ] **G5-I18** Plansza epilogu: los towarzysza (szablon) — 1 obr., P3
+- [ ] **G5-I19** Ikona aplikacji (Windows, macOS, Android) — 1 obr., P2
+- [ ] **G5-I20** Baner instalatora i strony demo — 1 obr., P3
+
 ## 10. Do decyzji właściciela
 - **Budowle, rekwizyty, infrastruktura, UI i tła: kod czy obraz?** Dziś wszystko poza krasnoludami robi kod (decyzja 2026-12-05 zmienia CHARTER §4 tylko dla postaci). Wiersze DO DECYZJI mają gotowe prompty — mogą posłużyć jako koncept dla zespołu nawet przy wyborze kodu. Rekomendacja: turniej na jednej budowli (Dymarka G1-D10: kod vs obraz) przed decyzją dla całości.
 - **Stworzenia jako wycinanka?** Katalog zakłada, że stworzenia idą tą samą ścieżką co krasnoludy (karty części na rigu). Jeśli właściciel woli kod dla potworów, karty wzorcowe zostają jako koncepty.
-- **Kim jest Namiestnik (następca, postać gracza po samouczku)?** Decyzja narracji F2-8; po niej dopiszę kartę tożsamości i portrety (G1).
-- **Świętosława w samouczku?** Jeśli nie, G1-W09…W11 i G1-R06 przechodzą do G3.
+- **Następca (Uczeń Lampy):** katalog idzie za propozycją quest-designera (`docs/narrative/quests/samouczek-gostomir.md` §4, do akceptacji lead-narrative): trzech kandydatów do wyboru przez gracza — Bogna, Radosz, Wszebor — każdy z pełnym zestawem (G1-U01…U15). Jeśli obsada się zmieni, te karty do podmiany. Jeśli gracz ma wybierać także płeć następcy, każdy kandydat potrzebuje drugiej wersji (+15 obrazów).
+- **Świętosława** nie występuje w samouczku (tylko list króla) — jej karty przeniosłem do G3 (G3-S01…S04) z priorytetem P0, bo jest potrzebna od KM1 w Akcie I.
 - **Bossowie Aktów I–II w G2, nie w G4** — umieściłem ich przy biomach, w których walczy się z nimi (Wilczy Herszt i Królowa Nietoperzy w Akcie I). G4 trzyma bossów głębin i Raroga.
 - **Krasnoludki bez brody** — jak na karcie właściciela `karta-czesci-k.jpg`; biblia tego nie przesądza.
 - **Rozdzielczość:** jeśli Gemini nie daje 2048 px, czy zespół może powiększać (upscaler lokalny) przed cięciem?

@@ -95,8 +95,10 @@ export const TEXT_ID_RE = /^[a-z0-9_]+(\.[a-z0-9_]+)+$/;
 /**
  * Variables allowed inside texts, filled in by the runtime: `{successor}` = the successor's name (chosen in the
  * tutorial), `{steward}` = the title "Namiestnik/Namiestniczka" in the right gender, `{colony}` = colony name.
+ * Polish cases: `{successor.gen}`, `{steward.voc}` etc. (suffixes in TEXT_CASES; no suffix = nominative).
  */
 export const TEXT_TOKENS: readonly string[] = ['successor', 'steward', 'colony'];
+export const TEXT_CASES: readonly string[] = ['nom', 'gen', 'dat', 'acc', 'ins', 'loc', 'voc'];
 /**
  * Gendered forms that depend on the successor (Polish verbs and adjectives): `[[masculine|feminine]]`,
  * e.g. "Dobrze [[zrobiłeś|zrobiłaś]]". The runtime picks the form from the successor's gender.
@@ -357,6 +359,8 @@ export interface Beat {
   /** When it plays: on step start, on completion, or when a condition becomes true during the step. */
   on: 'start' | 'complete' | Cond;
   lines: readonly string[];
+  /** Effects applied when the beat plays (e.g. a script hook moving a character with the line). */
+  effects?: readonly Effect[];
   /** Plays once per save (default true). */
   once?: boolean;
 }

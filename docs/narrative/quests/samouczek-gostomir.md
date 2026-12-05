@@ -29,7 +29,8 @@
    na stemplach dla dodatkowych 30 s (s11), wreszcie w zawale do końca tchu (s11b).
 4. **Wybory w jego imieniu**: pięć wyborów kwestii (kto niesie lampę, piwo teraz czy pod ziemią, list do wnuczki,
    „Idź.”, ostatnia rada). Każdy ma echo po jego śmierci, więc słowa gracza-króla wracają w grze.
-5. **Utrata mechaniczna**: po śmierci przycisk Pieśni robi się szary („Nikt już nie śpiewa”), a rozkazy potwierdza
+5. **Utrata mechaniczna**: po śmierci Kołysanka na przycisku Pieśni robi się szara (nikt nie zna jej do końca; Nasłuch
+   ma tylko Wszebor, Odczyt śpiewa Cichosław), a rozkazy potwierdza
    niepewny głos następcy. Gracz czuje brak króla w dłoniach, nie tylko w scenie.
 
 ## 1. Hak
@@ -55,7 +56,7 @@ Numeracja beatów jak w biblii; w danych 14 kroków (beat 1 = s01+s02, beat 11 =
 
 | # | Beat (min) | Cel gracza (jako król) | Uczony system | Więź: rytuał, humor, relacja | Kwestia króla (szkic) |
 |---|---|---|---|---|---|
-| 1 | Przyjazd (0–5) | wybierz Ucznia Lampy; postaw Ognisko obozowe i skład | wybór kwestii, budowa, magazyn | wybór towarzysza na całą grę; pierwsze „Szczęść Głębi!”; Ludmir liczy wóz | „Trzysta dwanaście lat. A łąka pachnie tak samo. Zdradliwa ta łąka.” |
+| 1 | Przyjazd (0–5) | wybierz Ucznia Lampy; postaw Ognisko obozowe i skład | wybór kwestii, budowa, magazyn | wybór towarzysza na całą grę; pierwsze „Szczęść Głębi!”; Ludmir liczy wóz | „Trzysta lat. A łąka pachnie tak samo. Zdradliwa ta łąka.” |
 | 2 | Pierwsze kopanie (5–10) | wysłuchaj zbocza (Nasłuch), wykop 10 kafli | Pieśń Nasłuchu, rozkazy kopania, urobek | rytuał pukania w skałę; Uczeń pyta, czy to dla dzieci | „Pukanie jest dla dorosłych, którzy chcą zostać starzy.” |
 | 3 | Światło (10–15) | uspokój załogę Kołysanką, postaw 4 pochodnie | pole światła, groza, **pierwsza Kołysanka (5 s)** | król nuci kołysankę matki | „W ciemności krasnolud pracuje jak człowiek. Powoli i narzekając.” |
 | 4 | Kwatery, jedzenie, piwo (15–22) | Legowiska, kuchnia, browar; wybór: pić czy chować pierwszą beczkę | potrzeby, nastrój | Warzyk i Ludmir: „wszystko jest na kredyt, nawet król” | „Bez piwa nikt tu nie zejdzie głębiej niż do piwnicy.” |
@@ -96,7 +97,7 @@ Numeracja beatów jak w biblii; w danych 14 kroków (beat 1 = s01+s02, beat 11 =
   (Strażnicy). Kwestie kanoniczne z biblii zostają sensem („Wnuczka będzie chciała korony…”, „oto Namiestnik
   Kuźnicy…”, „Tym razem ja zostałem po złej stronie…”). Gracz wybiera ostatnią radę (`c_counsel`: skała / ludzie /
   nie wierz obietnicom głębi). Król oddaje Młot Uczniowi.
-- **Faza D: pogrzeb i przejście (s13)**. Kamera podnosi się z króla na Ucznia; przycisk Pieśni szarzeje; pierwszy
+- **Faza D: pogrzeb i przejście (s13)**. Kamera podnosi się z króla na Ucznia; Kołysanka na przycisku Pieśni szarzeje; pierwszy
   rozkaz w nowym głosie to wykucie grobu w niszy chóru. Załoga odpowiada niepewnie („Tak… Namiestniku?”), Ósma niesie
   ciało, każdy kładzie kamień. Po pogrzebie w rumoszu świeci pień stempla nr 4 (opcjonalny s14, otwiera KM1). Panel
   celów zmienia się w **zlecenia**: koniec samouczka, płynne przejście w grę swobodną.

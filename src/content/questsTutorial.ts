@@ -54,6 +54,8 @@ export const TUTORIAL: Quest = {
     tut_seal_niche: 'pierwszy osyp zamyka wejście do niszy chóru (król w środku, poza zasięgiem ratunku do końca Kołysanki)',
     tut_lullaby_hold: 'trzymanie Kołysanki = structure.extendTimers dla sali co sekundę + uspokojenie grozy; puszczenie lub koniec Oddechu = koniec Pieśni (songEnded.heldSec)',
     tut_disc_shatters: 'Krążek w obuchu Młota pęka na 6 odłamków w chwili urwania Pieśni (1 zostaje w Młocie, 5 rozsypuje się w szczeliny)',
+    tut_king_to_niche: 'król idzie do niszy chóru razem z kwestią tut.s11.l2 (w chwili ostrzeżenia), w obu wariantach stempli',
+    tut_orders_silent: 'wycisza głos rozkazów persony (on: true od zawału do ostatnich słów; jedynym słowem króla jest „Idź.”)',
     tut_persona_switch: 'persona gracza przechodzi na Ucznia Lampy: głos rozkazów, kamera, przycisk Pieśni szary („Nikt już nie śpiewa”)',
   },
   steps: [
@@ -189,7 +191,7 @@ export const TUTORIAL: Quest = {
       fail: { t: 'event', event: 'caveIn', where: HALL },
       onFail: { effects: [{ t: 'flag', flag: 'tut_props_failed', value: true }], goto: 's11_lullaby' },
       beats: [
-        { on: { t: 'event', event: 'digDone', where: HALL, count: 3 }, lines: ['tut.s11.l1', 'tut.s11.l2'] },
+        { on: { t: 'event', event: 'digDone', where: HALL, count: 3 }, lines: ['tut.s11.l1', 'tut.s11.l2'], effects: [{ t: 'script', hook: 'tut_king_to_niche' }] },
         { on: 'complete', lines: ['tut.s11.l3', 'tut.s11.l4'] },
       ],
       levelPl: 'wykop trzeciego kafla w ścianie wschodniej (miedź) wywołuje ostrzeżenie stropu; Kołysanka króla wydłuża odliczanie o 30 s (decyzja 2026-11-27); 4 stemple w składzie obok; sukces = caveInAverted',
@@ -197,15 +199,20 @@ export const TUTORIAL: Quest = {
     {
       id: 's11_lullaby', objective: 'tut.s11b.obj', hints: ['tut.s11b.h1'], requires: ['s11_props'],
       systems: ['songs', 'cave_in', 'rescue'], minutes: [55, 58],
-      onStart: [{ t: 'script', hook: 'tut_cut_prop' }, { t: 'script', hook: 'tut_seal_niche' }, { t: 'script', hook: 'tut_lullaby_hold' }],
+      onStart: [{ t: 'script', hook: 'tut_cut_prop' }, { t: 'script', hook: 'tut_seal_niche' }, { t: 'script', hook: 'tut_lullaby_hold' }, { t: 'script', hook: 'tut_orders_silent', args: { on: true } }],
       done: { t: 'all', of: [
         { t: 'event', event: 'songEnded', match: { song: 'lullaby', singer: 'gostomir' } },
         { t: 'event', event: 'caveIn', where: HALL },
       ] },
       onComplete: [{ t: 'script', hook: 'tut_disc_shatters' }],
       beats: [
-        { on: 'start', lines: ['tut.s11b.l1', 'tut.s11b.l2', 'tut.s11b.l3'] },
-        { on: { t: 'metric', metric: 'escaped', cmp: '>=', value: 5 }, lines: ['tut.s11b.l4'] },
+        { on: 'start', lines: ['tut.s11b.l1', 'tut.s11b.l2', 'tut.s11b.l3', 'tut.song.lullaby.v1'] },
+        { on: { t: 'elapsed', sec: 22 }, lines: ['tut.song.lullaby.v2'] },
+        { on: { t: 'metric', metric: 'escaped', cmp: '>=', value: 2 }, lines: ['tut.s11b.l3b'] },
+        { on: { t: 'elapsed', sec: 44 }, lines: ['tut.song.lullaby.v3'] },
+        { on: { t: 'metric', metric: 'escaped', cmp: '>=', value: 5 }, lines: ['tut.s11b.l4', 'tut.s11b.l4b'] },
+        { on: { t: 'metric', metric: 'escaped', cmp: '>=', value: 8 }, lines: ['tut.s11b.l4c'] },
+        { on: { t: 'elapsed', sec: 66 }, lines: ['tut.song.lullaby.v4'] },
         { on: 'complete', lines: ['tut.s11b.l5'] },
       ],
       levelPl: 'król w niszy przy rozecie, wejście zasypane; czerwona siatka biegnie na wschód ku załodze; gracz trzyma Kołysankę — pierścienie Pieśni w stropie, pasek Oddechu maleje; załoga ucieka do szybu',
@@ -220,6 +227,7 @@ export const TUTORIAL: Quest = {
     {
       id: 's12_last_words', objective: 'tut.s12.obj', hints: ['tut.s12.h1'], requires: ['s11_lullaby', 's11_go'],
       systems: ['rescue', 'dig'], minutes: [58, 61],
+      levelPl: 'gracz zaznacza kafle ratunku bez głosu rozkazów (król przysypany, persona jeszcze nie przeszła); kwestie wołają Dzierżko i załoga',
       done: { t: 'all', of: [
         { t: 'event', event: 'digDone', where: NICHE, count: 2 },
         { t: 'event', event: 'dialogueEnded', match: { dialogue: 'tut_last_words' } },
@@ -233,7 +241,7 @@ export const TUTORIAL: Quest = {
     {
       id: 's13_funeral', objective: 'tut.s13.obj', hints: ['tut.s13.h1', 'tut.s13.h2'], requires: ['s12_last_words'],
       systems: ['dig', 'build'], minutes: [61, 66],
-      onStart: [{ t: 'script', hook: 'tut_persona_switch' }],
+      onStart: [{ t: 'script', hook: 'tut_orders_silent', args: { on: false } }, { t: 'script', hook: 'tut_persona_switch' }],
       done: { t: 'all', of: [
         { t: 'event', event: 'digDone', where: 'grave_niche', count: 2 },
         { t: 'event', event: 'dialogueEnded', match: { dialogue: 'tut_funeral' } },
@@ -283,9 +291,9 @@ export const TUTORIAL: Quest = {
     {
       id: 'c_counsel', prompt: 'tut.c.counsel.prompt',
       options: [
-        { id: 'stone', text: 'tut.c.counsel.stone', effects: [{ t: 'flag', flag: 'king_counsel', value: 1 }] },
-        { id: 'people', text: 'tut.c.counsel.people', effects: [{ t: 'flag', flag: 'king_counsel', value: 2 }] },
-        { id: 'depth', text: 'tut.c.counsel.depth', effects: [{ t: 'flag', flag: 'king_counsel', value: 3 }] },
+        { id: 'stone', text: 'tut.c.counsel.stone', reply: ['tut.c.counsel.last', 'tut.s12.l7'], effects: [{ t: 'flag', flag: 'king_counsel', value: 1 }] },
+        { id: 'people', text: 'tut.c.counsel.people', reply: ['tut.c.counsel.last', 'tut.s12.l7'], effects: [{ t: 'flag', flag: 'king_counsel', value: 2 }] },
+        { id: 'depth', text: 'tut.c.counsel.depth', reply: ['tut.c.counsel.last', 'tut.s12.l7'], effects: [{ t: 'flag', flag: 'king_counsel', value: 3 }] },
       ],
     },
   ],

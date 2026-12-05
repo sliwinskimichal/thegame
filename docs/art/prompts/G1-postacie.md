@@ -7,7 +7,7 @@
 ### G1-P01 · Gostomir — karta tożsamości (wzorzec dla wszystkich jego kart)
 
 - **Format:** karta tożsamości · **Obrazy:** 1 · **Priorytet:** P0
-- **Załącz:** Załącz: wzorzec stylu `.reference/owner-art/karta-czesci-m.jpg` (lub ♀: `karta-czesci-k.jpg`).
+- **Załącz:** wzorzec stylu `.reference/owner-art/karta-czesci-m.jpg` (lub ♀: `karta-czesci-k.jpg`).
 - **Uwagi:** Najpierw ta karta. Wygeneruj 3–4 wersje, wybierz jedną i zapisz jako `.reference/owner-art/G1/G1-P01.jpg` — od tej chwili dołączaj ją do KAŻDEJ karty Gostomira (części, twarze, portrety, ilustracje).
 
 ```text
@@ -141,7 +141,7 @@ PARTS (each drawn separately):
 ### G1-P05 · Głowy krasnoludów ♂ — 8 twarzy do tłumu
 
 - **Format:** karta części (głowy) · **Obrazy:** 1 · **Priorytet:** P0
-- **Załącz:** Załącz: wzorzec stylu `.reference/owner-art/karta-czesci-m.jpg` (lub ♀: `karta-czesci-k.jpg`).
+- **Załącz:** wzorzec stylu `.reference/owner-art/karta-czesci-m.jpg` (lub ♀: `karta-czesci-k.jpg`).
 - **Uwagi:** Każda głowa ma pasować do każdej brody z G1-P06 i każdego nakrycia z G1-P10.
 
 ```text

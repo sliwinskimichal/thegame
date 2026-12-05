@@ -7,7 +7,7 @@
 ### G1-W01 · Dzierżko Tarczownik — karta tożsamości
 
 - **Format:** karta tożsamości · **Obrazy:** 1 · **Priorytet:** P0
-- **Załącz:** Załącz: wzorzec stylu `.reference/owner-art/karta-czesci-m.jpg` (lub ♀: `karta-czesci-k.jpg`).
+- **Załącz:** wzorzec stylu `.reference/owner-art/karta-czesci-m.jpg` (lub ♀: `karta-czesci-k.jpg`).
 - **Uwagi:** Świadek zawału, rekrutacja w Akcie I. Wybraną kartę dołączaj do wszystkich jego kart (także w G3).
 
 ```text
@@ -101,7 +101,7 @@ PARTS (each drawn separately):
 ### G1-W04 · Ludmir Kruszec — karta tożsamości
 
 - **Format:** karta tożsamości · **Obrazy:** 1 · **Priorytet:** P1
-- **Załącz:** Załącz: wzorzec stylu `.reference/owner-art/karta-czesci-m.jpg` (lub ♀: `karta-czesci-k.jpg`).
+- **Załącz:** wzorzec stylu `.reference/owner-art/karta-czesci-m.jpg` (lub ♀: `karta-czesci-k.jpg`).
 - **Uwagi:** Świadek zawału (faktor Wagi).
 
 ```text
@@ -195,7 +195,7 @@ PARTS (each drawn separately):
 ### G1-W07 · Brat Cichosław (Strażnik) — karta tożsamości
 
 - **Format:** karta tożsamości · **Obrazy:** 1 · **Priorytet:** P1
-- **Załącz:** Załącz: wzorzec stylu `.reference/owner-art/karta-czesci-m.jpg` (lub ♀: `karta-czesci-k.jpg`).
+- **Załącz:** wzorzec stylu `.reference/owner-art/karta-czesci-m.jpg` (lub ♀: `karta-czesci-k.jpg`).
 - **Uwagi:** Świadek zawału; jego szata to wzór stroju Chóru Głębi dla G2.
 
 ```text

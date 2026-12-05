@@ -7,7 +7,7 @@
 ### G1-S01 · Wilk — karta wzorcowa (pozy i skala)
 
 - **Format:** karta tożsamości stworzenia · **Obrazy:** 1 · **Priorytet:** P0
-- **Załącz:** Załącz: wzorzec stylu `.reference/owner-art/karta-czesci-m.jpg` (lub ♀: `karta-czesci-k.jpg`).
+- **Załącz:** wzorzec stylu `.reference/owner-art/karta-czesci-m.jpg` (lub ♀: `karta-czesci-k.jpg`).
 - **Uwagi:** Noc i wilki (beat 8 samouczka). Wybraną kartę dołączaj do G1-S02 i S03.
 
 ```text
